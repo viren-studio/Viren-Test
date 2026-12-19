@@ -37,7 +37,6 @@
       position: relative;
     }
 
-    /* Partikel Background */
     #particles {
       position: fixed;
       inset: 0;
@@ -59,7 +58,6 @@
       z-index: 1;
     }
 
-    /* Header */
     .navbar {
       padding: 1rem 0;
       border-bottom: 1px solid var(--border);
@@ -105,7 +103,6 @@
       stroke: var(--accent);
     }
 
-    /* Language Switcher */
     .lang-switch {
       display: inline-flex;
       background: var(--card);
@@ -132,7 +129,6 @@
       color: #070b14;
     }
 
-    /* Hero Banner with Video */
     .hero {
       position: relative;
       margin-top: 1.5rem;
@@ -206,7 +202,6 @@
       transform: translateY(-1px);
     }
 
-    /* Section Head */
     .section-head {
       display: flex;
       align-items: center;
@@ -262,7 +257,6 @@
       display: block;
     }
 
-    /* Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -377,7 +371,6 @@
       color: #070b14;
     }
 
-    /* Footer */
     footer {
       margin-top: auto;
       border-top: 1px solid var(--border);
@@ -428,7 +421,6 @@
       opacity: 0.85;
     }
 
-    /* Disclaimer Modal */
     @keyframes fadeIn {
       from { opacity: 0; }
       to { opacity: 1; }
@@ -542,18 +534,18 @@
       transform: translateY(0);
     }
 
-    /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(4, 7, 13, 0.94);
+      background: rgba(4, 7, 13, 0.985);
+      backdrop-filter: blur(8px);
       z-index: 100;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 1rem;
-      gap: 1rem;
+      gap: 0.9rem;
     }
 
     .lb-close {
@@ -572,7 +564,7 @@
 
     .lb-media-wrap {
       max-width: 92vw;
-      max-height: 75vh;
+      max-height: 68vh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -581,37 +573,47 @@
     .lb-media-wrap img,
     .lb-media-wrap video {
       max-width: 92vw;
-      max-height: 75vh;
+      max-height: 68vh;
       border-radius: 12px;
       object-fit: contain;
     }
 
     .lb-bar {
-      display: flex;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      justify-content: center;
+      gap: 0.55rem 0.75rem;
+      width: min(100%, 440px);
+    }
+
+    #lbTitle {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #cbd5e1;
     }
 
     .lb-nav {
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 0.5rem 1rem;
+      padding: 0.52rem 0.95rem;
       border-radius: 999px;
       cursor: pointer;
       font-size: 0.85rem;
+      white-space: nowrap;
     }
 
     .lb-dl {
       background: var(--accent);
       color: #070b14;
       font-weight: 600;
-      padding: 0.5rem 1.2rem;
+      padding: 0.52rem 1.1rem;
       border-radius: 999px;
       font-size: 0.85rem;
       cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
     }
   </style>
 </head>
@@ -672,7 +674,6 @@
     </div>
   </footer>
 
-  <!-- Disclaimer Modal -->
   <div class="modal-backdrop" id="noticeModal" hidden role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
     <div class="modal-card">
       <div class="modal-icon" aria-hidden="true">
@@ -691,22 +692,18 @@
     </div>
   </div>
 
-  <!-- Lightbox -->
   <div class="lightbox" id="lightbox" hidden>
     <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
     <div class="lb-media-wrap" id="lbMediaWrap"></div>
     <div class="lb-bar">
-      <button class="lb-nav" id="lbPrev">← Prev</button>
-      <span id="lbTitle" style="font-size:0.9rem;color:#cbd5e1;"></span>
+      <span id="lbTitle"></span>
+      <button class="lb-nav" id="lbPrev" type="button">← Prev</button>
       <a class="lb-dl" id="lbDownload" download>↓ Download</a>
-      <button class="lb-nav" id="lbNext">Next →</button>
+      <button class="lb-nav" id="lbNext" type="button">Next →</button>
     </div>
   </div>
 
   <script>
-    // ==============================
-    // BAHASA (EN / ID)
-    // ==============================
     const i18n = {
       en: {
         heroSub: 'Discover. Enjoy. Download.',
@@ -744,10 +741,10 @@
         videoLabel: 'Video',
         prev: '← Sebelumnya',
         next: 'Berikutnya →',
-        noticeTitle: 'Peringatan',
+        noticeTitle: 'Pemberitahuan',
         noticeMain: 'Viren Gallery tidak mengklaim kepemilikan atas foto-foto ini. Seluruh kredit diberikan kepada cosplayer dan fotografer aslinya. Silakan kunjungi sumber asli berupa Douyin, Weibo, Xiaohongshu, dan lainnya.',
         noticeContact: 'Pengajuan penghapusan konten bagi pemilik konten:<br>hubungi kami melalui TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
-        noticeFooter: 'Peringatan: Viren Gallery tidak mengklaim kepemilikan atas foto-foto ini. Seluruh kredit diberikan kepada cosplayer dan fotografer aslinya. Sumber asli: Douyin, Weibo, Xiaohongshu, dan lainnya. Pengajuan penghapusan konten: TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>.',
+        noticeFooter: 'Pemberitahuan: Viren Gallery tidak mengklaim kepemilikan atas foto-foto ini. Seluruh kredit diberikan kepada cosplayer dan fotografer aslinya. Sumber asli: Douyin, Weibo, Xiaohongshu, dan lainnya. Pengajuan penghapusan konten: TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>.',
         noticeBtn: 'Mengerti'
       }
     };
@@ -760,9 +757,6 @@
         <circle cx="12" cy="13" r="4"></circle>
       </svg>`;
 
-    // ==============================
-    // DATA KOLEKSI & ISI GALERI
-    // ==============================
     const folders = [
       {
         title: 'FragileDaisy Cosplay Grea - Manaria Friends',
@@ -848,7 +842,6 @@
     btnEn.addEventListener('click', () => setLanguage('en'));
     btnId.addEventListener('click', () => setLanguage('id'));
 
-    // Pop-up Peringatan (muncul sekali tiap sesi masuk, tidak muncul saat refresh)
     if (!sessionStorage.getItem('viren_notice_seen')) {
       noticeModal.hidden = false;
     } else {
@@ -1022,9 +1015,6 @@
     applyStaticText();
     renderFolders();
 
-    // ==============================
-    // EFEK PARTIKEL BINTANG BIRU
-    // ==============================
     const pCanvas = document.getElementById('particles');
     const pCtx = pCanvas.getContext('2d');
     let pWidth, pHeight, particles;
