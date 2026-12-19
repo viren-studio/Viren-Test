@@ -380,7 +380,7 @@
       display: flex;
       justify-content: center;
       gap: 0.75rem;
-      margin-bottom: 0.9rem;
+      margin-bottom: 1rem;
     }
 
     .socials a {
@@ -394,6 +394,81 @@
 
     .socials a:hover {
       border-color: var(--accent);
+    }
+
+    .footer-notice {
+      max-width: 680px;
+      margin: 0 auto 0.9rem;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .notice-link {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .notice-link:hover {
+      opacity: 0.85;
+    }
+
+    /* Disclaimer Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 13, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-card {
+      width: min(100%, 460px);
+      background: var(--card);
+      border: 1px solid rgba(124, 179, 255, 0.25);
+      border-radius: 18px;
+      padding: 1.6rem 1.4rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .modal-text {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+
+    .modal-btn {
+      align-self: center;
+      background: var(--accent);
+      color: #070b14;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.7rem 1.8rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .modal-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
     }
 
     /* Lightbox */
@@ -516,11 +591,21 @@
     <div class="container">
       <div class="socials">
         <a href="https://instagram.com/username" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://tiktok.com/@username" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">TikTok</a>
       </div>
+      <p class="footer-notice" id="footerNotice"></p>
       <p>&copy; 2026 Viren Gallery</p>
     </div>
   </footer>
+
+  <!-- Disclaimer Modal -->
+  <div class="modal-backdrop" id="noticeModal" hidden role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+    <div class="modal-card">
+      <h3 class="modal-title" id="noticeTitle">Notice</h3>
+      <p class="modal-text" id="noticeText"></p>
+      <button class="modal-btn" id="noticeCloseBtn" type="button">Understood</button>
+    </div>
+  </div>
 
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" hidden>
@@ -553,7 +638,10 @@
         photoLabel: 'Photo',
         videoLabel: 'Video',
         prev: '← Prev',
-        next: 'Next →'
+        next: 'Next →',
+        noticeTitle: 'Notice',
+        noticeHtml: 'Notice: Viren Gallery does not claim ownership of these photos. All credits go to the original cosplayer and photographer. Please visit the original sources such as Douyin, Weibo, Xiaohongshu, and others. Content removal requests for copyright owners: contact us via TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>.',
+        noticeBtn: 'Understood'
       },
       id: {
         heroSub: 'Discover. Enjoy. Download.',
@@ -569,7 +657,10 @@
         photoLabel: 'Foto',
         videoLabel: 'Video',
         prev: '← Sebelumnya',
-        next: 'Berikutnya →'
+        next: 'Berikutnya →',
+        noticeTitle: 'Peringatan',
+        noticeHtml: 'Peringatan: Viren Gallery tidak mengklaim kepemilikan atas foto-foto ini. Seluruh kredit diberikan kepada cosplayer dan fotografer aslinya. Silakan kunjungi sumber asli berupa Douyin, Weibo, Xiaohongshu, dan lainnya. Pengajuan penghapusan konten bagi pemilik konten: hubungi kami melalui TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>.',
+        noticeBtn: 'Mengerti'
       }
     };
 
@@ -607,6 +698,12 @@
     const heroBtn = document.getElementById('heroBtn');
     const btnEn = document.getElementById('btnEn');
     const btnId = document.getElementById('btnId');
+    const footerNotice = document.getElementById('footerNotice');
+
+    const noticeModal = document.getElementById('noticeModal');
+    const noticeTitle = document.getElementById('noticeTitle');
+    const noticeText = document.getElementById('noticeText');
+    const noticeCloseBtn = document.getElementById('noticeCloseBtn');
 
     const lightbox = document.getElementById('lightbox');
     const lbMediaWrap = document.getElementById('lbMediaWrap');
@@ -628,6 +725,10 @@
       lbPrev.textContent = t.prev;
       lbNext.textContent = t.next;
       lbDownload.textContent = t.download;
+      noticeTitle.textContent = t.noticeTitle;
+      noticeText.innerHTML = t.noticeHtml;
+      noticeCloseBtn.textContent = t.noticeBtn;
+      footerNotice.innerHTML = t.noticeHtml;
       btnEn.classList.toggle('active', currentLang === 'en');
       btnId.classList.toggle('active', currentLang === 'id');
     }
@@ -646,6 +747,16 @@
 
     btnEn.addEventListener('click', () => setLanguage('en'));
     btnId.addEventListener('click', () => setLanguage('id'));
+
+    // Pop-up Peringatan
+    if (!localStorage.getItem('viren_notice_accepted')) {
+      noticeModal.hidden = false;
+    }
+
+    noticeCloseBtn.addEventListener('click', () => {
+      localStorage.setItem('viren_notice_accepted', '1');
+      noticeModal.hidden = true;
+    });
 
     async function downloadFile(url, filename, event) {
       if (event) event.stopPropagation();
