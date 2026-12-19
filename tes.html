@@ -6,8 +6,14 @@
   <title>Viren Gallery</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
+    @property --angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
     :root {
       --bg: #070b14;
       --card: #0e1422;
@@ -76,10 +82,10 @@
     }
 
     .logo {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
       font-size: 1.45rem;
       font-weight: 700;
-      letter-spacing: 0.01em;
+      letter-spacing: -0.03em;
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
@@ -87,7 +93,7 @@
 
     .logo span {
       color: var(--accent);
-      font-style: italic;
+      font-style: normal;
     }
 
     .cam-icon {
@@ -161,6 +167,37 @@
       pointer-events: none;
     }
 
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 2px;
+      background: conic-gradient(
+        from var(--angle),
+        transparent 0deg 260deg,
+        rgba(124, 179, 255, 0.25) 300deg,
+        #7cb3ff 342deg,
+        #d8ecff 356deg,
+        transparent 360deg
+      );
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      filter: drop-shadow(0 0 8px rgba(124, 179, 255, 0.45));
+      animation: heroNeonSpin 4.5s linear infinite;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    @keyframes heroNeonSpin {
+      to {
+        --angle: 360deg;
+      }
+    }
+
     .hero-content {
       position: relative;
       z-index: 2;
@@ -169,15 +206,17 @@
     }
 
     .hero-title {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
       font-size: clamp(2.2rem, 6vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
       line-height: 1.05;
       margin-bottom: 0.6rem;
     }
 
     .hero-title span {
       color: var(--accent);
-      font-style: italic;
+      font-style: normal;
     }
 
     .hero-content p {
@@ -219,9 +258,10 @@
     }
 
     .section-head h2 {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
       font-size: 1.35rem;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
@@ -475,9 +515,10 @@
     }
 
     .modal-title {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
       font-size: 1.2rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       color: var(--text);
     }
 
@@ -546,8 +587,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 1rem;
+      justify-content: space-between;
+      padding: 4.25rem 1rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
       gap: 0.9rem;
     }
 
@@ -566,8 +607,10 @@
     }
 
     .lb-media-wrap {
+      flex: 1;
+      width: 100%;
       max-width: 92vw;
-      max-height: 68vh;
+      max-height: none;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -577,34 +620,32 @@
     .lb-media-wrap img,
     .lb-media-wrap video {
       max-width: 92vw;
-      max-height: 68vh;
+      max-height: 100%;
       border-radius: 12px;
       object-fit: contain;
     }
 
     .lb-bar {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       justify-content: center;
       gap: 0.55rem;
       width: min(100%, 440px);
+      margin-top: auto;
     }
 
     #lbTitle {
-      flex: 0 0 100%;
-      text-align: center;
-      font-size: 0.9rem;
-      color: #cbd5e1;
+      display: none;
     }
 
     .lb-nav,
     .lb-dl {
       flex: 1 1 0;
       min-width: 0;
-      padding: 0.52rem 0.65rem;
+      padding: 0.58rem 0.65rem;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       text-align: center;
       white-space: nowrap;
       cursor: pointer;
@@ -786,6 +827,7 @@
       }
     ];
 
+    const heroSection = document.getElementById('heroSection');
     const grid = document.getElementById('grid');
     const backBtn = document.getElementById('backBtn');
     const sectionTitle = document.getElementById('sectionTitle');
@@ -886,6 +928,7 @@
     function renderFolders() {
       const t = i18n[currentLang];
       currentFolderIndex = null;
+      heroSection.hidden = false;
       backBtn.hidden = true;
       cosplayerTag.hidden = true;
       sectionTitle.innerHTML = `${camSvgSmall} ${t.album}`;
@@ -919,6 +962,7 @@
       const t = i18n[currentLang];
       const folder = folders[folderIndex];
       currentFolderIndex = folderIndex;
+      heroSection.hidden = true;
       backBtn.hidden = false;
       sectionTitle.textContent = folder.title;
       const fileUnit = folder.items.length === 1 ? t.fileUnit : t.filesUnit;
@@ -980,7 +1024,7 @@
         img.alt = titleText;
         lbMediaWrap.appendChild(img);
       }
-      lbTitle.textContent = `${titleText} (${currentIndex + 1}/${folder.items.length})`;
+      lbTitle.textContent = '';
       lbDownload.href = item.src;
       lbDownload.setAttribute('download', item.src);
       lbDownload.onclick = (e) => {
