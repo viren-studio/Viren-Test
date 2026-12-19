@@ -109,6 +109,31 @@
       stroke: var(--accent);
     }
 
+    .nav-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(124, 179, 255, 0.3);
+      background: var(--card);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .nav-icon-btn:hover {
+      border-color: var(--accent);
+      transform: scale(1.06);
+      box-shadow: 0 0 12px rgba(124, 179, 255, 0.35);
+    }
+
     .lang-switch {
       display: inline-flex;
       background: var(--card);
@@ -554,6 +579,63 @@
       opacity: 0.85;
     }
 
+    .game-menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      width: 100%;
+      margin-top: 0.15rem;
+    }
+
+    .game-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+      color: var(--text);
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .game-item:hover {
+      border-color: rgba(124, 179, 255, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .game-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .game-item-title {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .game-item-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .game-pill {
+      flex-shrink: 0;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(124, 179, 255, 0.12);
+      border: 1px solid rgba(124, 179, 255, 0.35);
+      color: var(--accent);
+    }
+
     .modal-btn {
       margin-top: 0.35rem;
       width: 100%;
@@ -678,9 +760,19 @@
         Viren <span>Gallery</span>
       </a>
 
-      <div class="lang-switch" aria-label="Language switcher">
-        <button class="lang-btn active" id="btnEn" type="button">EN</button>
-        <button class="lang-btn" id="btnId" type="button">ID</button>
+      <div class="nav-actions">
+        <button class="nav-icon-btn" id="miniGameBtn" type="button" aria-label="Mini-Games">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z"></path>
+            <path d="M19 3v3"></path>
+            <path d="M17.5 4.5h3"></path>
+          </svg>
+        </button>
+
+        <div class="lang-switch" aria-label="Language switcher">
+          <button class="lang-btn active" id="btnEn" type="button">EN</button>
+          <button class="lang-btn" id="btnId" type="button">ID</button>
+        </div>
       </div>
     </div>
   </header>
@@ -721,6 +813,7 @@
     </div>
   </footer>
 
+  <!-- Modal Notice / Pemberitahuan -->
   <div class="modal-backdrop" id="noticeModal" hidden role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
     <div class="modal-card">
       <div class="modal-icon" aria-hidden="true">
@@ -736,6 +829,47 @@
         <div class="modal-contact-box" id="noticeContact"></div>
       </div>
       <button class="modal-btn" id="noticeCloseBtn" type="button">Understood</button>
+    </div>
+  </div>
+
+  <!-- Modal Menu Mini-Games (Shiny Button) -->
+  <div class="modal-backdrop" id="miniGameModal" hidden role="dialog" aria-modal="true" aria-labelledby="gameModalTitle">
+    <div class="modal-card">
+      <div class="modal-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z"></path>
+          <path d="M19 3v3"></path>
+          <path d="M17.5 4.5h3"></path>
+        </svg>
+      </div>
+      <h3 class="modal-title" id="gameModalTitle">Mini-Games</h3>
+      <div class="modal-body">
+        <p id="gameModalSub">Choose a themed event to unlock special collections.</p>
+        <div class="game-menu-list">
+          <div class="game-item">
+            <div class="game-item-info">
+              <span class="game-item-title" id="gameSportTitle">Sports</span>
+              <span class="game-item-desc" id="gameSportDesc">Tap timing challenge</span>
+            </div>
+            <span class="game-pill" id="gameSoon1">Soon</span>
+          </div>
+          <div class="game-item">
+            <div class="game-item-info">
+              <span class="game-item-title" id="gameXmasTitle">Christmas</span>
+              <span class="game-item-desc" id="gameXmasDesc">Open a gift box</span>
+            </div>
+            <span class="game-pill" id="gameSoon2">Soon</span>
+          </div>
+          <div class="game-item">
+            <div class="game-item-info">
+              <span class="game-item-title" id="gameHalTitle">Halloween</span>
+              <span class="game-item-desc" id="gameHalDesc">Pick a treat</span>
+            </div>
+            <span class="game-pill" id="gameSoon3">Soon</span>
+          </div>
+        </div>
+      </div>
+      <button class="modal-btn" id="gameCloseBtn" type="button">Close</button>
     </div>
   </div>
 
@@ -771,7 +905,17 @@
         noticeMain: 'Viren Gallery does not claim ownership of these photos. All credits go to the original cosplayer and photographer. Please visit the original sources such as Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, and others.',
         noticeContact: 'Content removal requests for copyright owners:<br>contact us via TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
         noticeFooter: 'Notice: Viren Gallery does not claim ownership of these photos. All credits go to the original cosplayer and photographer. Sources: Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, and others. Content removal: TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>.',
-        noticeBtn: 'Understood'
+        noticeBtn: 'Understood',
+        gameModalTitle: 'Mini-Games',
+        gameModalSub: 'Choose a themed event to unlock special collections.',
+        gameSportTitle: 'Sports',
+        gameSportDesc: 'Tap timing challenge',
+        gameXmasTitle: 'Christmas',
+        gameXmasDesc: 'Open a gift box',
+        gameHalTitle: 'Halloween',
+        gameHalDesc: 'Pick a treat',
+        gameSoon: 'Soon',
+        gameClose: 'Close'
       },
       id: {
         heroSub: 'Discover. Enjoy. Download.',
@@ -792,7 +936,17 @@
         noticeMain: 'Viren Gallery tidak mengklaim kepemilikan atas foto-foto ini. Seluruh kredit diberikan kepada cosplayer dan fotografer aslinya. Silakan kunjungi sumber asli berupa Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, dan lainnya.',
         noticeContact: 'Pengajuan penghapusan konten bagi pemilik konten:<br>hubungi kami melalui TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
         noticeFooter: 'Pemberitahuan: Viren Gallery tidak mengklaim kepemilikan atas foto-foto ini. Seluruh kredit diberikan kepada cosplayer dan fotografer aslinya. Sumber asli: Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, dan lainnya. Pengajuan penghapusan konten: TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>.',
-        noticeBtn: 'Mengerti'
+        noticeBtn: 'Mengerti',
+        gameModalTitle: 'Mini-Game',
+        gameModalSub: 'Pilih tema event untuk membuka koleksi spesial.',
+        gameSportTitle: 'Sports / Atlet',
+        gameSportDesc: 'Tantangan timing olahraga',
+        gameXmasTitle: 'Natal',
+        gameXmasDesc: 'Buka kotak kado',
+        gameHalTitle: 'Halloween',
+        gameHalDesc: 'Ambil permen',
+        gameSoon: 'Segera',
+        gameClose: 'Tutup'
       }
     };
 
@@ -846,6 +1000,21 @@
     const noticeContact = document.getElementById('noticeContact');
     const noticeCloseBtn = document.getElementById('noticeCloseBtn');
 
+    const miniGameBtn = document.getElementById('miniGameBtn');
+    const miniGameModal = document.getElementById('miniGameModal');
+    const gameModalTitle = document.getElementById('gameModalTitle');
+    const gameModalSub = document.getElementById('gameModalSub');
+    const gameSportTitle = document.getElementById('gameSportTitle');
+    const gameSportDesc = document.getElementById('gameSportDesc');
+    const gameXmasTitle = document.getElementById('gameXmasTitle');
+    const gameXmasDesc = document.getElementById('gameXmasDesc');
+    const gameHalTitle = document.getElementById('gameHalTitle');
+    const gameHalDesc = document.getElementById('gameHalDesc');
+    const gameSoon1 = document.getElementById('gameSoon1');
+    const gameSoon2 = document.getElementById('gameSoon2');
+    const gameSoon3 = document.getElementById('gameSoon3');
+    const gameCloseBtn = document.getElementById('gameCloseBtn');
+
     const lightbox = document.getElementById('lightbox');
     const lbMediaWrap = document.getElementById('lbMediaWrap');
     const lbTitle = document.getElementById('lbTitle');
@@ -871,6 +1040,18 @@
       noticeContact.innerHTML = t.noticeContact;
       noticeCloseBtn.textContent = t.noticeBtn;
       footerNotice.innerHTML = t.noticeFooter;
+      gameModalTitle.textContent = t.gameModalTitle;
+      gameModalSub.textContent = t.gameModalSub;
+      gameSportTitle.textContent = t.gameSportTitle;
+      gameSportDesc.textContent = t.gameSportDesc;
+      gameXmasTitle.textContent = t.gameXmasTitle;
+      gameXmasDesc.textContent = t.gameXmasDesc;
+      gameHalTitle.textContent = t.gameHalTitle;
+      gameHalDesc.textContent = t.gameHalDesc;
+      gameSoon1.textContent = t.gameSoon;
+      gameSoon2.textContent = t.gameSoon;
+      gameSoon3.textContent = t.gameSoon;
+      gameCloseBtn.textContent = t.gameClose;
       btnEn.classList.toggle('active', currentLang === 'en');
       btnId.classList.toggle('active', currentLang === 'id');
     }
@@ -899,6 +1080,16 @@
     noticeCloseBtn.addEventListener('click', () => {
       sessionStorage.setItem('viren_notice_seen', '1');
       noticeModal.hidden = true;
+    });
+
+    miniGameBtn.addEventListener('click', () => {
+      miniGameModal.hidden = false;
+    });
+    gameCloseBtn.addEventListener('click', () => {
+      miniGameModal.hidden = true;
+    });
+    miniGameModal.addEventListener('click', (e) => {
+      if (e.target === miniGameModal) miniGameModal.hidden = true;
     });
 
     async function downloadFile(url, filename, event) {
