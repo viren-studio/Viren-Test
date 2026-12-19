@@ -259,14 +259,15 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1rem;
       padding-bottom: 3rem;
+      align-items: stretch;
     }
 
     @media (min-width: 720px) {
       .grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 1.25rem;
       }
     }
@@ -278,6 +279,8 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      height: 100%;
+      min-width: 0;
       backdrop-filter: blur(4px);
       transition: transform 0.2s, border-color 0.2s;
     }
@@ -332,7 +335,7 @@
     }
 
     .card-body {
-      padding: 0.85rem;
+      padding: 0.75rem;
       display: flex;
       flex-direction: column;
       gap: 0.6rem;
@@ -568,6 +571,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      touch-action: pan-y;
     }
 
     .lb-media-wrap img,
@@ -579,41 +583,43 @@
     }
 
     .lb-bar {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 0.55rem 0.75rem;
+      justify-content: center;
+      gap: 0.55rem;
       width: min(100%, 440px);
     }
 
     #lbTitle {
-      grid-column: 1 / -1;
+      flex: 0 0 100%;
       text-align: center;
       font-size: 0.9rem;
       color: #cbd5e1;
+    }
+
+    .lb-nav,
+    .lb-dl {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 0.52rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      text-align: center;
+      white-space: nowrap;
+      cursor: pointer;
     }
 
     .lb-nav {
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 0.52rem 0.95rem;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      white-space: nowrap;
     }
 
     .lb-dl {
       background: var(--accent);
       color: #070b14;
       font-weight: 600;
-      padding: 0.52rem 1.1rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      text-align: center;
-      white-space: nowrap;
     }
   </style>
 </head>
@@ -930,15 +936,14 @@
         const card = document.createElement('article');
         card.className = 'card';
         const thumbSrc = item.type === 'video' ? (item.thumb || folder.cover) : item.src;
-        const titleText = formatItemTitle(item);
+        const altText = formatItemTitle(item);
         card.innerHTML = `
           <div class="thumb-wrap">
-            <img src="${thumbSrc}" alt="${titleText}" loading="lazy" />
+            <img src="${thumbSrc}" alt="${altText}" loading="lazy" />
             <span class="badge">${item.type === 'video' ? 'VIDEO' : 'HD'}</span>
             ${item.type === 'video' ? '<div class="play-icon">▶</div>' : ''}
           </div>
           <div class="card-body">
-            <div class="card-title">${titleText}</div>
             <button class="btn-download" type="button" onclick="downloadFile('${item.src}', '${item.src}', event)">${t.download}</button>
           </div>
         `;
@@ -1005,6 +1010,31 @@
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) closeLightbox();
     });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    lightbox.addEventListener('touchstart', (e) => {
+      if (lightbox.hidden || e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    lightbox.addEventListener('touchend', (e) => {
+      if (lightbox.hidden || currentFolderIndex === null || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        const len = folders[currentFolderIndex].items.length;
+        if (dx < 0) {
+          currentIndex = (currentIndex + 1) % len;
+        } else {
+          currentIndex = (currentIndex - 1 + len) % len;
+        }
+        updateLightbox();
+      }
+    }, { passive: true });
 
     backBtn.addEventListener('click', renderFolders);
     homeLogo.addEventListener('click', (e) => {
