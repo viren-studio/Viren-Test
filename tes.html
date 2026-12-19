@@ -15,12 +15,15 @@
     }
 
     :root {
-      --bg: #070b14;
-      --card: #0e1422;
-      --border: rgba(255, 255, 255, 0.08);
+      --bg: #050913;
+      --card: #0c1322;
+      --border: rgba(124, 179, 255, 0.16);
       --text: #eef2ff;
-      --muted: #94a3b8;
+      --muted: #9fb0c9;
       --accent: #7cb3ff;
+      --accent-bright: #d8ecff;
+      --glow-soft: 0 0 18px rgba(124, 179, 255, 0.24);
+      --glow-strong: 0 0 28px rgba(124, 179, 255, 0.45), 0 0 60px rgba(59, 130, 246, 0.18);
     }
 
     * {
@@ -41,6 +44,25 @@
       display: flex;
       flex-direction: column;
       position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: -15%;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(124, 179, 255, 0.20), transparent 42%),
+        radial-gradient(circle at 84% 24%, rgba(56, 189, 248, 0.14), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(59, 130, 246, 0.16), transparent 52%);
+      pointer-events: none;
+      z-index: 0;
+      animation: ambientPulse 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambientPulse {
+      0% { opacity: 0.78; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.04); }
     }
 
     #particles {
@@ -66,9 +88,10 @@
 
     .navbar {
       padding: 1rem 0;
-      border-bottom: 1px solid var(--border);
-      background: rgba(7, 11, 20, 0.85);
-      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(124, 179, 255, 0.24);
+      background: rgba(5, 9, 19, 0.86);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 26px rgba(59, 130, 246, 0.14);
       position: sticky;
       top: 0;
       z-index: 20;
@@ -89,17 +112,20 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
+      text-shadow: 0 0 16px rgba(124, 179, 255, 0.25);
     }
 
     .logo span {
       color: var(--accent);
       font-style: normal;
+      text-shadow: 0 0 14px rgba(124, 179, 255, 0.65);
     }
 
     .cam-icon {
       width: 22px;
       height: 22px;
       stroke: var(--text);
+      filter: drop-shadow(0 0 8px rgba(124, 179, 255, 0.45));
       flex-shrink: 0;
     }
 
@@ -107,6 +133,7 @@
       width: 20px;
       height: 20px;
       stroke: var(--accent);
+      filter: drop-shadow(0 0 8px rgba(124, 179, 255, 0.65));
     }
 
     .nav-actions {
@@ -119,28 +146,30 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid rgba(124, 179, 255, 0.3);
-      background: var(--card);
+      border: 1px solid rgba(124, 179, 255, 0.42);
+      background: rgba(12, 21, 39, 0.92);
       color: var(--accent);
       display: grid;
       place-items: center;
       cursor: pointer;
+      box-shadow: 0 0 12px rgba(124, 179, 255, 0.24);
       transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
     }
 
     .nav-icon-btn:hover {
-      border-color: var(--accent);
+      border-color: var(--accent-bright);
       transform: scale(1.06);
-      box-shadow: 0 0 12px rgba(124, 179, 255, 0.35);
+      box-shadow: 0 0 18px rgba(124, 179, 255, 0.65);
     }
 
     .lang-switch {
       display: inline-flex;
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: rgba(12, 21, 39, 0.92);
+      border: 1px solid rgba(124, 179, 255, 0.25);
       border-radius: 999px;
       padding: 0.2rem;
       gap: 0.15rem;
+      box-shadow: 0 0 12px rgba(124, 179, 255, 0.14);
     }
 
     .lang-btn {
@@ -152,12 +181,13 @@
       padding: 0.3rem 0.65rem;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.2s, color 0.2s;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
     }
 
     .lang-btn.active {
       background: var(--accent);
-      color: #070b14;
+      color: #050913;
+      box-shadow: 0 0 14px rgba(124, 179, 255, 0.7);
     }
 
     .hero {
@@ -168,9 +198,9 @@
       min-height: 290px;
       display: flex;
       align-items: center;
-      background: #0e1422;
-      border: 1px solid rgba(124, 179, 255, 0.25);
-      box-shadow: 0 0 28px rgba(124, 179, 255, 0.12);
+      background: #0c1322;
+      border: 1px solid rgba(124, 179, 255, 0.38);
+      box-shadow: var(--glow-strong);
     }
 
     .hero-video {
@@ -187,7 +217,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(7, 11, 20, 0.90) 0%, rgba(7, 11, 20, 0.60) 48%, rgba(7, 11, 20, 0.12) 100%);
+      background: linear-gradient(90deg, rgba(5, 9, 19, 0.92) 0%, rgba(7, 14, 29, 0.62) 48%, rgba(56, 189, 248, 0.14) 100%);
       z-index: 1;
       pointer-events: none;
     }
@@ -200,10 +230,10 @@
       padding: 2px;
       background: conic-gradient(
         from var(--angle),
-        transparent 0deg 260deg,
-        rgba(124, 179, 255, 0.25) 300deg,
-        #7cb3ff 342deg,
-        #d8ecff 356deg,
+        transparent 0deg 215deg,
+        rgba(56, 189, 248, 0.35) 265deg,
+        #7cb3ff 325deg,
+        #d8ecff 352deg,
         transparent 360deg
       );
       -webkit-mask:
@@ -211,8 +241,8 @@
         linear-gradient(#000 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
-      filter: drop-shadow(0 0 8px rgba(124, 179, 255, 0.45));
-      animation: heroNeonSpin 4.5s linear infinite;
+      filter: drop-shadow(0 0 14px rgba(124, 179, 255, 0.85));
+      animation: heroNeonSpin 4s linear infinite;
       pointer-events: none;
       z-index: 3;
     }
@@ -237,11 +267,13 @@
       letter-spacing: -0.03em;
       line-height: 1.05;
       margin-bottom: 0.6rem;
+      text-shadow: 0 0 22px rgba(124, 179, 255, 0.35);
     }
 
     .hero-title span {
       color: var(--accent);
       font-style: normal;
+      text-shadow: 0 0 22px rgba(124, 179, 255, 0.85);
     }
 
     .hero-content p {
@@ -253,17 +285,19 @@
     .hero-btn {
       display: inline-block;
       background: var(--accent);
-      color: #070b14;
+      color: #050913;
       font-weight: 600;
       font-size: 0.9rem;
       padding: 0.7rem 1.4rem;
       border-radius: 999px;
-      transition: transform 0.2s, opacity 0.2s;
+      box-shadow: 0 0 20px rgba(124, 179, 255, 0.55);
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
     }
 
     .hero-btn:hover {
-      opacity: 0.92;
+      opacity: 0.96;
       transform: translateY(-1px);
+      box-shadow: 0 0 30px rgba(124, 179, 255, 0.88);
     }
 
     .section-head {
@@ -290,12 +324,13 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
+      text-shadow: 0 0 16px rgba(124, 179, 255, 0.32);
     }
 
     .back-btn {
       background: var(--card);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(124, 179, 255, 0.32);
       padding: 0.45rem 0.95rem;
       border-radius: 999px;
       font-size: 0.85rem;
@@ -303,10 +338,12 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
+      box-shadow: 0 0 12px rgba(124, 179, 255, 0.16);
     }
 
     .back-btn:hover {
       border-color: var(--accent);
+      box-shadow: 0 0 18px rgba(124, 179, 255, 0.45);
     }
 
     .count-badge {
@@ -314,11 +351,24 @@
       font-size: 0.85rem;
     }
 
+    .collection-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      margin: -0.6rem 0 1.25rem;
+    }
+
     .cosplayer-tag {
       color: var(--accent);
       font-size: 0.92rem;
       font-weight: 500;
-      margin: -0.6rem 0 1.25rem;
+      display: block;
+      text-shadow: 0 0 12px rgba(124, 179, 255, 0.55);
+    }
+
+    .source-tag {
+      color: var(--muted);
+      font-size: 0.85rem;
       display: block;
     }
 
@@ -338,29 +388,39 @@
     }
 
     .card {
-      background: rgba(14, 20, 34, 0.88);
-      border: 1px solid var(--border);
+      background: rgba(11, 19, 35, 0.9);
+      border: 1px solid rgba(124, 179, 255, 0.22);
       border-radius: 14px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       height: 100%;
       min-width: 0;
-      backdrop-filter: blur(4px);
-      transition: transform 0.2s, border-color 0.2s;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.14);
+      transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
     }
 
     .card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(124, 179, 255, 0.45);
+      transform: translateY(-3px);
+      border-color: rgba(124, 179, 255, 0.72);
+      box-shadow: 0 0 26px rgba(124, 179, 255, 0.42), 0 0 48px rgba(56, 189, 248, 0.18);
     }
 
     .thumb-wrap {
       position: relative;
       aspect-ratio: 3 / 4;
-      background: #0a0f1c;
+      background: #080e1a;
       overflow: hidden;
       cursor: pointer;
+    }
+
+    .thumb-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 24px rgba(124, 179, 255, 0.16);
+      pointer-events: none;
     }
 
     .thumb-wrap img {
@@ -374,14 +434,16 @@
       position: absolute;
       top: 0.6rem;
       left: 0.6rem;
-      background: rgba(7, 11, 20, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #fff;
+      background: rgba(5, 9, 19, 0.82);
+      border: 1px solid rgba(124, 179, 255, 0.42);
+      color: var(--accent-bright);
       font-size: 0.72rem;
       font-weight: 600;
       padding: 0.2rem 0.55rem;
       border-radius: 999px;
       backdrop-filter: blur(4px);
+      box-shadow: 0 0 10px rgba(124, 179, 255, 0.3);
+      z-index: 1;
     }
 
     .play-icon {
@@ -391,12 +453,14 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: rgba(7, 11, 20, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(5, 9, 19, 0.76);
+      border: 1px solid rgba(124, 179, 255, 0.65);
+      box-shadow: 0 0 18px rgba(124, 179, 255, 0.5);
       display: grid;
       place-items: center;
       color: #fff;
       font-size: 1rem;
+      z-index: 1;
     }
 
     .card-body {
@@ -417,6 +481,13 @@
       color: var(--muted);
     }
 
+    .card-source {
+      font-size: 0.78rem;
+      color: rgba(186, 218, 255, 0.86);
+      margin-top: 0.14rem;
+      text-shadow: 0 0 10px rgba(124, 179, 255, 0.35);
+    }
+
     .btn-download {
       margin-top: auto;
       display: inline-flex;
@@ -426,26 +497,31 @@
       width: 100%;
       padding: 0.55rem 0.8rem;
       border-radius: 10px;
-      background: rgba(124, 179, 255, 0.12);
-      border: 1px solid rgba(124, 179, 255, 0.35);
+      background: rgba(124, 179, 255, 0.14);
+      border: 1px solid rgba(124, 179, 255, 0.48);
       color: var(--text);
       font-size: 0.85rem;
       font-weight: 500;
       cursor: pointer;
+      box-shadow: 0 0 14px rgba(124, 179, 255, 0.18);
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
     }
 
     .btn-download:hover {
       background: var(--accent);
-      color: #070b14;
+      color: #050913;
+      box-shadow: 0 0 22px rgba(124, 179, 255, 0.78);
     }
 
     footer {
       margin-top: auto;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(124, 179, 255, 0.2);
       padding: 1.75rem 0;
       text-align: center;
       color: var(--muted);
       font-size: 0.85rem;
+      background: rgba(5, 9, 19, 0.7);
+      box-shadow: 0 -8px 30px rgba(59, 130, 246, 0.08);
       position: relative;
       z-index: 1;
     }
@@ -460,14 +536,16 @@
     .socials a {
       padding: 0.45rem 1.1rem;
       border-radius: 999px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(124, 179, 255, 0.28);
       background: var(--card);
       color: var(--text);
       font-size: 0.85rem;
+      box-shadow: 0 0 12px rgba(124, 179, 255, 0.14);
     }
 
     .socials a:hover {
       border-color: var(--accent);
+      box-shadow: 0 0 18px rgba(124, 179, 255, 0.45);
     }
 
     .footer-notice {
@@ -483,6 +561,7 @@
       font-weight: 600;
       text-decoration: underline;
       text-underline-offset: 2px;
+      text-shadow: 0 0 10px rgba(124, 179, 255, 0.45);
     }
 
     .notice-link:hover {
@@ -502,7 +581,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(4, 7, 13, 0.78);
+      background: rgba(4, 7, 13, 0.82);
       backdrop-filter: blur(8px);
       z-index: 200;
       display: flex;
@@ -514,11 +593,11 @@
 
     .modal-card {
       width: min(100%, 440px);
-      background: linear-gradient(180deg, rgba(18, 26, 44, 0.96) 0%, rgba(11, 16, 28, 0.98) 100%);
-      border: 1px solid rgba(124, 179, 255, 0.28);
+      background: linear-gradient(180deg, rgba(16, 28, 52, 0.97) 0%, rgba(9, 15, 29, 0.99) 100%);
+      border: 1px solid rgba(124, 179, 255, 0.46);
       border-radius: 22px;
       padding: 1.85rem 1.5rem 1.5rem;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), var(--glow-strong);
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -531,8 +610,9 @@
       width: 52px;
       height: 52px;
       border-radius: 50%;
-      background: rgba(124, 179, 255, 0.14);
-      border: 1px solid rgba(124, 179, 255, 0.35);
+      background: rgba(124, 179, 255, 0.16);
+      border: 1px solid rgba(124, 179, 255, 0.55);
+      box-shadow: 0 0 20px rgba(124, 179, 255, 0.45);
       display: grid;
       place-items: center;
       color: var(--accent);
@@ -545,6 +625,7 @@
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text);
+      text-shadow: 0 0 14px rgba(124, 179, 255, 0.4);
     }
 
     .modal-body {
@@ -558,8 +639,8 @@
     }
 
     .modal-contact-box {
-      background: rgba(7, 11, 20, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(5, 9, 19, 0.75);
+      border: 1px solid rgba(124, 179, 255, 0.22);
       border-radius: 14px;
       padding: 0.85rem 1rem;
       font-size: 0.84rem;
@@ -571,7 +652,7 @@
       color: var(--accent);
       font-weight: 600;
       text-decoration: none;
-      border-bottom: 1px dashed rgba(124, 179, 255, 0.6);
+      border-bottom: 1px dashed rgba(124, 179, 255, 0.65);
       padding-bottom: 1px;
     }
 
@@ -579,68 +660,24 @@
       opacity: 0.85;
     }
 
-    .game-menu-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      width: 100%;
-      margin-top: 0.15rem;
-    }
-
-    .game-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      width: 100%;
-      padding: 0.85rem 1rem;
-      border-radius: 14px;
-      background: rgba(7, 11, 20, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      text-align: left;
-      color: var(--text);
-      transition: border-color 0.2s, transform 0.15s;
-    }
-
-    .game-item:hover {
-      border-color: rgba(124, 179, 255, 0.45);
-      transform: translateY(-1px);
-    }
-
-    .game-item-info {
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-    }
-
-    .game-item-title {
-      font-family: 'Space Grotesk', 'Inter', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .game-item-desc {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .game-pill {
-      flex-shrink: 0;
-      font-size: 0.7rem;
+    .shiny-pill {
+      display: inline-block;
+      margin: 0 auto;
+      font-size: 0.75rem;
       font-weight: 600;
-      padding: 0.22rem 0.6rem;
+      padding: 0.32rem 0.85rem;
       border-radius: 999px;
-      background: rgba(124, 179, 255, 0.12);
-      border: 1px solid rgba(124, 179, 255, 0.35);
+      background: rgba(124, 179, 255, 0.16);
+      border: 1px solid rgba(124, 179, 255, 0.5);
       color: var(--accent);
+      box-shadow: 0 0 14px rgba(124, 179, 255, 0.35);
     }
 
     .modal-btn {
       margin-top: 0.35rem;
       width: 100%;
       background: var(--accent);
-      color: #070b14;
+      color: #050913;
       border: none;
       font-family: 'Inter', sans-serif;
       font-weight: 600;
@@ -648,12 +685,14 @@
       padding: 0.8rem 1.4rem;
       border-radius: 14px;
       cursor: pointer;
-      transition: transform 0.18s, opacity 0.18s;
+      box-shadow: 0 0 20px rgba(124, 179, 255, 0.55);
+      transition: transform 0.18s, box-shadow 0.18s, opacity 0.18s;
     }
 
     .modal-btn:hover {
-      opacity: 0.92;
+      opacity: 0.95;
       transform: translateY(-1px);
+      box-shadow: 0 0 28px rgba(124, 179, 255, 0.85);
     }
 
     .modal-btn:active {
@@ -680,7 +719,8 @@
       right: 1rem;
       background: var(--card);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(124, 179, 255, 0.4);
+      box-shadow: 0 0 16px rgba(124, 179, 255, 0.35);
       width: 40px;
       height: 40px;
       border-radius: 50%;
@@ -705,6 +745,7 @@
       max-height: 100%;
       border-radius: 12px;
       object-fit: contain;
+      box-shadow: 0 0 36px rgba(124, 179, 255, 0.32);
     }
 
     .lb-bar {
@@ -736,13 +777,14 @@
     .lb-nav {
       background: var(--card);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(124, 179, 255, 0.32);
     }
 
     .lb-dl {
       background: var(--accent);
-      color: #070b14;
+      color: #050913;
       font-weight: 600;
+      box-shadow: 0 0 18px rgba(124, 179, 255, 0.6);
     }
   </style>
 </head>
@@ -761,7 +803,7 @@
       </a>
 
       <div class="nav-actions">
-        <button class="nav-icon-btn" id="miniGameBtn" type="button" aria-label="Mini-Games">
+        <button class="nav-icon-btn" id="shinyBtn" type="button" aria-label="Shiny">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z"></path>
             <path d="M19 3v3"></path>
@@ -797,7 +839,10 @@
       <span class="count-badge" id="countBadge">0 koleksi</span>
     </div>
 
-    <p class="cosplayer-tag" id="cosplayerTag" hidden></p>
+    <div class="collection-meta" id="collectionMeta" hidden>
+      <span class="cosplayer-tag" id="cosplayerTag"></span>
+      <span class="source-tag" id="sourceTag"></span>
+    </div>
 
     <section class="grid" id="grid"></section>
   </main>
@@ -832,8 +877,8 @@
     </div>
   </div>
 
-  <!-- Modal Menu Mini-Games (Shiny Button) -->
-  <div class="modal-backdrop" id="miniGameModal" hidden role="dialog" aria-modal="true" aria-labelledby="gameModalTitle">
+  <!-- Modal Shiny -->
+  <div class="modal-backdrop" id="shinyModal" hidden role="dialog" aria-modal="true" aria-labelledby="shinyModalTitle">
     <div class="modal-card">
       <div class="modal-icon" aria-hidden="true">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -842,34 +887,12 @@
           <path d="M17.5 4.5h3"></path>
         </svg>
       </div>
-      <h3 class="modal-title" id="gameModalTitle">Mini-Games</h3>
+      <h3 class="modal-title" id="shinyModalTitle">Shiny</h3>
       <div class="modal-body">
-        <p id="gameModalSub">Choose a themed event to unlock special collections.</p>
-        <div class="game-menu-list">
-          <div class="game-item">
-            <div class="game-item-info">
-              <span class="game-item-title" id="gameSportTitle">Sports</span>
-              <span class="game-item-desc" id="gameSportDesc">Tap timing challenge</span>
-            </div>
-            <span class="game-pill" id="gameSoon1">Soon</span>
-          </div>
-          <div class="game-item">
-            <div class="game-item-info">
-              <span class="game-item-title" id="gameXmasTitle">Christmas</span>
-              <span class="game-item-desc" id="gameXmasDesc">Open a gift box</span>
-            </div>
-            <span class="game-pill" id="gameSoon2">Soon</span>
-          </div>
-          <div class="game-item">
-            <div class="game-item-info">
-              <span class="game-item-title" id="gameHalTitle">Halloween</span>
-              <span class="game-item-desc" id="gameHalDesc">Pick a treat</span>
-            </div>
-            <span class="game-pill" id="gameSoon3">Soon</span>
-          </div>
-        </div>
+        <p id="shinyModalText">Special interactive features will appear here.</p>
+        <span class="shiny-pill" id="shinyStatus">Coming Soon</span>
       </div>
-      <button class="modal-btn" id="gameCloseBtn" type="button">Close</button>
+      <button class="modal-btn" id="shinyCloseBtn" type="button">Close</button>
     </div>
   </div>
 
@@ -901,21 +924,16 @@
         videoLabel: 'Video',
         prev: '← Prev',
         next: 'Next →',
+        sourceLabel: 'Source',
         noticeTitle: 'Notice',
         noticeMain: 'Viren Gallery does not claim ownership of these photos. All credits go to the original cosplayer and photographer. Please visit the original sources such as Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, and others.',
         noticeContact: 'Content removal requests for copyright owners:<br>contact us via TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
         noticeFooter: 'Notice: Viren Gallery does not claim ownership of these photos. All credits go to the original cosplayer and photographer. Sources: Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, and others. Content removal: TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>.',
         noticeBtn: 'Understood',
-        gameModalTitle: 'Mini-Games',
-        gameModalSub: 'Choose a themed event to unlock special collections.',
-        gameSportTitle: 'Sports',
-        gameSportDesc: 'Tap timing challenge',
-        gameXmasTitle: 'Christmas',
-        gameXmasDesc: 'Open a gift box',
-        gameHalTitle: 'Halloween',
-        gameHalDesc: 'Pick a treat',
-        gameSoon: 'Soon',
-        gameClose: 'Close'
+        shinyModalTitle: 'Shiny',
+        shinyModalText: 'Special interactive features will appear here.',
+        shinyStatus: 'Coming Soon',
+        shinyClose: 'Close'
       },
       id: {
         heroSub: 'Discover. Enjoy. Download.',
@@ -932,21 +950,16 @@
         videoLabel: 'Video',
         prev: '← Sebelumnya',
         next: 'Berikutnya →',
+        sourceLabel: 'Sumber',
         noticeTitle: 'Pemberitahuan',
         noticeMain: 'Viren Gallery tidak mengklaim kepemilikan atas foto-foto ini. Seluruh kredit diberikan kepada cosplayer dan fotografer aslinya. Silakan kunjungi sumber asli berupa Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, dan lainnya.',
         noticeContact: 'Pengajuan penghapusan konten bagi pemilik konten:<br>hubungi kami melalui TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
         noticeFooter: 'Pemberitahuan: Viren Gallery tidak mengklaim kepemilikan atas foto-foto ini. Seluruh kredit diberikan kepada cosplayer dan fotografer aslinya. Sumber asli: Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, dan lainnya. Pengajuan penghapusan konten: TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>.',
         noticeBtn: 'Mengerti',
-        gameModalTitle: 'Mini-Game',
-        gameModalSub: 'Pilih tema event untuk membuka koleksi spesial.',
-        gameSportTitle: 'Sports / Atlet',
-        gameSportDesc: 'Tantangan timing olahraga',
-        gameXmasTitle: 'Natal',
-        gameXmasDesc: 'Buka kotak kado',
-        gameHalTitle: 'Halloween',
-        gameHalDesc: 'Ambil permen',
-        gameSoon: 'Segera',
-        gameClose: 'Tutup'
+        shinyModalTitle: 'Shiny',
+        shinyModalText: 'Fitur spesial akan muncul di sini.',
+        shinyStatus: 'Segera',
+        shinyClose: 'Tutup'
       }
     };
 
@@ -962,6 +975,7 @@
       {
         title: 'FragileDaisy Cosplay Grea - Manaria Friends',
         cosplayer: 'FragileDaisy',
+        source: 'Xiaohongshu',
         cover: '1795315053440.png',
         items: [
           { type: 'photo', src: '1795315053440.png', title: '1' },
@@ -972,11 +986,37 @@
       {
         title: '千千结 Cosplay Evanescia - Honkai Star Rail',
         cosplayer: '千千结',
+        source: 'Xiaohongshu',
         cover: '1797667280894.png',
         items: [
           { type: 'photo', src: '1797667280894.png', title: '1' },
           { type: 'photo', src: '1797667284104.png', title: '2' },
           { type: 'photo', src: '1797667287484.png', title: '3' }
+        ]
+      },
+      {
+        title: '牙牙 Cosplay Rem - Re:Zero − Starting Life in Another World',
+        cosplayer: '牙牙',
+        source: 'Xiaohongshu',
+        cover: '牙牙 Rem 1.png',
+        items: [
+          { type: 'photo', src: '牙牙 Rem 1.png', title: '1' },
+          { type: 'photo', src: '牙牙 Rem 2.png', title: '2' },
+          { type: 'photo', src: '牙牙 Rem 3.png', title: '3' },
+          { type: 'photo', src: '牙牙 Rem 4.png', title: '4' }
+        ]
+      },
+      {
+        title: 'NEKO不是小小鹿 Cosplay Remielle - Zenless Zone Zero',
+        cosplayer: 'NEKO不是小小鹿',
+        source: 'Xiaohongshu',
+        cover: 'NEKO不是小小鹿 - Remielle 01.png',
+        items: [
+          { type: 'photo', src: 'NEKO不是小小鹿 - Remielle 01.png', title: '1' },
+          { type: 'photo', src: 'NEKO不是小小鹿 - Remielle 02.png', title: '2' },
+          { type: 'photo', src: 'NEKO不是小小鹿 - Remielle 03.png', title: '3' },
+          { type: 'photo', src: 'NEKO不是小小鹿 - Remielle 04.png', title: '4' },
+          { type: 'photo', src: 'NEKO不是小小鹿 - Remielle 05.png', title: '5' }
         ]
       }
     ];
@@ -986,7 +1026,9 @@
     const backBtn = document.getElementById('backBtn');
     const sectionTitle = document.getElementById('sectionTitle');
     const countBadge = document.getElementById('countBadge');
+    const collectionMeta = document.getElementById('collectionMeta');
     const cosplayerTag = document.getElementById('cosplayerTag');
+    const sourceTag = document.getElementById('sourceTag');
     const homeLogo = document.getElementById('homeLogo');
     const heroSub = document.getElementById('heroSub');
     const heroBtn = document.getElementById('heroBtn');
@@ -1000,20 +1042,12 @@
     const noticeContact = document.getElementById('noticeContact');
     const noticeCloseBtn = document.getElementById('noticeCloseBtn');
 
-    const miniGameBtn = document.getElementById('miniGameBtn');
-    const miniGameModal = document.getElementById('miniGameModal');
-    const gameModalTitle = document.getElementById('gameModalTitle');
-    const gameModalSub = document.getElementById('gameModalSub');
-    const gameSportTitle = document.getElementById('gameSportTitle');
-    const gameSportDesc = document.getElementById('gameSportDesc');
-    const gameXmasTitle = document.getElementById('gameXmasTitle');
-    const gameXmasDesc = document.getElementById('gameXmasDesc');
-    const gameHalTitle = document.getElementById('gameHalTitle');
-    const gameHalDesc = document.getElementById('gameHalDesc');
-    const gameSoon1 = document.getElementById('gameSoon1');
-    const gameSoon2 = document.getElementById('gameSoon2');
-    const gameSoon3 = document.getElementById('gameSoon3');
-    const gameCloseBtn = document.getElementById('gameCloseBtn');
+    const shinyBtn = document.getElementById('shinyBtn');
+    const shinyModal = document.getElementById('shinyModal');
+    const shinyModalTitle = document.getElementById('shinyModalTitle');
+    const shinyModalText = document.getElementById('shinyModalText');
+    const shinyStatus = document.getElementById('shinyStatus');
+    const shinyCloseBtn = document.getElementById('shinyCloseBtn');
 
     const lightbox = document.getElementById('lightbox');
     const lbMediaWrap = document.getElementById('lbMediaWrap');
@@ -1040,18 +1074,10 @@
       noticeContact.innerHTML = t.noticeContact;
       noticeCloseBtn.textContent = t.noticeBtn;
       footerNotice.innerHTML = t.noticeFooter;
-      gameModalTitle.textContent = t.gameModalTitle;
-      gameModalSub.textContent = t.gameModalSub;
-      gameSportTitle.textContent = t.gameSportTitle;
-      gameSportDesc.textContent = t.gameSportDesc;
-      gameXmasTitle.textContent = t.gameXmasTitle;
-      gameXmasDesc.textContent = t.gameXmasDesc;
-      gameHalTitle.textContent = t.gameHalTitle;
-      gameHalDesc.textContent = t.gameHalDesc;
-      gameSoon1.textContent = t.gameSoon;
-      gameSoon2.textContent = t.gameSoon;
-      gameSoon3.textContent = t.gameSoon;
-      gameCloseBtn.textContent = t.gameClose;
+      shinyModalTitle.textContent = t.shinyModalTitle;
+      shinyModalText.textContent = t.shinyModalText;
+      shinyStatus.textContent = t.shinyStatus;
+      shinyCloseBtn.textContent = t.shinyClose;
       btnEn.classList.toggle('active', currentLang === 'en');
       btnId.classList.toggle('active', currentLang === 'id');
     }
@@ -1082,20 +1108,26 @@
       noticeModal.hidden = true;
     });
 
-    miniGameBtn.addEventListener('click', () => {
-      miniGameModal.hidden = false;
+    shinyBtn.addEventListener('click', () => {
+      shinyModal.hidden = false;
     });
-    gameCloseBtn.addEventListener('click', () => {
-      miniGameModal.hidden = true;
+    shinyCloseBtn.addEventListener('click', () => {
+      shinyModal.hidden = true;
     });
-    miniGameModal.addEventListener('click', (e) => {
-      if (e.target === miniGameModal) miniGameModal.hidden = true;
+    shinyModal.addEventListener('click', (e) => {
+      if (e.target === shinyModal) shinyModal.hidden = true;
     });
+
+    function mediaUrl(path) {
+      return encodeURI(path);
+    }
 
     async function downloadFile(url, filename, event) {
       if (event) event.stopPropagation();
+      const encoded = mediaUrl(url);
       try {
-        const res = await fetch(url);
+        const res = await fetch(encoded);
+        if (!res.ok) throw new Error('fetch failed');
         const blob = await res.blob();
         const blobUrl = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -1106,7 +1138,7 @@
         a.remove();
         URL.revokeObjectURL(blobUrl);
       } catch (err) {
-        window.open(url, '_blank');
+        window.open(encoded, '_blank');
       }
     }
 
@@ -1121,7 +1153,7 @@
       currentFolderIndex = null;
       heroSection.hidden = false;
       backBtn.hidden = true;
-      cosplayerTag.hidden = true;
+      collectionMeta.hidden = true;
       sectionTitle.innerHTML = `${camSvgSmall} ${t.album}`;
       const fUnit = folders.length === 1 ? t.folderUnit : t.foldersUnit;
       countBadge.textContent = `${folders.length} ${fUnit}`;
@@ -1129,17 +1161,21 @@
 
       folders.forEach((folder, idx) => {
         const fileUnit = folder.items.length === 1 ? t.fileUnit : t.filesUnit;
+        const sourceLine = folder.source
+          ? `<div class="card-source">${t.sourceLabel}: ${folder.source}</div>`
+          : '';
         const card = document.createElement('article');
         card.className = 'card';
         card.innerHTML = `
           <div class="thumb-wrap">
-            <img src="${folder.cover}" alt="${folder.title}" loading="lazy" />
+            <img src="${mediaUrl(folder.cover)}" alt="${folder.title}" loading="lazy" />
             <span class="badge">${folder.items.length} ${fileUnit}</span>
           </div>
           <div class="card-body">
             <div>
               <div class="card-title">${folder.title}</div>
               <div class="card-sub">${folder.cosplayer ? `Name: ${folder.cosplayer}` : `${folder.items.length} ${fileUnit}`}</div>
+              ${sourceLine}
             </div>
             <button class="btn-download" type="button">${t.openFolder}</button>
           </div>
@@ -1159,18 +1195,29 @@
       const fileUnit = folder.items.length === 1 ? t.fileUnit : t.filesUnit;
       countBadge.textContent = `${folder.items.length} ${fileUnit}`;
 
+      let hasMeta = false;
       if (folder.cosplayer) {
         cosplayerTag.textContent = `Name: ${folder.cosplayer}`;
         cosplayerTag.hidden = false;
+        hasMeta = true;
       } else {
         cosplayerTag.hidden = true;
       }
+
+      if (folder.source) {
+        sourceTag.textContent = `${t.sourceLabel}: ${folder.source}`;
+        sourceTag.hidden = false;
+        hasMeta = true;
+      } else {
+        sourceTag.hidden = true;
+      }
+      collectionMeta.hidden = !hasMeta;
 
       grid.innerHTML = '';
       folder.items.forEach((item, idx) => {
         const card = document.createElement('article');
         card.className = 'card';
-        const thumbSrc = item.type === 'video' ? (item.thumb || folder.cover) : item.src;
+        const thumbSrc = mediaUrl(item.type === 'video' ? (item.thumb || folder.cover) : item.src);
         const altText = formatItemTitle(item);
         card.innerHTML = `
           <div class="thumb-wrap">
@@ -1179,10 +1226,11 @@
             ${item.type === 'video' ? '<div class="play-icon">▶</div>' : ''}
           </div>
           <div class="card-body">
-            <button class="btn-download" type="button" onclick="downloadFile('${item.src}', '${item.src}', event)">${t.download}</button>
+            <button class="btn-download" type="button">${t.download}</button>
           </div>
         `;
         card.querySelector('.thumb-wrap').addEventListener('click', () => openLightbox(idx));
+        card.querySelector('.btn-download').addEventListener('click', (e) => downloadFile(item.src, item.src, e));
         grid.appendChild(card);
       });
 
@@ -1202,21 +1250,22 @@
       const folder = folders[currentFolderIndex];
       const item = folder.items[currentIndex];
       const titleText = formatItemTitle(item);
+      const srcUrl = mediaUrl(item.src);
       lbMediaWrap.innerHTML = '';
       if (item.type === 'video') {
         const video = document.createElement('video');
-        video.src = item.src;
+        video.src = srcUrl;
         video.controls = true;
         video.autoplay = true;
         lbMediaWrap.appendChild(video);
       } else {
         const img = document.createElement('img');
-        img.src = item.src;
+        img.src = srcUrl;
         img.alt = titleText;
         lbMediaWrap.appendChild(img);
       }
       lbTitle.textContent = '';
-      lbDownload.href = item.src;
+      lbDownload.href = srcUrl;
       lbDownload.setAttribute('download', item.src);
       lbDownload.onclick = (e) => {
         e.preventDefault();
@@ -1287,14 +1336,14 @@
     function initParticles() {
       pWidth = pCanvas.width = window.innerWidth;
       pHeight = pCanvas.height = window.innerHeight;
-      const count = Math.min(55, Math.floor((pWidth * pHeight) / 16000));
+      const count = Math.min(72, Math.floor((pWidth * pHeight) / 13500));
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * pWidth,
         y: Math.random() * pHeight,
-        r: Math.random() * 1.8 + 0.6,
-        vx: (Math.random() - 0.5) * 0.25,
-        vy: -Math.random() * 0.35 - 0.08,
-        alpha: Math.random() * 0.6 + 0.2
+        r: Math.random() * 2.1 + 0.7,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: -Math.random() * 0.42 - 0.1,
+        alpha: Math.random() * 0.65 + 0.25
       }));
     }
 
@@ -1310,10 +1359,14 @@
         if (p.x < -10) p.x = pWidth + 10;
         if (p.x > pWidth + 10) p.x = -10;
 
+        pCtx.save();
         pCtx.beginPath();
         pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        pCtx.fillStyle = `rgba(124, 179, 255, ${p.alpha})`;
+        pCtx.fillStyle = `rgba(155, 206, 255, ${p.alpha})`;
+        pCtx.shadowColor = 'rgba(124, 179, 255, 0.9)';
+        pCtx.shadowBlur = 10;
         pCtx.fill();
+        pCtx.restore();
       }
       requestAnimationFrame(drawParticles);
     }
