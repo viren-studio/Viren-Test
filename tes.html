@@ -1380,7 +1380,7 @@
       filter: none !important;
     }
 
-    /* Tetap pertahankan blur sensitif (gambar, nama, sumber) meski Reduce Effects aktif */
+    /* Tetap pertahankan blur sensitif (gambar, judul/nama, sumber) meski Reduce Effects aktif */
     body.reduce-effects .thumb-wrap.is-blurred img,
     body.reduce-effects .lb-media-wrap.is-blurred img,
     body.reduce-effects .lb-media-wrap.is-blurred video,
@@ -2226,7 +2226,6 @@
     let isDownloadingAll = false;
     let searchQuery = '';
 
-    // Gacha state
     let gachaSpinning = false;
     let gachaPickedIndex = null;
     let gachaStatusKey = 'shinyStatusReady';
@@ -2244,6 +2243,29 @@
       return Boolean(folder && folder.sensitive && blurSensitive);
     }
 
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeRegExp(str) {
+      return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function formatTitleWithBlur(folder) {
+      const escapedTitle = escapeHtml(folder.title);
+      if (!isFolderBlurred(folder) || !folder.cosplayer) {
+        return escapedTitle;
+      }
+      const escapedName = escapeHtml(folder.cosplayer);
+      const regex = new RegExp(escapeRegExp(escapedName), 'g');
+      return escapedTitle.replace(regex, `<span class="text-blur">${escapedName}</span>`);
+    }
+
     function syncBodyPaddingForNavbar() {
       if (!mainNavbar) return;
       const h = Math.ceil(mainNavbar.getBoundingClientRect().height);
@@ -2252,18 +2274,39 @@
       }
     }
 
-    function attachSmoothImageLoad(img, wrap) {
+    function getFallbackSrcs(rawSrc) {
+      const base = rawSrc.replace(/\.(png|jpe?g|webp)$/i, '');
+      const list = [rawSrc];
+      ['.png', '.jpg', '.jpeg', '.webp'].forEach((ext) => {
+        const candidate = `${base}${ext}`;
+        if (!list.includes(candidate)) list.push(candidate);
+      });
+      return list;
+    }
+
+    function attachSmoothImageLoad(img, wrap, rawSrc) {
+      const candidates = rawSrc ? getFallbackSrcs(rawSrc) : [];
+      let fallbackIdx = 0;
+
       const reveal = () => {
         img.classList.add('loaded');
         if (wrap) wrap.classList.add('loaded');
       };
+
+      const onError = () => {
+        fallbackIdx++;
+        if (fallbackIdx < candidates.length) {
+          img.src = mediaUrl(candidates[fallbackIdx]);
+        } else if (wrap) {
+          wrap.classList.add('loaded');
+        }
+      };
+
       if (img.complete && img.naturalWidth > 0) {
         reveal();
       } else {
         img.addEventListener('load', reveal, { once: true });
-        img.addEventListener('error', () => {
-          if (wrap) wrap.classList.add('loaded');
-        }, { once: true });
+        img.addEventListener('error', onError);
       }
     }
 
@@ -2449,15 +2492,6 @@
       }
     });
 
-    function escapeHtml(value) {
-      return String(value ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
     function safeExternalUrl(url) {
       if (!url) return '';
       try {
@@ -2610,7 +2644,7 @@
       } else if (gachaPickedIndex !== null && folders[gachaPickedIndex]) {
         const picked = folders[gachaPickedIndex];
         const blurred = isFolderBlurred(picked);
-        gachaResultTitle.textContent = picked.title;
+        gachaResultTitle.innerHTML = formatTitleWithBlur(picked);
         gachaResultSub.innerHTML = picked.cosplayer
           ? `${t.nameLabel}: <span class="${blurred ? 'text-blur' : ''}">${escapeHtml(picked.cosplayer)}</span>`
           : '';
@@ -2717,7 +2751,6 @@
       }
     });
 
-    /* Horizontal Slot Reel Gacha Logic */
     function stopGachaSpin() {
       if (gachaRafId !== null) {
         cancelAnimationFrame(gachaRafId);
@@ -2827,7 +2860,7 @@
           }
           const picked = folders[targetIndex];
           const blurred = isFolderBlurred(picked);
-          gachaResultTitle.textContent = picked.title;
+          gachaResultTitle.innerHTML = formatTitleWithBlur(picked);
           gachaResultSub.innerHTML = picked.cosplayer
             ? `${t.nameLabel}: <span class="${blurred ? 'text-blur' : ''}">${escapeHtml(picked.cosplayer)}</span>`
             : '';
@@ -3014,13 +3047,13 @@
         card.className = 'card';
         card.innerHTML = `
           <div class="thumb-wrap${blurred ? ' is-blurred' : ''}">
-            <img src="${mediaUrl(folder.cover)}" alt="${escapeHtml(folder.title)}" loading="lazy" decoding="async" />
+            <img src="${mediaUrl(folder.cover)}" alt="${escapeHtml(folder.title)}" loading="eager" decoding="async" />
             <span class="badge">${folder.items.length} ${fileUnit}</span>
             ${blurred ? `<span class="blur-tag">${escapeHtml(t.blurBadge)}</span>` : ''}
           </div>
           <div class="card-body">
             <div>
-              <div class="card-title">${escapeHtml(folder.title)}</div>
+              <div class="card-title">${formatTitleWithBlur(folder)}</div>
               <div class="card-sub">${nameDisplay}</div>
               ${sourceLine}
             </div>
@@ -3029,7 +3062,7 @@
         `;
         const wrap = card.querySelector('.thumb-wrap');
         const img = wrap.querySelector('img');
-        attachSmoothImageLoad(img, wrap);
+        attachSmoothImageLoad(img, wrap, folder.cover);
         card.addEventListener('click', () => {
           renderFolderItems(idx);
           pushNavState({ view: 'folder', folderIndex: idx });
@@ -3052,7 +3085,7 @@
       if (!isDownloadingAll) {
         downloadAllBtn.textContent = t.downloadAll;
       }
-      sectionTitle.textContent = folder.title;
+      sectionTitle.innerHTML = formatTitleWithBlur(folder);
       const fileUnit = folder.items.length === 1 ? t.fileUnit : t.filesUnit;
       countBadge.textContent = `${folder.items.length} ${fileUnit}`;
 
@@ -3090,7 +3123,8 @@
       folder.items.forEach((item, idx) => {
         const card = document.createElement('article');
         card.className = 'card';
-        const thumbSrc = mediaUrl(item.type === 'video' ? (item.thumb || folder.cover) : item.src);
+        const rawThumb = item.type === 'video' ? (item.thumb || folder.cover) : item.src;
+        const thumbSrc = mediaUrl(rawThumb);
         const altText = formatItemTitle(item);
         card.innerHTML = `
           <div class="thumb-wrap${blurred ? ' is-blurred' : ''}">
@@ -3105,7 +3139,7 @@
         `;
         const wrap = card.querySelector('.thumb-wrap');
         const img = wrap.querySelector('img');
-        attachSmoothImageLoad(img, wrap);
+        attachSmoothImageLoad(img, wrap, rawThumb);
         wrap.addEventListener('click', () => openLightbox(idx));
         card.querySelector('.btn-download').addEventListener('click', (e) => downloadFile(item.src, item.src, e));
         grid.appendChild(card);
@@ -3145,7 +3179,7 @@
         img.src = srcUrl;
         img.alt = titleText;
         img.decoding = 'async';
-        attachSmoothImageLoad(img, null);
+        attachSmoothImageLoad(img, null, item.src);
         lbMediaWrap.appendChild(img);
       }
       lbTitle.textContent = '';
