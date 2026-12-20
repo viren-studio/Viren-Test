@@ -335,7 +335,6 @@
       box-shadow: 0 0 20px rgba(124, 179, 255, 0.45);
     }
 
-    /* Kolom Search UI selaras dengan .download-all-btn: teks pojok kiri, kaca pembesar / tombol X putih di pojok kanan */
     .search-bar {
       position: relative;
       display: flex;
@@ -361,7 +360,6 @@
       appearance: none;
     }
 
-    /* Sembunyikan tombol X bawaan browser yang warnanya biru */
     .search-input::-webkit-search-cancel-button,
     .search-input::-webkit-search-decoration,
     .search-input::-webkit-search-results-button,
@@ -398,7 +396,8 @@
       pointer-events: none;
     }
 
-    .search-icon svg {
+    .search-icon svg,
+    .search-clear svg {
       width: 18px;
       height: 18px;
       stroke: currentColor;
@@ -416,12 +415,6 @@
     .search-clear:hover {
       opacity: 1;
       transform: scale(1.08);
-    }
-
-    .search-clear svg {
-      width: 18px;
-      height: 18px;
-      stroke: currentColor;
     }
 
     .empty-state {
@@ -586,12 +579,30 @@
       box-shadow: 0 0 18px rgba(124, 179, 255, 0.2);
     }
 
+    /* Smooth Loading: Skeleton Shimmer & Fade-in saat gambar selesai dimuat */
+    @keyframes skeletonShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
     .thumb-wrap {
       position: relative;
       aspect-ratio: 3 / 4;
-      background: #0a0f1c;
+      background: linear-gradient(
+        110deg,
+        #0a0f1c 25%,
+        rgba(124, 179, 255, 0.12) 50%,
+        #0a0f1c 75%
+      );
+      background-size: 200% 100%;
+      animation: skeletonShimmer 1.4s ease-in-out infinite;
       overflow: hidden;
       cursor: pointer;
+    }
+
+    .thumb-wrap.loaded {
+      background: #0a0f1c;
+      animation: none;
     }
 
     .thumb-wrap::after {
@@ -607,6 +618,12 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .thumb-wrap img.loaded {
+      opacity: 1;
     }
 
     .badge {
@@ -1033,6 +1050,15 @@
       box-shadow: 0 0 22px rgba(124, 179, 255, 0.16);
     }
 
+    .lb-media-wrap img {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .lb-media-wrap img.loaded {
+      opacity: 1;
+    }
+
     .lb-bar {
       display: flex;
       flex-wrap: nowrap;
@@ -1071,7 +1097,7 @@
       font-weight: 600;
     }
 
-    /* Mode Kurangi Efek (Aktif hanya saat pengguna menyalakan toggle di Pengaturan) */
+    /* Mode Kurangi Efek */
     body.reduce-effects::before,
     body.reduce-effects #particles,
     body.reduce-effects .hero::after,
@@ -1113,6 +1139,10 @@
 
     body.reduce-effects .hero {
       background: var(--card);
+    }
+
+    body.reduce-effects .thumb-wrap {
+      background: #0a0f1c;
     }
   </style>
 </head>
@@ -1222,7 +1252,7 @@
     </div>
   </footer>
 
-  <!-- Modal Notice / Pemberitahuan -->
+  <!-- Modal Notice -->
   <div class="modal-backdrop" id="noticeModal" hidden role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
     <div class="modal-card">
       <div class="modal-icon" aria-hidden="true">
@@ -1241,7 +1271,7 @@
     </div>
   </div>
 
-  <!-- Modal Settings / Pengaturan (Hanya Kurangi Efek) -->
+  <!-- Modal Settings -->
   <div class="modal-backdrop" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
     <div class="modal-card">
       <div class="modal-icon" aria-hidden="true">
@@ -1501,6 +1531,21 @@
     const pCtx = pCanvas.getContext('2d');
     let pWidth, pHeight, particles;
     let particlesRafId = null;
+
+    function attachSmoothImageLoad(img, wrap) {
+      const reveal = () => {
+        img.classList.add('loaded');
+        if (wrap) wrap.classList.add('loaded');
+      };
+      if (img.complete && img.naturalWidth > 0) {
+        reveal();
+      } else {
+        img.addEventListener('load', reveal, { once: true });
+        img.addEventListener('error', () => {
+          if (wrap) wrap.classList.add('loaded');
+        }, { once: true });
+      }
+    }
 
     function initParticles() {
       pWidth = pCanvas.width = window.innerWidth;
@@ -1776,7 +1821,6 @@
       noticeModal.hidden = true;
     });
 
-    /* Navigasi riwayat browser agar tombol back bawaan HP mundur 1 langkah, bukan keluar dari web */
     function pushNavState(state) {
       try {
         history.pushState(state, '');
@@ -2001,7 +2045,7 @@
         card.className = 'card';
         card.innerHTML = `
           <div class="thumb-wrap">
-            <img src="${mediaUrl(folder.cover)}" alt="${escapeHtml(folder.title)}" loading="lazy" />
+            <img src="${mediaUrl(folder.cover)}" alt="${escapeHtml(folder.title)}" loading="lazy" decoding="async" />
             <span class="badge">${folder.items.length} ${fileUnit}</span>
           </div>
           <div class="card-body">
@@ -2013,6 +2057,9 @@
             <button class="btn-download" type="button">${t.openFolder}</button>
           </div>
         `;
+        const wrap = card.querySelector('.thumb-wrap');
+        const img = wrap.querySelector('img');
+        attachSmoothImageLoad(img, wrap);
         card.addEventListener('click', () => {
           renderFolderItems(idx);
           pushNavState({ view: 'folder', folderIndex: idx });
@@ -2067,7 +2114,7 @@
         const altText = formatItemTitle(item);
         card.innerHTML = `
           <div class="thumb-wrap">
-            <img src="${thumbSrc}" alt="${escapeHtml(altText)}" loading="lazy" />
+            <img src="${thumbSrc}" alt="${escapeHtml(altText)}" loading="eager" decoding="async" />
             <span class="badge">${item.type === 'video' ? 'VIDEO' : 'HD'}</span>
             ${item.type === 'video' ? '<div class="play-icon">▶</div>' : ''}
           </div>
@@ -2075,7 +2122,10 @@
             <button class="btn-download" type="button">${t.download}</button>
           </div>
         `;
-        card.querySelector('.thumb-wrap').addEventListener('click', () => openLightbox(idx));
+        const wrap = card.querySelector('.thumb-wrap');
+        const img = wrap.querySelector('img');
+        attachSmoothImageLoad(img, wrap);
+        wrap.addEventListener('click', () => openLightbox(idx));
         card.querySelector('.btn-download').addEventListener('click', (e) => downloadFile(item.src, item.src, e));
         grid.appendChild(card);
       });
@@ -2111,6 +2161,8 @@
         const img = document.createElement('img');
         img.src = srcUrl;
         img.alt = titleText;
+        img.decoding = 'async';
+        attachSmoothImageLoad(img, null);
         lbMediaWrap.appendChild(img);
       }
       lbTitle.textContent = '';
