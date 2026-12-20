@@ -335,7 +335,7 @@
       box-shadow: 0 0 20px rgba(124, 179, 255, 0.45);
     }
 
-    /* Kolom Search UI selaras dengan .download-all-btn: teks pojok kiri, kaca pembesar pojok kanan */
+    /* Kolom Search UI selaras dengan .download-all-btn: teks pojok kiri, kaca pembesar / tombol X putih di pojok kanan */
     .search-bar {
       position: relative;
       display: flex;
@@ -357,6 +357,18 @@
       outline: none;
       box-shadow: 0 0 14px rgba(124, 179, 255, 0.16);
       transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    /* Sembunyikan tombol X bawaan browser yang warnanya biru */
+    .search-input::-webkit-search-cancel-button,
+    .search-input::-webkit-search-decoration,
+    .search-input::-webkit-search-results-button,
+    .search-input::-webkit-search-results-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
     }
 
     .search-input::placeholder {
@@ -370,14 +382,46 @@
       box-shadow: 0 0 20px rgba(124, 179, 255, 0.32);
     }
 
-    .search-icon {
+    .search-icon,
+    .search-clear {
       position: absolute;
-      right: 1rem;
+      right: 0.95rem;
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      opacity: 0.9;
+    }
+
+    .search-icon {
+      pointer-events: none;
+    }
+
+    .search-icon svg {
       width: 18px;
       height: 18px;
-      stroke: var(--text);
-      pointer-events: none;
-      opacity: 0.9;
+      stroke: currentColor;
+    }
+
+    .search-clear {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      border-radius: 50%;
+      transition: opacity 0.15s, transform 0.15s;
+    }
+
+    .search-clear:hover {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    .search-clear svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
     }
 
     .empty-state {
@@ -1130,10 +1174,18 @@
         autocomplete="off"
         aria-label="Search collections"
       />
-      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="8"></circle>
-        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-      </svg>
+      <span class="search-icon" id="searchIcon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+      <button type="button" class="search-clear" id="searchClearBtn" hidden aria-label="Clear search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
     </div>
 
     <div class="section-head" id="galeri">
@@ -1388,6 +1440,8 @@
     const heroVideo = document.getElementById('heroVideo');
     const searchBar = document.getElementById('searchBar');
     const searchInput = document.getElementById('searchInput');
+    const searchIcon = document.getElementById('searchIcon');
+    const searchClearBtn = document.getElementById('searchClearBtn');
     const grid = document.getElementById('grid');
     const backBtn = document.getElementById('backBtn');
     const sectionTitle = document.getElementById('sectionTitle');
@@ -1539,8 +1593,25 @@
       applyReduceEffects(enabled);
     });
 
+    function syncSearchIcons() {
+      const hasText = searchInput.value.length > 0;
+      searchIcon.hidden = hasText;
+      searchClearBtn.hidden = !hasText;
+    }
+
     searchInput.addEventListener('input', () => {
       searchQuery = searchInput.value.trim().toLowerCase();
+      syncSearchIcons();
+      if (currentFolderIndex === null) {
+        renderFolders();
+      }
+    });
+
+    searchClearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      syncSearchIcons();
+      searchInput.focus();
       if (currentFolderIndex === null) {
         renderFolders();
       }
@@ -1680,24 +1751,84 @@
       noticeModal.hidden = true;
     });
 
+    /* Navigasi riwayat browser agar tombol back bawaan HP mundur 1 langkah, bukan keluar dari web */
+    function pushNavState(state) {
+      try {
+        history.pushState(state, '');
+      } catch (err) {}
+    }
+
+    function goBackOrClose(expectedView, fallbackFn) {
+      if (history.state && history.state.view === expectedView) {
+        history.back();
+      } else {
+        fallbackFn();
+      }
+    }
+
+    window.addEventListener('popstate', (e) => {
+      const state = e.state;
+
+      if (!settingsModal.hidden && (!state || state.view !== 'settings')) {
+        settingsModal.hidden = true;
+      }
+      if (!shinyModal.hidden && (!state || state.view !== 'shiny')) {
+        shinyModal.hidden = true;
+      }
+      if (!lightbox.hidden && (!state || state.view !== 'lightbox')) {
+        closeLightboxUI();
+      }
+
+      if (!state || state.view === 'home') {
+        if (currentFolderIndex !== null) {
+          renderFolders();
+        }
+      } else if (state.view === 'folder') {
+        if (typeof state.folderIndex === 'number' && folders[state.folderIndex]) {
+          if (currentFolderIndex !== state.folderIndex) {
+            renderFolderItems(state.folderIndex, false);
+          }
+        }
+      } else if (state.view === 'lightbox') {
+        if (typeof state.folderIndex === 'number' && folders[state.folderIndex]) {
+          if (currentFolderIndex !== state.folderIndex) {
+            renderFolderItems(state.folderIndex, false);
+          }
+          currentIndex = typeof state.index === 'number' ? state.index : 0;
+          updateLightbox();
+          lightbox.hidden = false;
+        }
+      } else if (state.view === 'settings') {
+        settingsModal.hidden = false;
+      } else if (state.view === 'shiny') {
+        shinyModal.hidden = false;
+      }
+    });
+
     settingsBtn.addEventListener('click', () => {
       settingsModal.hidden = false;
+      pushNavState({ view: 'settings' });
     });
     settingsCloseBtn.addEventListener('click', () => {
-      settingsModal.hidden = true;
+      goBackOrClose('settings', () => { settingsModal.hidden = true; });
     });
     settingsModal.addEventListener('click', (e) => {
-      if (e.target === settingsModal) settingsModal.hidden = true;
+      if (e.target === settingsModal) {
+        goBackOrClose('settings', () => { settingsModal.hidden = true; });
+      }
     });
 
     shinyBtn.addEventListener('click', () => {
       shinyModal.hidden = false;
+      pushNavState({ view: 'shiny' });
     });
     shinyCloseBtn.addEventListener('click', () => {
-      shinyModal.hidden = true;
+      goBackOrClose('shiny', () => { shinyModal.hidden = true; });
     });
     shinyModal.addEventListener('click', (e) => {
-      if (e.target === shinyModal) shinyModal.hidden = true;
+      if (e.target === shinyModal) {
+        goBackOrClose('shiny', () => { shinyModal.hidden = true; });
+      }
     });
 
     function mediaUrl(path) {
@@ -1745,9 +1876,7 @@
           try {
             await downloadFile(item.src, item.src);
             okCount++;
-          } catch (err) {
-            // lanjut ke file berikutnya
-          }
+          } catch (err) {}
           await new Promise((r) => setTimeout(r, 1100));
         }
         isDownloadingAll = false;
@@ -1772,9 +1901,7 @@
           const filename = item.src.split('/').pop() || `file-${i + 1}`;
           zip.file(filename, blob);
           addedCount++;
-        } catch (err) {
-          // skip file yang gagal di-fetch
-        }
+        } catch (err) {}
       }
 
       if (addedCount > 0) {
@@ -1861,7 +1988,10 @@
             <button class="btn-download" type="button">${t.openFolder}</button>
           </div>
         `;
-        card.addEventListener('click', () => renderFolderItems(idx));
+        card.addEventListener('click', () => {
+          renderFolderItems(idx);
+          pushNavState({ view: 'folder', folderIndex: idx });
+        });
         grid.appendChild(card);
       });
 
@@ -1937,6 +2067,7 @@
       currentIndex = index;
       updateLightbox();
       lightbox.hidden = false;
+      pushNavState({ view: 'lightbox', folderIndex: currentFolderIndex, index });
     }
 
     function updateLightbox() {
@@ -1966,9 +2097,13 @@
       };
     }
 
-    function closeLightbox() {
+    function closeLightboxUI() {
       lightbox.hidden = true;
       lbMediaWrap.innerHTML = '';
+    }
+
+    function closeLightbox() {
+      goBackOrClose('lightbox', closeLightboxUI);
     }
 
     lbClose.addEventListener('click', closeLightbox);
@@ -2013,13 +2148,25 @@
       }
     }, { passive: true });
 
-    backBtn.addEventListener('click', renderFolders);
-    homeLogo.addEventListener('click', (e) => {
-      e.preventDefault();
-      renderFolders();
+    backBtn.addEventListener('click', () => {
+      goBackOrClose('folder', renderFolders);
     });
 
+    homeLogo.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (currentFolderIndex !== null) {
+        goBackOrClose('folder', renderFolders);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    try {
+      history.replaceState({ view: 'home' }, '');
+    } catch (err) {}
+
     applyStaticText();
+    syncSearchIcons();
     renderFolders();
     syncFastScroll();
 
