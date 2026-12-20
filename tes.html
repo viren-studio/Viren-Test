@@ -4,686 +4,1663 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Viren Gallery</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <meta name="google-site-verification" content="LvllIZJcSoXr66swOnKKtln_8wVJVEKbnZBtfCF49iE" />
+  <meta name="description" content="Viren Gallery — curated cosplay photo collections, HD previews, and ZIP downloads." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Viren Gallery" />
+  <meta property="og:title" content="Viren Gallery" />
+  <meta property="og:description" content="Discover, enjoy, and download curated cosplay collections." />
+  <meta property="og:url" content="https://viren-studio.github.io/Viren/" />
+  <meta property="og:image" content="https://viren-studio.github.io/Viren/banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- PWA & Mobile Theme -->
+  <meta name="theme-color" content="#070b14" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
   <style>
-    :root {
-      --bg: #0b0e14;
-      --card: #121722;
-      --card-border: #1e2638;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #3b82f6;
-      --accent-glow: rgba(59, 130, 246, 0.35);
+    @property --angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #070b14;
+      --card: #0e1422;
+      --border: rgba(124, 179, 255, 0.12);
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #7cb3ff;
+      --accent-bright: #c7e0ff;
+      --glow-soft: 0 0 12px rgba(124, 179, 255, 0.12);
+      --glow-hero: 0 0 22px rgba(124, 179, 255, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
+      font-family: 'Inter', sans-serif;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
       overflow-x: hidden;
     }
 
-    /* Header */
-    header {
+    body::before {
+      content: '';
+      position: fixed;
+      inset: -10%;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(124, 179, 255, 0.08), transparent 44%),
+        radial-gradient(circle at 84% 24%, rgba(56, 189, 248, 0.06), transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(59, 130, 246, 0.07), transparent 54%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 2rem, 1120px);
+      margin-inline: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .navbar {
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(124, 179, 255, 0.14);
+      background: rgba(7, 11, 20, 0.88);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 14px rgba(7, 11, 20, 0.45);
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 20;
+    }
+
+    .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
-      background: rgba(11, 14, 20, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--card-border);
+      gap: 1rem;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .logo {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: 1.45rem;
       font-weight: 700;
-      font-size: 1.15rem;
-      cursor: pointer;
-    }
-    .brand span { color: var(--accent); }
-
-    .header-actions {
-      display: flex;
+      letter-spacing: -0.03em;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 0.5rem;
     }
 
-    .icon-btn {
+    .logo span {
+      color: var(--accent);
+      font-style: normal;
+      text-shadow: 0 0 8px rgba(124, 179, 255, 0.25);
+    }
+
+    .cam-icon {
+      width: 22px;
+      height: 22px;
+      stroke: var(--text);
+      flex-shrink: 0;
+    }
+
+    .cam-icon.small {
+      width: 20px;
+      height: 20px;
+      stroke: var(--accent);
+      filter: drop-shadow(0 0 4px rgba(124, 179, 255, 0.28));
+    }
+
+    .nav-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-icon-btn {
       width: 34px;
       height: 34px;
-      border-radius: 999px;
-      border: 1px solid var(--card-border);
+      border-radius: 50%;
+      border: 1px solid rgba(124, 179, 255, 0.28);
       background: var(--card);
-      color: var(--text);
+      color: var(--accent);
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: 0.2s;
+      box-shadow: var(--glow-soft);
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
     }
-    .icon-btn:hover { border-color: var(--accent); }
 
-    .lang-toggle {
-      display: flex;
+    .nav-icon-btn:hover {
+      border-color: var(--accent);
+      transform: scale(1.05);
+      box-shadow: 0 0 14px rgba(124, 179, 255, 0.32);
+    }
+
+    .lang-switch {
+      display: inline-flex;
       background: var(--card);
-      border: 1px solid var(--card-border);
+      border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 2px;
-      cursor: pointer;
+      padding: 0.2rem;
+      gap: 0.15rem;
     }
-    .lang-toggle button {
-      border: none;
+
+    .lang-btn {
       background: transparent;
+      border: none;
       color: var(--muted);
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 0.3rem 0.65rem;
       border-radius: 999px;
       cursor: pointer;
-      transition: 0.2s;
+      transition: background 0.2s, color 0.2s;
     }
-    .lang-toggle button.active {
+
+    .lang-btn.active {
       background: var(--accent);
-      color: #fff;
+      color: #070b14;
+      box-shadow: 0 0 10px rgba(124, 179, 255, 0.3);
     }
 
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    /* Animated Hero Banner */
     .hero {
       position: relative;
-      border-radius: 16px;
-      padding: 2px;
-      margin-bottom: 20px;
+      margin-top: 1.5rem;
+      border-radius: 18px;
       overflow: hidden;
-      background: var(--card-border);
+      min-height: 290px;
+      display: flex;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid rgba(124, 179, 255, 0.24);
+      box-shadow: var(--glow-hero);
     }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+    }
+
     .hero::before {
-      content: "";
+      content: '';
       position: absolute;
-      inset: -50%;
-      background: conic-gradient(from 0deg, transparent 70%, #3b82f6, #60a5fa, transparent);
-      animation: rotateBorder 6s linear infinite;
-    }
-    @keyframes rotateBorder {
-      to { transform: rotate(360deg); }
-    }
-    .hero-inner {
-      position: relative;
-      background: linear-gradient(135deg, #0f1624, #0b0e14);
-      border-radius: 14px;
-      padding: 24px 20px;
-      text-align: center;
-      overflow: hidden;
-    }
-    .hero h1 { font-size: 1.5rem; margin-bottom: 6px; }
-    .hero p { color: var(--muted); font-size: 0.9rem; }
-
-    /* Floating particles */
-    .particle {
-      position: absolute;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: rgba(96, 165, 250, 0.55);
+      inset: 0;
+      background: linear-gradient(90deg, rgba(7, 11, 20, 0.91) 0%, rgba(7, 11, 20, 0.62) 48%, rgba(7, 11, 20, 0.14) 100%);
+      z-index: 1;
       pointer-events: none;
-      animation: floatUp 6s infinite ease-in-out;
-    }
-    @keyframes floatUp {
-      0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
-      50% { transform: translateY(-18px) scale(1.3); opacity: 0.85; }
     }
 
-    /* Gallery Grid */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--angle),
+        transparent 0deg 255deg,
+        rgba(124, 179, 255, 0.18) 298deg,
+        rgba(124, 179, 255, 0.68) 340deg,
+        rgba(216, 236, 255, 0.85) 356deg,
+        transparent 360deg
+      );
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      filter: drop-shadow(0 0 7px rgba(124, 179, 255, 0.35));
+      animation: heroNeonSpin 5s linear infinite;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    @keyframes heroNeonSpin {
+      to {
+        --angle: 360deg;
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 2.25rem;
+      max-width: 460px;
+    }
+
+    .hero-title {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+      font-style: normal;
+      text-shadow: 0 0 12px rgba(124, 179, 255, 0.35);
+    }
+
+    .hero-content p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #070b14;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      box-shadow: 0 0 14px rgba(124, 179, 255, 0.28);
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    }
+
+    .hero-btn:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+      box-shadow: 0 0 20px rgba(124, 179, 255, 0.45);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 2rem 0 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .section-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .back-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .back-btn:hover {
+      border-color: var(--accent);
+      box-shadow: var(--glow-soft);
+    }
+
+    .count-badge {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .collection-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin: -0.6rem 0 1rem;
+    }
+
+    .cosplayer-tag {
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 500;
+      display: block;
+    }
+
+    .cosplayer-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+
+    .cosplayer-link:hover {
+      color: var(--accent-bright);
+    }
+
+    .source-tag {
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: block;
+    }
+
+    .download-all-btn {
+      width: 100%;
+      margin: 0 0 1.15rem;
+      padding: 0.78rem 1rem;
+      border-radius: 12px;
+      background: rgba(124, 179, 255, 0.14);
+      border: 1px solid rgba(124, 179, 255, 0.36);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(124, 179, 255, 0.16);
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .download-all-btn:hover:not(:disabled) {
+      background: var(--accent);
+      color: #070b14;
+      border-color: var(--accent);
+      box-shadow: 0 0 20px rgba(124, 179, 255, 0.38);
+    }
+
+    .download-all-btn:disabled {
+      opacity: 0.72;
+      cursor: wait;
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      padding-bottom: 3rem;
+      align-items: stretch;
+    }
+
+    @media (min-width: 720px) {
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
     }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
+      background: rgba(14, 20, 34, 0.9);
+      border: 1px solid rgba(124, 179, 255, 0.14);
+      border-radius: 14px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
+      height: 100%;
+      min-width: 0;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 0 12px rgba(7, 11, 20, 0.35);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
 
-    .card-img-wrap {
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(124, 179, 255, 0.42);
+      box-shadow: 0 0 18px rgba(124, 179, 255, 0.2);
+    }
+
+    .thumb-wrap {
       position: relative;
       aspect-ratio: 3 / 4;
-      background: #0f141e;
+      background: #0a0f1c;
       overflow: hidden;
+      cursor: pointer;
     }
-    .card-img-wrap img {
+
+    .thumb-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 16px rgba(124, 179, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .thumb-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
+
     .badge {
       position: absolute;
-      top: 8px;
-      left: 8px;
-      background: rgba(11, 14, 20, 0.78);
-      backdrop-filter: blur(4px);
-      color: #fff;
+      top: 0.6rem;
+      left: 0.6rem;
+      background: rgba(7, 11, 20, 0.8);
+      border: 1px solid rgba(124, 179, 255, 0.22);
+      color: var(--accent-bright);
       font-size: 0.72rem;
       font-weight: 600;
-      padding: 3px 8px;
+      padding: 0.2rem 0.55rem;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(4px);
+      z-index: 1;
+    }
+
+    .play-icon {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(7, 11, 20, 0.76);
+      border: 1px solid rgba(124, 179, 255, 0.45);
+      box-shadow: 0 0 12px rgba(124, 179, 255, 0.25);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 1rem;
+      z-index: 1;
     }
 
     .card-body {
-      padding: 12px;
+      padding: 0.75rem;
       display: flex;
       flex-direction: column;
+      gap: 0.6rem;
       flex: 1;
-      gap: 6px;
     }
+
     .card-title {
-      font-size: 0.92rem;
-      font-weight: 600;
-      line-height: 1.3;
-    }
-    .card-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-    .card-meta a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .card-meta a:hover { text-decoration: underline; }
-
-    .btn-open {
-      margin-top: auto;
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--card-border);
-      background: #171e2d;
-      color: var(--text);
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .btn-open:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-
-    /* Collection View */
-    .hidden { display: none !important; }
-
-    .collection-header {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .btn-back {
-      align-self: flex-start;
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--card-border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-    .cosplayer-badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      color: #60a5fa;
-      background: rgba(59, 130, 246, 0.12);
-      border: 1px solid rgba(59, 130, 246, 0.3);
-      padding: 4px 10px;
-      border-radius: 999px;
-      width: fit-content;
-    }
-    .btn-zip {
-      width: 100%;
-      padding: 11px;
-      border-radius: 10px;
-      border: none;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      margin-bottom: 16px;
-      transition: 0.2s;
-    }
-    .btn-zip:hover { opacity: 0.92; }
-    .btn-zip:disabled { opacity: 0.6; cursor: wait; }
-
-    .photo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 10px;
-    }
-    .photo-item {
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--card-border);
-      aspect-ratio: 3 / 4;
-      cursor: zoom-in;
-      background: var(--card);
-    }
-    .photo-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Notice Section */
-    .notice {
-      margin-top: 32px;
-      padding: 16px 18px;
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-    .notice h3 {
-      color: var(--text);
       font-size: 0.95rem;
-      margin-bottom: 8px;
-    }
-    .notice p + p { margin-top: 6px; }
-    .notice a {
-      color: var(--accent);
-      text-decoration: none;
       font-weight: 600;
     }
-    .notice a:hover { text-decoration: underline; }
 
-    /* Lightbox & Modal */
-    .overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(5, 8, 12, 0.92);
-      display: flex;
-      flex-direction: column;
+    .card-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .card-source {
+      font-size: 0.78rem;
+      color: rgba(173, 204, 245, 0.78);
+      margin-top: 0.14rem;
+    }
+
+    .btn-download {
+      margin-top: auto;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      gap: 0.4rem;
+      width: 100%;
+      padding: 0.55rem 0.8rem;
+      border-radius: 10px;
+      background: rgba(124, 179, 255, 0.11);
+      border: 1px solid rgba(124, 179, 255, 0.32);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
     }
-    .lightbox-img {
-      max-width: 100%;
-      max-height: 78vh;
-      border-radius: 8px;
-      object-fit: contain;
+
+    .btn-download:hover {
+      background: var(--accent);
+      color: #070b14;
+      box-shadow: 0 0 14px rgba(124, 179, 255, 0.36);
     }
-    .lightbox-controls {
+
+    .fast-scroll-track {
+      position: fixed;
+      top: 4.5rem;
+      right: 4px;
+      bottom: 1.25rem;
+      width: 24px;
+      z-index: 45;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateX(10px);
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fast-scroll-track.visible,
+    .fast-scroll-track.dragging {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .fast-scroll-thumb {
+      position: absolute;
+      right: 0;
+      width: 10px;
+      min-height: 44px;
+      border-radius: 999px;
+      background: rgba(124, 179, 255, 0.42);
+      border: 1px solid rgba(199, 224, 255, 0.48);
+      box-shadow: 0 0 12px rgba(124, 179, 255, 0.25);
+      pointer-events: auto;
+      touch-action: none;
+      cursor: grab;
+      transform: translateY(0);
+      transition: width 0.15s ease, background 0.15s ease;
+    }
+
+    .fast-scroll-track.dragging .fast-scroll-thumb,
+    .fast-scroll-thumb:hover {
+      width: 14px;
+      background: var(--accent);
+      cursor: grabbing;
+    }
+
+    footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .socials {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 14px;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
     }
-    .lightbox-controls button, .lightbox-controls a {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--card-border);
+
+    .socials a {
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      text-decoration: none;
       font-size: 0.85rem;
+    }
+
+    .socials a:hover {
+      border-color: var(--accent);
+      box-shadow: var(--glow-soft);
+    }
+
+    .footer-notice {
+      max-width: 680px;
+      margin: 0 auto 0.9rem;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .notice-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .notice-link:hover {
+      opacity: 0.85;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 13, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal-card {
+      width: min(100%, 440px);
+      background: linear-gradient(180deg, rgba(18, 26, 44, 0.97) 0%, rgba(11, 16, 28, 0.99) 100%);
+      border: 1px solid rgba(124, 179, 255, 0.28);
+      border-radius: 22px;
+      padding: 1.85rem 1.5rem 1.5rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), var(--glow-hero);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+      animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(124, 179, 255, 0.14);
+      border: 1px solid rgba(124, 179, 255, 0.35);
+      box-shadow: var(--glow-soft);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      margin-bottom: 0.15rem;
+    }
+
+    .modal-title {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .modal-body {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      width: 100%;
+    }
+
+    .modal-contact-box {
+      background: rgba(7, 11, 20, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+
+    .modal-contact-box a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(124, 179, 255, 0.6);
+      padding-bottom: 1px;
+    }
+
+    .modal-contact-box a:hover {
+      opacity: 0.85;
+    }
+
+    .shiny-pill {
+      display: inline-block;
+      margin: 0 auto;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(124, 179, 255, 0.12);
+      border: 1px solid rgba(124, 179, 255, 0.35);
+      color: var(--accent);
+    }
+
+    .modal-btn {
+      margin-top: 0.35rem;
+      width: 100%;
+      background: var(--accent);
+      color: #070b14;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.8rem 1.4rem;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(124, 179, 255, 0.25);
+      transition: transform 0.18s, opacity 0.18s;
+    }
+
+    .modal-btn:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .modal-btn:active {
+      transform: translateY(0);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 13, 0.985);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4.25rem 1rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+      gap: 0.9rem;
+    }
+
+    .lb-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.3rem;
       cursor: pointer;
     }
-    .modal-box {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 20px;
-      max-width: 340px;
+
+    .lb-media-wrap {
+      flex: 1;
       width: 100%;
-      text-align: center;
+      max-width: 92vw;
+      max-height: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: pan-y;
     }
-    .modal-box h3 { margin-bottom: 8px; }
-    .modal-box p { color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; }
+
+    .lb-media-wrap img,
+    .lb-media-wrap video {
+      max-width: 92vw;
+      max-height: 100%;
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: 0 0 22px rgba(124, 179, 255, 0.16);
+    }
+
+    .lb-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      width: min(100%, 440px);
+      margin-top: auto;
+    }
+
+    #lbTitle {
+      display: none;
+    }
+
+    .lb-nav,
+    .lb-dl {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 0.58rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      text-align: center;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .lb-nav {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .lb-dl {
+      background: var(--accent);
+      color: #070b14;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="brand" id="homeBtn">📷 Viren <span>Gallery</span></div>
-    <div class="header-actions">
-      <button class="icon-btn" id="shinyBtn" title="Info">✦</button>
-      <div class="lang-toggle" id="langToggle">
-        <button data-lang="en" class="active">EN</button>
-        <button data-lang="id">ID</button>
+  <canvas id="particles"></canvas>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo" id="homeLogo">
+        <svg class="cam-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+          <circle cx="12" cy="13" r="4"></circle>
+        </svg>
+        Viren <span>Gallery</span>
+      </a>
+
+      <div class="nav-actions">
+        <button class="nav-icon-btn" id="shinyBtn" type="button" aria-label="Shiny">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z"></path>
+            <path d="M19 3v3"></path>
+            <path d="M17.5 4.5h3"></path>
+          </svg>
+        </button>
+
+        <div class="lang-switch" aria-label="Language switcher">
+          <button class="lang-btn active" id="btnEn" type="button">EN</button>
+          <button class="lang-btn" id="btnId" type="button">ID</button>
+        </div>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- Hero Banner (hidden when a collection is open) -->
-    <section class="hero" id="heroBanner">
-      <div class="hero-inner">
-        <div class="particle" style="top:70%;left:15%;animation-delay:0s;"></div>
-        <div class="particle" style="top:60%;left:45%;animation-delay:1.5s;"></div>
-        <div class="particle" style="top:75%;left:78%;animation-delay:3s;"></div>
-        <div class="particle" style="top:40%;left:88%;animation-delay:2s;"></div>
-        <h1 id="heroTitle">Discover & Enjoy</h1>
-        <p id="heroSubtitle">Curated cosplay photography collections</p>
+  <main class="container">
+    <section class="hero" id="heroSection">
+      <video class="hero-video" autoplay loop muted playsinline poster="banner.jpg">
+        <source src="banner.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-content">
+        <h1 class="hero-title">Viren<br><span>Gallery</span></h1>
+        <p id="heroSub">Discover. Enjoy. Download.</p>
+        <a href="#galeri" class="hero-btn" id="heroBtn">View Collections →</a>
       </div>
     </section>
 
-    <!-- Main Gallery View -->
-    <section id="galleryView">
-      <div class="grid" id="collectionGrid"></div>
-    </section>
-
-    <!-- Open Collection View -->
-    <section id="collectionView" class="hidden">
-      <div class="collection-header">
-        <button class="btn-back" id="backBtn">← Back</button>
-        <span class="cosplayer-badge" id="colBadge"></span>
-        <h2 id="colTitle"></h2>
-        <div class="card-meta" id="colMeta"></div>
+    <div class="section-head" id="galeri">
+      <div class="section-left">
+        <button class="back-btn" id="backBtn" hidden>← Back</button>
+        <h2 id="sectionTitle"></h2>
       </div>
-      <button class="btn-zip" id="downloadZipBtn">Download All (ZIP)</button>
-      <div class="photo-grid" id="photoGrid"></div>
-    </section>
+      <span class="count-badge" id="countBadge">0 koleksi</span>
+    </div>
 
-    <!-- Notice / Pemberitahuan -->
-    <section class="notice">
-      <h3 id="noticeTitle">Notice</h3>
-      <div id="noticeBody"></div>
-    </section>
+    <div class="collection-meta" id="collectionMeta" hidden>
+      <span class="cosplayer-tag" id="cosplayerTag"></span>
+      <span class="source-tag" id="sourceTag"></span>
+    </div>
+
+    <button class="download-all-btn" id="downloadAllBtn" type="button" hidden>↓ Download All (.ZIP)</button>
+
+    <section class="grid" id="grid"></section>
   </main>
 
-  <!-- Lightbox -->
-  <div class="overlay hidden" id="lightbox">
-    <img src="" alt="Preview" class="lightbox-img" id="lbImg" />
-    <div class="lightbox-controls">
-      <button id="lbPrev">←</button>
-      <a id="lbDownload" download>Download</a>
-      <button id="lbNext">→</button>
-      <button id="lbClose">✕</button>
+  <div class="fast-scroll-track" id="fastScrollTrack" aria-hidden="true">
+    <div class="fast-scroll-thumb" id="fastScrollThumb"></div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="socials">
+        <a href="https://instagram.com/username" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">TikTok</a>
+      </div>
+      <p class="footer-notice" id="footerNotice"></p>
+      <p>&copy; 2026 Viren Gallery</p>
+    </div>
+  </footer>
+
+  <!-- Modal Notice / Pemberitahuan -->
+  <div class="modal-backdrop" id="noticeModal" hidden role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+    <div class="modal-card">
+      <div class="modal-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <path d="M12 8v4"></path>
+          <path d="M12 16h.01"></path>
+        </svg>
+      </div>
+      <h3 class="modal-title" id="noticeTitle">Notice</h3>
+      <div class="modal-body">
+        <p id="noticeMain"></p>
+        <div class="modal-contact-box" id="noticeContact"></div>
+      </div>
+      <button class="modal-btn" id="noticeCloseBtn" type="button">Understood</button>
     </div>
   </div>
 
-  <!-- Shiny Modal -->
-  <div class="overlay hidden" id="shinyModal">
-    <div class="modal-box">
-      <h3>✨ Viren Gallery</h3>
-      <p id="shinyText">Clean, fast, and lightweight cosplay gallery.</p>
-      <button class="btn-zip" style="margin-bottom:0" id="closeShiny">OK</button>
+  <!-- Modal Shiny -->
+  <div class="modal-backdrop" id="shinyModal" hidden role="dialog" aria-modal="true" aria-labelledby="shinyModalTitle">
+    <div class="modal-card">
+      <div class="modal-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z"></path>
+          <path d="M19 3v3"></path>
+          <path d="M17.5 4.5h3"></path>
+        </svg>
+      </div>
+      <h3 class="modal-title" id="shinyModalTitle">Shiny</h3>
+      <div class="modal-body">
+        <p id="shinyModalText">Special interactive features will appear here.</p>
+        <span class="shiny-pill" id="shinyStatus">Coming Soon</span>
+      </div>
+      <button class="modal-btn" id="shinyCloseBtn" type="button">Close</button>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+    <div class="lb-media-wrap" id="lbMediaWrap"></div>
+    <div class="lb-bar">
+      <span id="lbTitle"></span>
+      <button class="lb-nav" id="lbPrev" type="button">← Prev</button>
+      <a class="lb-dl" id="lbDownload" download>↓ Download</a>
+      <button class="lb-nav" id="lbNext" type="button">Next →</button>
     </div>
   </div>
 
   <script>
-    // 1. Data Koleksi (Ganti path gambar & link profil sesuai file di repo GitHub-mu)
-    const collections = [
+    const i18n = {
+      en: {
+        heroSub: 'Discover. Enjoy. Download.',
+        heroBtn: 'View Collections →',
+        album: 'Collections',
+        back: '← Back',
+        openFolder: 'Open Collection →',
+        download: '↓ Download',
+        downloadAll: '↓ Download All (.ZIP)',
+        packingZip: 'Packing ZIP',
+        downloadingAll: 'Downloading',
+        folderUnit: 'collection',
+        foldersUnit: 'collections',
+        fileUnit: 'file',
+        filesUnit: 'files',
+        photoLabel: 'Photo',
+        videoLabel: 'Video',
+        prev: '← Prev',
+        next: 'Next →',
+        nameLabel: 'Name',
+        sourceLabel: 'Source',
+        noticeTitle: 'Notice',
+        noticeMain: 'Content is displayed for appreciation and informational purposes, sourced from various platforms such as Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, and others. Copyright for each piece of content remains with its original owner.',
+        noticeContact: 'If you are the content owner and wish to request removal or raise an objection, please contact us via TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>.',
+        noticeFooter: 'Notice: Content is displayed for appreciation and informational purposes, sourced from various platforms such as Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, and others. Copyright for each piece of content remains with its original owner. Removal/objection requests: TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>.',
+        noticeBtn: 'Understood',
+        shinyModalTitle: 'Shiny',
+        shinyModalText: 'Special interactive features will appear here.',
+        shinyStatus: 'Coming Soon',
+        shinyClose: 'Close'
+      },
+      id: {
+        heroSub: 'Discover. Enjoy. Download.',
+        heroBtn: 'Lihat Koleksi →',
+        album: 'Koleksi',
+        back: '← Kembali',
+        openFolder: 'Buka Koleksi →',
+        download: '↓ Unduh',
+        downloadAll: '↓ Unduh Semua (.ZIP)',
+        packingZip: 'Menyiapkan ZIP',
+        downloadingAll: 'Mengunduh',
+        folderUnit: 'koleksi',
+        foldersUnit: 'koleksi',
+        fileUnit: 'file',
+        filesUnit: 'file',
+        photoLabel: 'Foto',
+        videoLabel: 'Video',
+        prev: '← Sebelumnya',
+        next: 'Berikutnya →',
+        nameLabel: 'Nama',
+        sourceLabel: 'Sumber',
+        noticeTitle: 'Pemberitahuan',
+        noticeMain: 'Konten ditampilkan untuk tujuan apresiasi dan informasi, yang bersumber dari berbagai platform seperti Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, dan platform lainnya. Hak cipta atas setiap konten tetap dimiliki oleh pemilik aslinya.',
+        noticeContact: 'Jika Anda merupakan pemilik konten dan ingin mengajukan penghapusan atau menyampaikan keberatan, silakan hubungi kami melalui TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>.',
+        noticeFooter: 'Pemberitahuan: Konten ditampilkan untuk tujuan apresiasi dan informasi, yang bersumber dari berbagai platform seperti Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, dan platform lainnya. Hak cipta atas setiap konten tetap dimiliki oleh pemilik aslinya. Penghapusan/keberatan: TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>.',
+        noticeBtn: 'Mengerti',
+        shinyModalTitle: 'Shiny',
+        shinyModalText: 'Fitur spesial akan muncul di sini.',
+        shinyStatus: 'Segera',
+        shinyClose: 'Tutup'
+      }
+    };
+
+    let currentLang = localStorage.getItem('viren_lang') || 'en';
+
+    const camSvgSmall = `
+      <svg class="cam-icon small" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+        <circle cx="12" cy="13" r="4"></circle>
+      </svg>`;
+
+    const folders = [
       {
-        id: "fragiledaisy",
-        title: "FragileDaisy Cosplay Grea - Manaria Friends",
-        name: "FragileDaisy",
-        profileUrl: "#",
-        source: "Xiaohongshu",
-        files: [
-          "images/fragiledaisy/1.png",
-          "images/fragiledaisy/2.png",
-          "images/fragiledaisy/3.png"
+        title: 'FragileDaisy Cosplay Grea - Manaria Friends',
+        cosplayer: 'FragileDaisy',
+        cosplayerUrl: 'https://xhslink.com/o/9xe4sIEFwFV',
+        source: 'Xiaohongshu',
+        cover: '1795315053440.png',
+        items: [
+          { type: 'photo', src: '1795315053440.png', title: '1' },
+          { type: 'photo', src: '1795315048719.png', title: '2' },
+          { type: 'photo', src: '1795315057689.png', title: '3' }
         ]
       },
       {
-        id: "qianqianjie",
-        title: "千千结 Cosplay Evanescia - Honkai Star Rail",
-        name: "千千结",
-        profileUrl: "#",
-        source: "Xiaohongshu",
-        files: [
-          "images/qianqianjie/1.png",
-          "images/qianqianjie/2.png",
-          "images/qianqianjie/3.png"
+        title: '千千结 Cosplay Evanescia - Honkai Star Rail',
+        cosplayer: '千千结',
+        cosplayerUrl: 'https://xhslink.com/o/4jwL7a5I3KC',
+        source: 'Xiaohongshu',
+        cover: '1797667280894.png',
+        items: [
+          { type: 'photo', src: '1797667280894.png', title: '1' },
+          { type: 'photo', src: '1797667284104.png', title: '2' },
+          { type: 'photo', src: '1797667287484.png', title: '3' }
         ]
       },
       {
-        id: "yaya",
-        title: "牙牙 Cosplay Rem - Re:Zero – Starting Life in Another World",
-        name: "牙牙",
-        profileUrl: "#",
-        source: "Xiaohongshu",
-        files: [
-          "images/yaya/1.png",
-          "images/yaya/2.png",
-          "images/yaya/3.png",
-          "images/yaya/4.png"
+        title: '牙牙 Cosplay Rem - Re:Zero − Starting Life in Another World',
+        cosplayer: '牙牙',
+        cosplayerUrl: 'https://xhslink.com/o/9Vu5EFjJyY8',
+        source: 'Xiaohongshu',
+        cover: '牙牙 Rem 1.png',
+        items: [
+          { type: 'photo', src: '牙牙 Rem 1.png', title: '1' },
+          { type: 'photo', src: '牙牙 Rem 2.png', title: '2' },
+          { type: 'photo', src: '牙牙 Rem 3.png', title: '3' },
+          { type: 'photo', src: '牙牙 Rem 4.png', title: '4' }
         ]
       },
       {
-        id: "neko",
-        title: "NEKO不是小小鹿 Cosplay Remielle - Zenless Zone Zero",
-        name: "NEKO不是小小鹿",
-        profileUrl: "#",
-        source: "Xiaohongshu",
-        files: [
-          "images/neko/1.png",
-          "images/neko/2.png",
-          "images/neko/3.png",
-          "images/neko/4.png",
-          "images/neko/5.png"
+        title: 'NEKO不是小小鹿 Cosplay Remielle - Zenless Zone Zero',
+        cosplayer: 'NEKO不是小小鹿',
+        cosplayerUrl: 'https://xhslink.com/o/96L4ys9LSIL',
+        source: 'Xiaohongshu',
+        cover: 'NEKO不是小小鹿 - Remielle 01.png',
+        items: [
+          { type: 'photo', src: 'NEKO不是小小鹿 - Remielle 01.png', title: '1' },
+          { type: 'photo', src: 'NEKO不是小小鹿 - Remielle 02.png', title: '2' },
+          { type: 'photo', src: 'NEKO不是小小鹿 - Remielle 03.png', title: '3' },
+          { type: 'photo', src: 'NEKO不是小小鹿 - Remielle 04.png', title: '4' },
+          { type: 'photo', src: 'NEKO不是小小鹿 - Remielle 05.png', title: '5' }
         ]
       }
     ];
 
-    // 2. Terjemahan EN / ID
-    const i18n = {
-      en: {
-        heroTitle: "Discover & Enjoy",
-        heroSubtitle: "Curated cosplay photography collections",
-        openBtn: "Open Collection →",
-        backBtn: "← Back",
-        downloadZip: "Download All (ZIP)",
-        downloading: "Zipping files...",
-        files: "files",
-        nameLabel: "Name",
-        sourceLabel: "Source",
-        download: "Download",
-        shinyText: "Clean, fast, and lightweight cosplay gallery.",
-        noticeTitle: "Notice",
-        noticeBody: `
-          <p>Content is displayed for appreciation and informational purposes, sourced from various platforms such as Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, and others.</p>
-          <p>Copyright for each piece of content remains with its original owner.</p>
-          <p>If you are the content owner and wish to request removal or raise an objection, please contact us via TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener noreferrer">@viren_yz</a>.</p>
-        `
-      },
-      id: {
-        heroTitle: "Discover & Enjoy",
-        heroSubtitle: "Koleksi fotografi cosplay pilihan",
-        openBtn: "Buka Koleksi →",
-        backBtn: "← Kembali",
-        downloadZip: "Download Semua (ZIP)",
-        downloading: "Membuat file ZIP...",
-        files: "file",
-        nameLabel: "Nama",
-        sourceLabel: "Source",
-        download: "Download",
-        shinyText: "Galeri cosplay yang bersih, cepat, dan ringan.",
-        noticeTitle: "Pemberitahuan",
-        noticeBody: `
-          <p>Konten ditampilkan untuk tujuan apresiasi dan informasi, yang bersumber dari berbagai platform seperti Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, dan platform lainnya.</p>
-          <p>Hak cipta atas setiap konten tetap dimiliki oleh pemilik aslinya.</p>
-          <p>Jika Anda merupakan pemilik konten dan ingin mengajukan penghapusan atau menyampaikan keberatan, silakan hubungi kami melalui TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener noreferrer">@viren_yz</a>.</p>
-        `
-      }
-    };
+    const heroSection = document.getElementById('heroSection');
+    const grid = document.getElementById('grid');
+    const backBtn = document.getElementById('backBtn');
+    const sectionTitle = document.getElementById('sectionTitle');
+    const countBadge = document.getElementById('countBadge');
+    const collectionMeta = document.getElementById('collectionMeta');
+    const cosplayerTag = document.getElementById('cosplayerTag');
+    const sourceTag = document.getElementById('sourceTag');
+    const downloadAllBtn = document.getElementById('downloadAllBtn');
+    const homeLogo = document.getElementById('homeLogo');
+    const heroSub = document.getElementById('heroSub');
+    const heroBtn = document.getElementById('heroBtn');
+    const btnEn = document.getElementById('btnEn');
+    const btnId = document.getElementById('btnId');
+    const footerNotice = document.getElementById('footerNotice');
 
-    let lang = "en";
-    let activeCollection = null;
-    let activeIndex = 0;
+    const noticeModal = document.getElementById('noticeModal');
+    const noticeTitle = document.getElementById('noticeTitle');
+    const noticeMain = document.getElementById('noticeMain');
+    const noticeContact = document.getElementById('noticeContact');
+    const noticeCloseBtn = document.getElementById('noticeCloseBtn');
 
-    // 3. Render Fungsi
-    const gridEl = document.getElementById("collectionGrid");
-    const galleryView = document.getElementById("galleryView");
-    const collectionView = document.getElementById("collectionView");
-    const heroBanner = document.getElementById("heroBanner");
+    const shinyBtn = document.getElementById('shinyBtn');
+    const shinyModal = document.getElementById('shinyModal');
+    const shinyModalTitle = document.getElementById('shinyModalTitle');
+    const shinyModalText = document.getElementById('shinyModalText');
+    const shinyStatus = document.getElementById('shinyStatus');
+    const shinyCloseBtn = document.getElementById('shinyCloseBtn');
 
-    function applyLanguage() {
-      const t = i18n[lang];
-      document.getElementById("heroTitle").textContent = t.heroTitle;
-      document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
-      document.getElementById("backBtn").textContent = t.backBtn;
-      document.getElementById("downloadZipBtn").textContent = t.downloadZip;
-      document.getElementById("lbDownload").textContent = t.download;
-      document.getElementById("shinyText").textContent = t.shinyText;
-      document.getElementById("noticeTitle").textContent = t.noticeTitle;
-      document.getElementById("noticeBody").innerHTML = t.noticeBody;
+    const lightbox = document.getElementById('lightbox');
+    const lbMediaWrap = document.getElementById('lbMediaWrap');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbDownload = document.getElementById('lbDownload');
+    const lbClose = document.getElementById('lbClose');
+    const lbPrev = document.getElementById('lbPrev');
+    const lbNext = document.getElementById('lbNext');
 
-      document.querySelectorAll("#langToggle button").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
-      });
+    const fsTrack = document.getElementById('fastScrollTrack');
+    const fsThumb = document.getElementById('fastScrollThumb');
+    let fsDragging = false;
+    let fsHideTimer = null;
 
-      renderCollections();
-      if (activeCollection) openCollection(activeCollection);
+    let currentFolderIndex = null;
+    let currentIndex = 0;
+    let isDownloadingAll = false;
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    function renderCollections() {
-      const t = i18n[lang];
-      gridEl.innerHTML = collections.map(col => `
-        <article class="card">
-          <div class="card-img-wrap">
-            <span class="badge">${col.files.length} ${t.files}</span>
-            <img src="${col.files[0]}" alt="${col.title}" loading="lazy" decoding="async" />
+    function safeExternalUrl(url) {
+      if (!url) return '';
+      try {
+        const parsed = new URL(url);
+        return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '';
+      } catch (err) {
+        return '';
+      }
+    }
+
+    function syncFastScroll() {
+      const doc = document.documentElement;
+      const maxScroll = doc.scrollHeight - window.innerHeight;
+      const trackRect = fsTrack.getBoundingClientRect();
+      const usable = Math.max(1, trackRect.height - fsThumb.offsetHeight);
+
+      if (maxScroll <= window.innerHeight * 0.25 || trackRect.height <= 0) {
+        clearTimeout(fsHideTimer);
+        fsTrack.classList.remove('visible');
+        return;
+      }
+
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      fsThumb.style.transform = `translateY(${ratio * usable}px)`;
+      fsTrack.classList.add('visible');
+
+      clearTimeout(fsHideTimer);
+      if (!fsDragging) {
+        fsHideTimer = setTimeout(() => {
+          fsTrack.classList.remove('visible');
+        }, 1200);
+      }
+    }
+
+    function scrollFromClientY(clientY) {
+      const doc = document.documentElement;
+      const maxScroll = doc.scrollHeight - window.innerHeight;
+      const trackRect = fsTrack.getBoundingClientRect();
+      const half = fsThumb.offsetHeight / 2;
+      const usable = Math.max(1, trackRect.height - fsThumb.offsetHeight);
+      const pos = Math.min(usable, Math.max(0, clientY - trackRect.top - half));
+      window.scrollTo({ top: (pos / usable) * maxScroll, behavior: 'auto' });
+    }
+
+    fsThumb.addEventListener('pointerdown', (e) => {
+      fsDragging = true;
+      fsThumb.setPointerCapture(e.pointerId);
+      fsTrack.classList.add('dragging');
+      clearTimeout(fsHideTimer);
+      scrollFromClientY(e.clientY);
+    });
+
+    fsThumb.addEventListener('pointermove', (e) => {
+      if (!fsDragging) return;
+      scrollFromClientY(e.clientY);
+    });
+
+    function stopFastScrollDrag() {
+      if (!fsDragging) return;
+      fsDragging = false;
+      fsTrack.classList.remove('dragging');
+      syncFastScroll();
+    }
+
+    fsThumb.addEventListener('pointerup', stopFastScrollDrag);
+    fsThumb.addEventListener('pointercancel', stopFastScrollDrag);
+    window.addEventListener('scroll', syncFastScroll, { passive: true });
+    window.addEventListener('resize', syncFastScroll);
+
+    function applyStaticText() {
+      const t = i18n[currentLang];
+      document.documentElement.lang = currentLang;
+      heroSub.textContent = t.heroSub;
+      heroBtn.textContent = t.heroBtn;
+      backBtn.textContent = t.back;
+      if (!isDownloadingAll) {
+        downloadAllBtn.textContent = t.downloadAll;
+      }
+      lbPrev.textContent = t.prev;
+      lbNext.textContent = t.next;
+      lbDownload.textContent = t.download;
+      noticeTitle.textContent = t.noticeTitle;
+      noticeMain.textContent = t.noticeMain;
+      noticeContact.innerHTML = t.noticeContact;
+      noticeCloseBtn.textContent = t.noticeBtn;
+      footerNotice.innerHTML = t.noticeFooter;
+      shinyModalTitle.textContent = t.shinyModalTitle;
+      shinyModalText.textContent = t.shinyModalText;
+      shinyStatus.textContent = t.shinyStatus;
+      shinyCloseBtn.textContent = t.shinyClose;
+      btnEn.classList.toggle('active', currentLang === 'en');
+      btnId.classList.toggle('active', currentLang === 'id');
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('viren_lang', lang);
+      applyStaticText();
+      if (currentFolderIndex === null) {
+        renderFolders();
+      } else {
+        renderFolderItems(currentFolderIndex, false);
+      }
+      if (!lightbox.hidden) updateLightbox();
+    }
+
+    btnEn.addEventListener('click', () => setLanguage('en'));
+    btnId.addEventListener('click', () => setLanguage('id'));
+
+    if (!sessionStorage.getItem('viren_notice_seen')) {
+      noticeModal.hidden = false;
+    } else {
+      noticeModal.hidden = true;
+    }
+
+    noticeCloseBtn.addEventListener('click', () => {
+      sessionStorage.setItem('viren_notice_seen', '1');
+      noticeModal.hidden = true;
+    });
+
+    shinyBtn.addEventListener('click', () => {
+      shinyModal.hidden = false;
+    });
+    shinyCloseBtn.addEventListener('click', () => {
+      shinyModal.hidden = true;
+    });
+    shinyModal.addEventListener('click', (e) => {
+      if (e.target === shinyModal) shinyModal.hidden = true;
+    });
+
+    function mediaUrl(path) {
+      return encodeURI(path);
+    }
+
+    async function downloadFile(url, filename, event) {
+      if (event) event.stopPropagation();
+      const encoded = mediaUrl(url);
+      try {
+        const res = await fetch(encoded);
+        if (!res.ok) throw new Error('fetch failed');
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = filename || url.split('/').pop();
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(blobUrl);
+      } catch (err) {
+        window.open(encoded, '_blank');
+      }
+    }
+
+    function safeZipName(title) {
+      return (title || 'collection')
+        .replace(/[\\/:*?"<>|]+/g, '-')
+        .trim() + '.zip';
+    }
+
+    async function downloadAllCollection() {
+      if (currentFolderIndex === null || isDownloadingAll) return;
+      const folder = folders[currentFolderIndex];
+      const t = i18n[currentLang];
+      isDownloadingAll = true;
+      downloadAllBtn.disabled = true;
+
+      if (typeof JSZip === 'undefined') {
+        let okCount = 0;
+        for (let i = 0; i < folder.items.length; i++) {
+          const item = folder.items[i];
+          downloadAllBtn.textContent = `↓ ${t.downloadingAll} (${i + 1}/${folder.items.length})`;
+          try {
+            await downloadFile(item.src, item.src);
+            okCount++;
+          } catch (err) {
+            // lanjut ke file berikutnya
+          }
+          await new Promise((r) => setTimeout(r, 1100));
+        }
+        isDownloadingAll = false;
+        downloadAllBtn.disabled = false;
+        downloadAllBtn.textContent =
+          okCount < folder.items.length
+            ? `${t.downloadAll} (${okCount}/${folder.items.length})`
+            : t.downloadAll;
+        return;
+      }
+
+      const zip = new JSZip();
+      let addedCount = 0;
+
+      for (let i = 0; i < folder.items.length; i++) {
+        const item = folder.items[i];
+        downloadAllBtn.textContent = `↓ ${t.packingZip} (${i + 1}/${folder.items.length})`;
+        try {
+          const res = await fetch(mediaUrl(item.src));
+          if (!res.ok) throw new Error('fetch failed');
+          const blob = await res.blob();
+          const filename = item.src.split('/').pop() || `file-${i + 1}`;
+          zip.file(filename, blob);
+          addedCount++;
+        } catch (err) {
+          // skip file yang gagal di-fetch
+        }
+      }
+
+      if (addedCount > 0) {
+        downloadAllBtn.textContent = `↓ ${t.packingZip}...`;
+        const zipBlob = await zip.generateAsync({ type: 'blob' });
+        const zipUrl = URL.createObjectURL(zipBlob);
+        const a = document.createElement('a');
+        a.href = zipUrl;
+        a.download = safeZipName(folder.title);
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(zipUrl), 2000);
+      } else {
+        for (let i = 0; i < folder.items.length; i++) {
+          const item = folder.items[i];
+          await downloadFile(item.src, item.src);
+          await new Promise((r) => setTimeout(r, 1100));
+        }
+      }
+
+      isDownloadingAll = false;
+      downloadAllBtn.disabled = false;
+      downloadAllBtn.textContent = t.downloadAll;
+    }
+
+    downloadAllBtn.addEventListener('click', downloadAllCollection);
+
+    function formatItemTitle(item) {
+      const t = i18n[currentLang];
+      const prefix = item.type === 'video' ? t.videoLabel : t.photoLabel;
+      return `${prefix} ${item.title}`;
+    }
+
+    function renderFolders() {
+      const t = i18n[currentLang];
+      currentFolderIndex = null;
+      heroSection.hidden = false;
+      backBtn.hidden = true;
+      collectionMeta.hidden = true;
+      downloadAllBtn.hidden = true;
+      sectionTitle.innerHTML = `${camSvgSmall} ${t.album}`;
+      const fUnit = folders.length === 1 ? t.folderUnit : t.foldersUnit;
+      countBadge.textContent = `${folders.length} ${fUnit}`;
+      grid.innerHTML = '';
+
+      folders.forEach((folder, idx) => {
+        const fileUnit = folder.items.length === 1 ? t.fileUnit : t.filesUnit;
+        const nameDisplay = folder.cosplayer
+          ? `${t.nameLabel}: ${escapeHtml(folder.cosplayer)}`
+          : `${folder.items.length} ${fileUnit}`;
+        const sourceLine = folder.source
+          ? `<div class="card-source">${t.sourceLabel}: ${escapeHtml(folder.source)}</div>`
+          : '';
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="thumb-wrap">
+            <img src="${mediaUrl(folder.cover)}" alt="${escapeHtml(folder.title)}" loading="lazy" />
+            <span class="badge">${folder.items.length} ${fileUnit}</span>
           </div>
           <div class="card-body">
-            <div class="card-title">${col.title}</div>
-            <div class="card-meta">
-              ${t.nameLabel}: ${col.profileUrl && col.profileUrl !== "#"
-                ? `<a href="${col.profileUrl}" target="_blank" rel="noopener noreferrer">${col.name}</a>`
-                : col.name}<br/>
-              ${t.sourceLabel}: ${col.source || "-"}
+            <div>
+              <div class="card-title">${escapeHtml(folder.title)}</div>
+              <div class="card-sub">${nameDisplay}</div>
+              ${sourceLine}
             </div>
-            <button class="btn-open" onclick="openCollectionById('${col.id}')">${t.openBtn}</button>
+            <button class="btn-download" type="button">${t.openFolder}</button>
           </div>
-        </article>
-      `).join("");
+        `;
+        card.addEventListener('click', () => renderFolderItems(idx));
+        grid.appendChild(card);
+      });
+
+      requestAnimationFrame(syncFastScroll);
     }
 
-    window.openCollectionById = function(id) {
-      const found = collections.find(c => c.id === id);
-      if (found) openCollection(found);
-    };
-
-    function openCollection(col) {
-      activeCollection = col;
-      const t = i18n[lang];
-      heroBanner.classList.add("hidden");
-      galleryView.classList.add("hidden");
-      collectionView.classList.remove("hidden");
-
-      document.getElementById("colBadge").textContent = `Cosplayer: ${col.name}`;
-      document.getElementById("colTitle").textContent = col.title;
-      document.getElementById("colMeta").innerHTML = `${t.sourceLabel}: ${col.source} • ${col.files.length} ${t.files}`;
-
-      const photoGrid = document.getElementById("photoGrid");
-      photoGrid.innerHTML = col.files.map((src, idx) => `
-        <div class="photo-item" onclick="openLightbox(${idx})">
-          <img src="${src}" alt="${col.name} ${idx + 1}" loading="lazy" decoding="async" />
-        </div>
-      `).join("");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function goHome() {
-      activeCollection = null;
-      heroBanner.classList.remove("hidden");
-      collectionView.classList.add("hidden");
-      galleryView.classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    // 4. Lightbox
-    const lightbox = document.getElementById("lightbox");
-    const lbImg = document.getElementById("lbImg");
-    const lbDownload = document.getElementById("lbDownload");
-
-    window.openLightbox = function(idx) {
-      activeIndex = idx;
-      const src = activeCollection.files[activeIndex];
-      lbImg.src = src;
-      lbDownload.href = src;
-      lightbox.classList.remove("hidden");
-    };
-
-    document.getElementById("lbPrev").onclick = () => {
-      activeIndex = (activeIndex - 1 + activeCollection.files.length) % activeCollection.files.length;
-      openLightbox(activeIndex);
-    };
-    document.getElementById("lbNext").onclick = () => {
-      activeIndex = (activeIndex + 1) % activeCollection.files.length;
-      openLightbox(activeIndex);
-    };
-    document.getElementById("lbClose").onclick = () => lightbox.classList.add("hidden");
-
-    // 5. JSZip Bulk Download
-    document.getElementById("downloadZipBtn").onclick = async function() {
-      if (!activeCollection) return;
-      const btn = this;
-      const t = i18n[lang];
-      btn.disabled = true;
-      btn.textContent = t.downloading;
-      try {
-        const zip = new JSZip();
-        await Promise.all(activeCollection.files.map(async (url, i) => {
-          const res = await fetch(url);
-          const blob = await res.blob();
-          zip.file(`${activeCollection.id}_${i + 1}.png`, blob);
-        }));
-        const content = await zip.generateAsync({ type: "blob" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(content);
-        a.download = `${activeCollection.id}.zip`;
-        a.click();
-        URL.revokeObjectURL(a.href);
-      } catch (e) {
-        alert("Gagal membuat ZIP. Pastikan file gambar ada di repositori.");
+    function renderFolderItems(folderIndex, shouldScroll = true) {
+      const t = i18n[currentLang];
+      const folder = folders[folderIndex];
+      currentFolderIndex = folderIndex;
+      heroSection.hidden = true;
+      backBtn.hidden = false;
+      downloadAllBtn.hidden = false;
+      if (!isDownloadingAll) {
+        downloadAllBtn.textContent = t.downloadAll;
       }
-      btn.disabled = false;
-      btn.textContent = t.downloadZip;
-    };
+      sectionTitle.textContent = folder.title;
+      const fileUnit = folder.items.length === 1 ? t.fileUnit : t.filesUnit;
+      countBadge.textContent = `${folder.items.length} ${fileUnit}`;
 
-    // 6. Event Listeners
-    document.getElementById("homeBtn").onclick = goHome;
-    document.getElementById("backBtn").onclick = goHome;
-    document.getElementById("langToggle").onclick = (e) => {
-      if (e.target.dataset.lang) {
-        lang = e.target.dataset.lang;
-        applyLanguage();
+      let hasMeta = false;
+      if (folder.cosplayer) {
+        const safeUrl = safeExternalUrl(folder.cosplayerUrl);
+        cosplayerTag.innerHTML = safeUrl
+          ? `${t.nameLabel}: <a class="cosplayer-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(folder.cosplayer)} ↗</a>`
+          : `${t.nameLabel}: ${escapeHtml(folder.cosplayer)}`;
+        cosplayerTag.hidden = false;
+        hasMeta = true;
+      } else {
+        cosplayerTag.hidden = true;
       }
-    };
-    document.getElementById("shinyBtn").onclick = () => document.getElementById("shinyModal").classList.remove("hidden");
-    document.getElementById("closeShiny").onclick = () => document.getElementById("shinyModal").classList.add("hidden");
 
-    applyLanguage();
+      if (folder.source) {
+        sourceTag.textContent = `${t.sourceLabel}: ${folder.source}`;
+        sourceTag.hidden = false;
+        hasMeta = true;
+      } else {
+        sourceTag.hidden = true;
+      }
+      collectionMeta.hidden = !hasMeta;
+
+      grid.innerHTML = '';
+      folder.items.forEach((item, idx) => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        const thumbSrc = mediaUrl(item.type === 'video' ? (item.thumb || folder.cover) : item.src);
+        const altText = formatItemTitle(item);
+        card.innerHTML = `
+          <div class="thumb-wrap">
+            <img src="${thumbSrc}" alt="${escapeHtml(altText)}" loading="lazy" />
+            <span class="badge">${item.type === 'video' ? 'VIDEO' : 'HD'}</span>
+            ${item.type === 'video' ? '<div class="play-icon">▶</div>' : ''}
+          </div>
+          <div class="card-body">
+            <button class="btn-download" type="button">${t.download}</button>
+          </div>
+        `;
+        card.querySelector('.thumb-wrap').addEventListener('click', () => openLightbox(idx));
+        card.querySelector('.btn-download').addEventListener('click', (e) => downloadFile(item.src, item.src, e));
+        grid.appendChild(card);
+      });
+
+      if (shouldScroll) {
+        document.getElementById('galeri').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      requestAnimationFrame(syncFastScroll);
+    }
+
+    function openLightbox(index) {
+      if (currentFolderIndex === null) return;
+      currentIndex = index;
+      updateLightbox();
+      lightbox.hidden = false;
+    }
+
+    function updateLightbox() {
+      const folder = folders[currentFolderIndex];
+      const item = folder.items[currentIndex];
+      const titleText = formatItemTitle(item);
+      const srcUrl = mediaUrl(item.src);
+      lbMediaWrap.innerHTML = '';
+      if (item.type === 'video') {
+        const video = document.createElement('video');
+        video.src = srcUrl;
+        video.controls = true;
+        video.autoplay = true;
+        lbMediaWrap.appendChild(video);
+      } else {
+        const img = document.createElement('img');
+        img.src = srcUrl;
+        img.alt = titleText;
+        lbMediaWrap.appendChild(img);
+      }
+      lbTitle.textContent = '';
+      lbDownload.href = srcUrl;
+      lbDownload.setAttribute('download', item.src);
+      lbDownload.onclick = (e) => {
+        e.preventDefault();
+        downloadFile(item.src, item.src, e);
+      };
+    }
+
+    function closeLightbox() {
+      lightbox.hidden = true;
+      lbMediaWrap.innerHTML = '';
+    }
+
+    lbClose.addEventListener('click', closeLightbox);
+    lbPrev.addEventListener('click', () => {
+      if (currentFolderIndex === null) return;
+      const len = folders[currentFolderIndex].items.length;
+      currentIndex = (currentIndex - 1 + len) % len;
+      updateLightbox();
+    });
+    lbNext.addEventListener('click', () => {
+      if (currentFolderIndex === null) return;
+      const len = folders[currentFolderIndex].items.length;
+      currentIndex = (currentIndex + 1) % len;
+      updateLightbox();
+    });
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    lightbox.addEventListener('touchstart', (e) => {
+      if (lightbox.hidden || e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    lightbox.addEventListener('touchend', (e) => {
+      if (lightbox.hidden || currentFolderIndex === null || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        const len = folders[currentFolderIndex].items.length;
+        if (dx < 0) {
+          currentIndex = (currentIndex + 1) % len;
+        } else {
+          currentIndex = (currentIndex - 1 + len) % len;
+        }
+        updateLightbox();
+      }
+    }, { passive: true });
+
+    backBtn.addEventListener('click', renderFolders);
+    homeLogo.addEventListener('click', (e) => {
+      e.preventDefault();
+      renderFolders();
+    });
+
+    applyStaticText();
+    renderFolders();
+    syncFastScroll();
+
+    const pCanvas = document.getElementById('particles');
+    const pCtx = pCanvas.getContext('2d');
+    let pWidth, pHeight, particles;
+
+    function initParticles() {
+      pWidth = pCanvas.width = window.innerWidth;
+      pHeight = pCanvas.height = window.innerHeight;
+      const count = Math.min(55, Math.floor((pWidth * pHeight) / 16000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * pWidth,
+        y: Math.random() * pHeight,
+        r: Math.random() * 1.7 + 0.6,
+        vx: (Math.random() - 0.5) * 0.24,
+        vy: -Math.random() * 0.34 - 0.08,
+        alpha: Math.random() * 0.45 + 0.16
+      }));
+    }
+
+    function drawParticles() {
+      pCtx.clearRect(0, 0, pWidth, pHeight);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) {
+          p.y = pHeight + 10;
+          p.x = Math.random() * pWidth;
+        }
+        if (p.x < -10) p.x = pWidth + 10;
+        if (p.x > pWidth + 10) p.x = -10;
+
+        pCtx.save();
+        pCtx.beginPath();
+        pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        pCtx.fillStyle = `rgba(140, 194, 255, ${p.alpha})`;
+        pCtx.shadowColor = 'rgba(124, 179, 255, 0.45)';
+        pCtx.shadowBlur = 4;
+        pCtx.fill();
+        pCtx.restore();
+      }
+      requestAnimationFrame(drawParticles);
+    }
+
+    window.addEventListener('resize', initParticles);
+    initParticles();
+    drawParticles();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
