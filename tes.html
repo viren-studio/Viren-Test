@@ -596,7 +596,6 @@
       box-shadow: 0 0 18px rgba(124, 179, 255, 0.2);
     }
 
-    /* Smooth Loading: Skeleton Shimmer & Fade-in saat gambar selesai dimuat */
     @keyframes skeletonShimmer {
       0% { background-position: 200% 0; }
       100% { background-position: -200% 0; }
@@ -2257,7 +2256,6 @@
     renderFolders();
     syncFastScroll();
 
-    // Hanya re-init partikel jika lebar layar benar-benar berubah (cegah kedip saat address bar HP naik-turun)
     window.addEventListener('resize', () => {
       syncFastScroll();
       if (window.innerWidth !== lastWindowWidth) {
