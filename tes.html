@@ -335,12 +335,65 @@
       box-shadow: 0 0 20px rgba(124, 179, 255, 0.45);
     }
 
+    /* Kolom Search UI selaras dengan .download-all-btn: teks pojok kiri, kaca pembesar pojok kanan */
+    .search-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      margin-top: 1.35rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.78rem 2.85rem 0.78rem 1rem;
+      border-radius: 12px;
+      background: rgba(124, 179, 255, 0.14);
+      border: 1px solid rgba(124, 179, 255, 0.36);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      outline: none;
+      box-shadow: 0 0 14px rgba(124, 179, 255, 0.16);
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .search-input::placeholder {
+      color: rgba(238, 242, 255, 0.65);
+      font-weight: 500;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      background: rgba(124, 179, 255, 0.18);
+      box-shadow: 0 0 20px rgba(124, 179, 255, 0.32);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 1rem;
+      width: 18px;
+      height: 18px;
+      stroke: var(--text);
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      padding: 2.5rem 1rem;
+      font-size: 0.92rem;
+    }
+
     .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      margin: 2rem 0 1.25rem;
+      margin: 1.75rem 0 1.25rem;
       flex-wrap: wrap;
     }
 
@@ -1010,7 +1063,6 @@
       background: var(--card);
     }
 
-    /* Video tetap tampil diam pada frame pertama saat di-pause */
     body.reduce-effects .hero-video {
       opacity: 1;
     }
@@ -1068,6 +1120,21 @@
         <a href="#galeri" class="hero-btn" id="heroBtn">View Collections →</a>
       </div>
     </section>
+
+    <div class="search-bar" id="searchBar">
+      <input
+        type="search"
+        class="search-input"
+        id="searchInput"
+        placeholder="Search collections..."
+        autocomplete="off"
+        aria-label="Search collections"
+      />
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </div>
 
     <div class="section-head" id="galeri">
       <div class="section-left">
@@ -1182,6 +1249,8 @@
       en: {
         heroSub: 'Discover. Enjoy. Download.',
         heroBtn: 'View Collections →',
+        searchPlaceholder: 'Search collections...',
+        noResults: 'No matching collections found.',
         album: 'Collections',
         back: '← Back',
         openFolder: 'Open Collection →',
@@ -1216,6 +1285,8 @@
       id: {
         heroSub: 'Discover. Enjoy. Download.',
         heroBtn: 'Lihat Koleksi →',
+        searchPlaceholder: 'Cari koleksi...',
+        noResults: 'Koleksi tidak ditemukan.',
         album: 'Koleksi',
         back: '← Kembali',
         openFolder: 'Buka Koleksi →',
@@ -1315,6 +1386,8 @@
 
     const heroSection = document.getElementById('heroSection');
     const heroVideo = document.getElementById('heroVideo');
+    const searchBar = document.getElementById('searchBar');
+    const searchInput = document.getElementById('searchInput');
     const grid = document.getElementById('grid');
     const backBtn = document.getElementById('backBtn');
     const sectionTitle = document.getElementById('sectionTitle');
@@ -1367,6 +1440,7 @@
     let currentFolderIndex = null;
     let currentIndex = 0;
     let isDownloadingAll = false;
+    let searchQuery = '';
 
     const pCanvas = document.getElementById('particles');
     const pCtx = pCanvas.getContext('2d');
@@ -1465,6 +1539,13 @@
       applyReduceEffects(enabled);
     });
 
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value.trim().toLowerCase();
+      if (currentFolderIndex === null) {
+        renderFolders();
+      }
+    });
+
     function escapeHtml(value) {
       return String(value ?? '')
         .replace(/&/g, '&amp;')
@@ -1548,6 +1629,7 @@
       document.documentElement.lang = currentLang;
       heroSub.textContent = t.heroSub;
       heroBtn.textContent = t.heroBtn;
+      searchInput.placeholder = t.searchPlaceholder;
       backBtn.textContent = t.back;
       if (!isDownloadingAll) {
         downloadAllBtn.textContent = t.downloadAll;
@@ -1731,15 +1813,31 @@
       const t = i18n[currentLang];
       currentFolderIndex = null;
       heroSection.hidden = false;
+      searchBar.hidden = false;
       backBtn.hidden = true;
       collectionMeta.hidden = true;
       downloadAllBtn.hidden = true;
       sectionTitle.innerHTML = `${camSvgSmall} ${t.album}`;
-      const fUnit = folders.length === 1 ? t.folderUnit : t.foldersUnit;
-      countBadge.textContent = `${folders.length} ${fUnit}`;
+
+      const filtered = folders
+        .map((folder, idx) => ({ folder, idx }))
+        .filter(({ folder }) => {
+          if (!searchQuery) return true;
+          const haystack = `${folder.title} ${folder.cosplayer || ''} ${folder.source || ''}`.toLowerCase();
+          return haystack.includes(searchQuery);
+        });
+
+      const fUnit = filtered.length === 1 ? t.folderUnit : t.foldersUnit;
+      countBadge.textContent = `${filtered.length} ${fUnit}`;
       grid.innerHTML = '';
 
-      folders.forEach((folder, idx) => {
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">${escapeHtml(t.noResults)}</div>`;
+        requestAnimationFrame(syncFastScroll);
+        return;
+      }
+
+      filtered.forEach(({ folder, idx }) => {
         const fileUnit = folder.items.length === 1 ? t.fileUnit : t.filesUnit;
         const nameDisplay = folder.cosplayer
           ? `${t.nameLabel}: ${escapeHtml(folder.cosplayer)}`
@@ -1775,6 +1873,7 @@
       const folder = folders[folderIndex];
       currentFolderIndex = folderIndex;
       heroSection.hidden = true;
+      searchBar.hidden = true;
       backBtn.hidden = false;
       downloadAllBtn.hidden = false;
       if (!isDownloadingAll) {
