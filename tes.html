@@ -1040,6 +1040,151 @@
       color: var(--accent);
     }
 
+    /* Horizontal Slot Reel (Gacha) */
+    .gacha-stage {
+      position: relative;
+      width: 100%;
+      height: 156px;
+      border-radius: 16px;
+      background: rgba(7, 11, 20, 0.82);
+      border: 1px solid rgba(124, 179, 255, 0.28);
+      overflow: hidden;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .gacha-stage::before,
+    .gacha-stage::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 44px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .gacha-stage::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(7, 11, 20, 0.96), transparent);
+    }
+
+    .gacha-stage::after {
+      right: 0;
+      background: linear-gradient(-90deg, rgba(7, 11, 20, 0.96), transparent);
+    }
+
+    .gacha-pointer {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, var(--accent-bright), var(--accent), var(--accent-bright));
+      box-shadow: 0 0 12px rgba(124, 179, 255, 0.9);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .gacha-pointer::before,
+    .gacha-pointer::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+    }
+
+    .gacha-pointer::before {
+      top: 0;
+      border-top: 7px solid var(--accent-bright);
+    }
+
+    .gacha-pointer::after {
+      bottom: 0;
+      border-bottom: 7px solid var(--accent-bright);
+    }
+
+    .gacha-track {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 100%;
+      padding: 0 12px;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .gacha-slot {
+      flex: 0 0 112px;
+      height: 128px;
+      border-radius: 12px;
+      background: rgba(14, 20, 34, 0.95);
+      border: 1px solid rgba(124, 179, 255, 0.22);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gacha-slot.winner {
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 18px rgba(124, 179, 255, 0.55);
+      transform: scale(1.04);
+    }
+
+    .gacha-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gacha-slot-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 0.28rem 0.4rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #f8fafc;
+      background: linear-gradient(180deg, transparent, rgba(7, 11, 20, 0.92));
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: left;
+    }
+
+    .gacha-result {
+      min-height: 2.6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.15rem;
+    }
+
+    .gacha-result-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .gacha-result-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .gacha-actions {
+      display: flex;
+      gap: 0.55rem;
+      width: 100%;
+    }
+
     .modal-btn {
       margin-top: 0.35rem;
       width: 100%;
@@ -1056,13 +1201,25 @@
       transition: transform 0.18s, opacity 0.18s;
     }
 
-    .modal-btn:hover {
+    .modal-btn:hover:not(:disabled) {
       opacity: 0.94;
       transform: translateY(-1px);
     }
 
-    .modal-btn:active {
+    .modal-btn:active:not(:disabled) {
       transform: translateY(0);
+    }
+
+    .modal-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .modal-btn.secondary {
+      background: rgba(124, 179, 255, 0.14);
+      color: var(--text);
+      border: 1px solid rgba(124, 179, 255, 0.36);
+      box-shadow: none;
     }
 
     .lightbox {
@@ -1370,7 +1527,7 @@
     </div>
   </div>
 
-  <!-- Modal Shiny -->
+  <!-- Modal Shiny (Horizontal Slot Reel Gacha) -->
   <div class="modal-backdrop" id="shinyModal" hidden role="dialog" aria-modal="true" aria-labelledby="shinyModalTitle">
     <div class="modal-card">
       <div class="modal-icon" aria-hidden="true">
@@ -1380,12 +1537,24 @@
           <path d="M17.5 4.5h3"></path>
         </svg>
       </div>
-      <h3 class="modal-title" id="shinyModalTitle">Shiny</h3>
-      <div class="modal-body">
-        <p id="shinyModalText">Special interactive features will appear here.</p>
-        <span class="shiny-pill" id="shinyStatus">Coming Soon</span>
+      <h3 class="modal-title" id="shinyModalTitle">Shiny Slot Reel</h3>
+      <span class="shiny-pill" id="shinyStatus">Ready</span>
+
+      <div class="gacha-stage" aria-live="off">
+        <div class="gacha-pointer" aria-hidden="true"></div>
+        <div class="gacha-track" id="gachaTrack"></div>
       </div>
-      <button class="modal-btn" id="shinyCloseBtn" type="button">Close</button>
+
+      <div class="gacha-result" id="gachaResult">
+        <div class="gacha-result-title" id="gachaResultTitle">Press Spin to roll a collection.</div>
+        <div class="gacha-result-sub" id="gachaResultSub"></div>
+      </div>
+
+      <div class="gacha-actions">
+        <button class="modal-btn" id="gachaSpinBtn" type="button">Spin</button>
+        <button class="modal-btn secondary" id="gachaOpenBtn" type="button" disabled>Open Collection →</button>
+      </div>
+      <button class="modal-btn secondary" id="shinyCloseBtn" type="button">Close</button>
     </div>
   </div>
 
@@ -1433,9 +1602,13 @@
         reduceEffectsLabel: 'Reduce Effects',
         reduceEffectsDesc: 'Disable neon glow, particles, blur, and banner animation for smoother performance.',
         settingsClose: 'Close',
-        shinyModalTitle: 'Shiny',
-        shinyModalText: 'Special interactive features will appear here.',
-        shinyStatus: 'Coming Soon',
+        shinyModalTitle: 'Shiny Slot Reel',
+        shinyStatusReady: 'Ready',
+        shinyStatusSpinning: 'Spinning...',
+        shinyStatusResult: 'Picked',
+        gachaPrompt: 'Press Spin to roll a collection.',
+        gachaSpin: 'Spin',
+        gachaOpen: 'Open Collection →',
         shinyClose: 'Close'
       },
       zh: {
@@ -1469,9 +1642,13 @@
         reduceEffectsLabel: '减少特效',
         reduceEffectsDesc: '关闭霓虹光晕、粒子、模糊和横幅动画，以获得更流畅的体验。',
         settingsClose: '关闭',
-        shinyModalTitle: 'Shiny',
-        shinyModalText: '特别互动功能将在这里上线。',
-        shinyStatus: '即将推出',
+        shinyModalTitle: 'Shiny 横向抽奖机',
+        shinyStatusReady: '准备就绪',
+        shinyStatusSpinning: '转动中...',
+        shinyStatusResult: '已抽中',
+        gachaPrompt: '点击开始抽取随机合集。',
+        gachaSpin: '开始抽取',
+        gachaOpen: '打开合集 →',
         shinyClose: '关闭'
       },
       ja: {
@@ -1505,9 +1682,13 @@
         reduceEffectsLabel: 'エフェクトを減らす',
         reduceEffectsDesc: '動作を軽くするため、ネオン発光・パーティクル・ぼかし・バナーアニメーションを無効にします。',
         settingsClose: '閉じる',
-        shinyModalTitle: 'Shiny',
-        shinyModalText: '特別なインタラクティブ機能がここに表示されます。',
-        shinyStatus: '近日公開',
+        shinyModalTitle: 'Shiny スロットリール',
+        shinyStatusReady: '待機中',
+        shinyStatusSpinning: '回転中...',
+        shinyStatusResult: '当選',
+        gachaPrompt: 'スピンを押してランダムに抽選。',
+        gachaSpin: 'スピン',
+        gachaOpen: 'コレクションを開く →',
         shinyClose: '閉じる'
       },
       ko: {
@@ -1541,9 +1722,13 @@
         reduceEffectsLabel: '효과 줄이기',
         reduceEffectsDesc: '더 부드러운 성능을 위해 네온 빛, 파티클, 블러, 배너 애니메이션을 끕니다.',
         settingsClose: '닫기',
-        shinyModalTitle: 'Shiny',
-        shinyModalText: '특별한 인터랙티브 기능이 여기에 표시됩니다.',
-        shinyStatus: '출시 예정',
+        shinyModalTitle: 'Shiny 슬롯 릴',
+        shinyStatusReady: '대기 중',
+        shinyStatusSpinning: '회전 중...',
+        shinyStatusResult: '당첨',
+        gachaPrompt: '스핀을 눌러 컬렉션을 뽑아보세요.',
+        gachaSpin: '스핀',
+        gachaOpen: '컬렉션 열기 →',
         shinyClose: '닫기'
       },
       id: {
@@ -1577,9 +1762,13 @@
         reduceEffectsLabel: 'Kurangi Efek',
         reduceEffectsDesc: 'Matikan neon, partikel, blur, dan animasi banner agar lebih ringan dan tidak lag.',
         settingsClose: 'Tutup',
-        shinyModalTitle: 'Shiny',
-        shinyModalText: 'Fitur spesial akan muncul di sini.',
-        shinyStatus: 'Segera',
+        shinyModalTitle: 'Shiny Slot Reel',
+        shinyStatusReady: 'Siap',
+        shinyStatusSpinning: 'Memutar...',
+        shinyStatusResult: 'Terpilih',
+        gachaPrompt: 'Tekan Spin untuk mengacak koleksi.',
+        gachaSpin: 'Spin',
+        gachaOpen: 'Buka Koleksi →',
         shinyClose: 'Tutup'
       },
       vi: {
@@ -1613,9 +1802,13 @@
         reduceEffectsLabel: 'Giảm hiệu ứng',
         reduceEffectsDesc: 'Tắt ánh sáng neon, hạt, làm mờ và hoạt ảnh banner để chạy mượt hơn.',
         settingsClose: 'Đóng',
-        shinyModalTitle: 'Shiny',
-        shinyModalText: 'Các tính năng tương tác đặc biệt sẽ xuất hiện tại đây.',
-        shinyStatus: 'Sắp ra mắt',
+        shinyModalTitle: 'Shiny Slot Reel',
+        shinyStatusReady: 'Sẵn sàng',
+        shinyStatusSpinning: 'Đang quay...',
+        shinyStatusResult: 'Đã chọn',
+        gachaPrompt: 'Nhấn Spin để quay ngẫu nhiên bộ sưu tập.',
+        gachaSpin: 'Spin',
+        gachaOpen: 'Mở Bộ Sưu Tập →',
         shinyClose: 'Đóng'
       },
       th: {
@@ -1649,9 +1842,13 @@
         reduceEffectsLabel: 'ลดเอฟเฟกต์',
         reduceEffectsDesc: 'ปิดแสงนีออน อนุภาค เบลอ และแอนิเมชันแบนเนอร์เพื่อให้ทำงานลื่นขึ้น',
         settingsClose: 'ปิด',
-        shinyModalTitle: 'Shiny',
-        shinyModalText: 'ฟีเจอร์พิเศษจะปรากฏที่นี่เร็ว ๆ นี้',
-        shinyStatus: 'เร็ว ๆ นี้',
+        shinyModalTitle: 'Shiny Slot Reel',
+        shinyStatusReady: 'พร้อม',
+        shinyStatusSpinning: 'กำลังหมุน...',
+        shinyStatusResult: 'สุ่มได้',
+        gachaPrompt: 'กด Spin เพื่อสุ่มคอลเลกชัน',
+        gachaSpin: 'Spin',
+        gachaOpen: 'เปิดคอลเลกชัน →',
         shinyClose: 'ปิด'
       }
     };
@@ -1837,8 +2034,12 @@
     const shinyBtn = document.getElementById('shinyBtn');
     const shinyModal = document.getElementById('shinyModal');
     const shinyModalTitle = document.getElementById('shinyModalTitle');
-    const shinyModalText = document.getElementById('shinyModalText');
     const shinyStatus = document.getElementById('shinyStatus');
+    const gachaTrack = document.getElementById('gachaTrack');
+    const gachaResultTitle = document.getElementById('gachaResultTitle');
+    const gachaResultSub = document.getElementById('gachaResultSub');
+    const gachaSpinBtn = document.getElementById('gachaSpinBtn');
+    const gachaOpenBtn = document.getElementById('gachaOpenBtn');
     const shinyCloseBtn = document.getElementById('shinyCloseBtn');
 
     const lightbox = document.getElementById('lightbox');
@@ -1858,6 +2059,12 @@
     let currentIndex = 0;
     let isDownloadingAll = false;
     let searchQuery = '';
+
+    // Gacha state
+    let gachaSpinning = false;
+    let gachaPickedIndex = null;
+    let gachaStatusKey = 'shinyStatusReady';
+    let gachaRafId = null;
 
     const pCanvas = document.getElementById('particles');
     const pCtx = pCanvas.getContext('2d');
@@ -2163,9 +2370,17 @@
       reduceEffectsDesc.textContent = t.reduceEffectsDesc;
       settingsCloseBtn.textContent = t.settingsClose;
       shinyModalTitle.textContent = t.shinyModalTitle;
-      shinyModalText.textContent = t.shinyModalText;
-      shinyStatus.textContent = t.shinyStatus;
+      shinyStatus.textContent = t[gachaStatusKey] || t.shinyStatusReady;
+      gachaSpinBtn.textContent = t.gachaSpin;
+      gachaOpenBtn.textContent = t.gachaOpen;
       shinyCloseBtn.textContent = t.shinyClose;
+      if (gachaPickedIndex === null && !gachaSpinning) {
+        gachaResultTitle.textContent = t.gachaPrompt;
+      } else if (gachaPickedIndex !== null && folders[gachaPickedIndex]) {
+        const picked = folders[gachaPickedIndex];
+        gachaResultTitle.textContent = picked.title;
+        gachaResultSub.textContent = picked.cosplayer ? `${t.nameLabel}: ${picked.cosplayer}` : '';
+      }
       langOptions.forEach((opt) => {
         opt.classList.toggle('active', opt.getAttribute('data-lang') === currentLang);
       });
@@ -2217,6 +2432,7 @@
         settingsModal.hidden = true;
       }
       if (!shinyModal.hidden && (!state || state.view !== 'shiny')) {
+        stopGachaSpin();
         shinyModal.hidden = true;
       }
       if (!lightbox.hidden && (!state || state.view !== 'lightbox')) {
@@ -2246,6 +2462,7 @@
         settingsModal.hidden = false;
       } else if (state.view === 'shiny') {
         shinyModal.hidden = false;
+        renderGachaPreviewReel();
       }
     });
 
@@ -2263,16 +2480,138 @@
       }
     });
 
+    /* Horizontal Slot Reel Gacha Logic */
+    function stopGachaSpin() {
+      if (gachaRafId !== null) {
+        cancelAnimationFrame(gachaRafId);
+        gachaRafId = null;
+      }
+      gachaSpinning = false;
+      gachaSpinBtn.disabled = false;
+    }
+
+    function renderGachaPreviewReel() {
+      if (!folders.length) return;
+      const repeatCount = 3;
+      const strip = [];
+      for (let r = 0; r < repeatCount; r++) {
+        for (let i = 0; i < folders.length; i++) {
+          strip.push({ folder: folders[i], index: i });
+        }
+      }
+      gachaTrack.innerHTML = strip.map(({ folder, index }) => `
+        <div class="gacha-slot" data-folder-index="${index}">
+          <img src="${mediaUrl(folder.cover)}" alt="${escapeHtml(folder.title)}" loading="eager" decoding="async" />
+          <div class="gacha-slot-label">${escapeHtml(folder.cosplayer || folder.title)}</div>
+        </div>
+      `).join('');
+      gachaTrack.style.transform = 'translate3d(0, 0, 0)';
+    }
+
+    function spinGachaReel() {
+      if (gachaSpinning || !folders.length) return;
+      const t = i18n[currentLang] || i18n.en;
+      stopGachaSpin();
+
+      gachaSpinning = true;
+      gachaPickedIndex = null;
+      gachaOpenBtn.disabled = true;
+      gachaSpinBtn.disabled = true;
+      gachaStatusKey = 'shinyStatusSpinning';
+      shinyStatus.textContent = t.shinyStatusSpinning;
+      gachaResultSub.textContent = '';
+
+      const targetIndex = Math.floor(Math.random() * folders.length);
+      const loops = reduceEffects ? 1 : 4;
+      const strip = [];
+      for (let l = 0; l < loops; l++) {
+        for (let i = 0; i < folders.length; i++) {
+          strip.push({ folder: folders[i], index: i });
+        }
+      }
+      const winnerSlotPos = strip.length;
+      for (let i = 0; i < folders.length; i++) {
+        strip.push({ folder: folders[i], index: i });
+      }
+
+      gachaTrack.innerHTML = strip.map(({ folder, index }, pos) => `
+        <div class="gacha-slot${pos === winnerSlotPos + targetIndex ? ' winner-candidate' : ''}" data-folder-index="${index}" data-pos="${pos}">
+          <img src="${mediaUrl(folder.cover)}" alt="${escapeHtml(folder.title)}" loading="eager" decoding="async" />
+          <div class="gacha-slot-label">${escapeHtml(folder.cosplayer || folder.title)}</div>
+        </div>
+      `).join('');
+
+      const slotEls = gachaTrack.querySelectorAll('.gacha-slot');
+      const winnerEl = slotEls[winnerSlotPos + targetIndex];
+      const stageWidth = gachaTrack.parentElement.getBoundingClientRect().width;
+      const startX = 0;
+      const targetX = winnerEl
+        ? (stageWidth / 2) - (winnerEl.offsetLeft + winnerEl.offsetWidth / 2)
+        : 0;
+
+      const duration = reduceEffects ? 250 : 2100;
+      const startTime = performance.now();
+
+      function easeOutCubic(x) {
+        return 1 - Math.pow(1 - x, 3);
+      }
+
+      function tick(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        const eased = easeOutCubic(progress);
+        const currentX = startX + (targetX - startX) * eased;
+        gachaTrack.style.transform = `translate3d(${currentX.toFixed(2)}px, 0, 0)`;
+
+        if (progress < 1) {
+          gachaRafId = requestAnimationFrame(tick);
+        } else {
+          gachaRafId = null;
+          gachaSpinning = false;
+          gachaSpinBtn.disabled = false;
+          gachaPickedIndex = targetIndex;
+          gachaOpenBtn.disabled = false;
+          gachaStatusKey = 'shinyStatusResult';
+          shinyStatus.textContent = t.shinyStatusResult;
+
+          if (winnerEl) {
+            winnerEl.classList.add('winner');
+          }
+          const picked = folders[targetIndex];
+          gachaResultTitle.textContent = picked.title;
+          gachaResultSub.textContent = picked.cosplayer ? `${t.nameLabel}: ${picked.cosplayer}` : '';
+        }
+      }
+
+      gachaRafId = requestAnimationFrame(tick);
+    }
+
     shinyBtn.addEventListener('click', () => {
       closeLangMenu();
       shinyModal.hidden = false;
+      renderGachaPreviewReel();
       pushNavState({ view: 'shiny' });
     });
+
+    gachaSpinBtn.addEventListener('click', spinGachaReel);
+
+    gachaOpenBtn.addEventListener('click', () => {
+      if (gachaPickedIndex === null || !folders[gachaPickedIndex]) return;
+      const idx = gachaPickedIndex;
+      stopGachaSpin();
+      shinyModal.hidden = true;
+      renderFolderItems(idx);
+      pushNavState({ view: 'folder', folderIndex: idx });
+    });
+
     shinyCloseBtn.addEventListener('click', () => {
+      stopGachaSpin();
       goBackOrClose('shiny', () => { shinyModal.hidden = true; });
     });
+
     shinyModal.addEventListener('click', (e) => {
       if (e.target === shinyModal) {
+        stopGachaSpin();
         goBackOrClose('shiny', () => { shinyModal.hidden = true; });
       }
     });
