@@ -361,7 +361,6 @@
       gap: 0.5rem;
     }
 
-    /* Sama dengan UI tombol unduh 1 foto (.btn-download), tetapi ukuran pas (tidak full width) */
     .back-btn {
       display: inline-flex;
       align-items: center;
@@ -777,7 +776,6 @@
       opacity: 0.85;
     }
 
-    /* Toggle Kurangi Efek di Pengaturan */
     .setting-row {
       display: flex;
       align-items: center;
@@ -1012,7 +1010,7 @@
       background: var(--card);
     }
 
-    /* Video tetap tampil diam pada frame terakhir/pertama saat di-pause */
+    /* Video tetap tampil diam pada frame pertama saat di-pause */
     body.reduce-effects .hero-video {
       opacity: 1;
     }
@@ -1061,7 +1059,7 @@
           <path d="M17.5 4.5h3"></path>
         </svg>
       </button>
-      <video class="hero-video" id="heroVideo" autoplay loop muted playsinline poster="banner.jpg">
+      <video class="hero-video" id="heroVideo" preload="auto" loop muted playsinline poster="banner.jpg">
         <source src="banner.mp4" type="video/mp4" />
       </video>
       <div class="hero-content">
@@ -1418,6 +1416,26 @@
       particlesRafId = requestAnimationFrame(drawParticles);
     }
 
+    function freezeHeroFrame() {
+      if (!heroVideo) return;
+      heroVideo.pause();
+      if (heroVideo.readyState >= 2) {
+        if (heroVideo.currentTime === 0) {
+          heroVideo.currentTime = 0.01;
+        }
+      } else {
+        const onLoaded = () => {
+          heroVideo.removeEventListener('loadeddata', onLoaded);
+          if (reduceEffects) {
+            heroVideo.currentTime = 0.01;
+            heroVideo.pause();
+          }
+        };
+        heroVideo.addEventListener('loadeddata', onLoaded);
+        heroVideo.load();
+      }
+    }
+
     function applyReduceEffects(enabled) {
       reduceEffects = enabled;
       document.body.classList.toggle('reduce-effects', enabled);
@@ -1429,9 +1447,7 @@
           particlesRafId = null;
         }
         pCtx.clearRect(0, 0, pWidth || window.innerWidth, pHeight || window.innerHeight);
-        if (heroVideo && typeof heroVideo.pause === 'function') {
-          heroVideo.pause();
-        }
+        freezeHeroFrame();
       } else {
         if (heroVideo && typeof heroVideo.play === 'function') {
           heroVideo.play().catch(() => {});
