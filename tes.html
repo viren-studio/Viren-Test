@@ -565,26 +565,10 @@
       color: var(--accent-bright);
     }
 
-    .cosplayer-link.is-locked {
-      color: var(--muted);
-      text-decoration: none;
-      pointer-events: none;
-      cursor: not-allowed;
-      opacity: 0.72;
-    }
-
     .source-tag {
       color: var(--muted);
       font-size: 0.85rem;
       display: block;
-    }
-
-    .text-blur {
-      display: inline-block;
-      filter: blur(6px);
-      user-select: none;
-      -webkit-user-select: none;
-      transition: filter 0.2s ease;
     }
 
     .download-all-btn {
@@ -694,34 +678,11 @@
       object-fit: cover;
       display: block;
       opacity: 0;
-      transition: opacity 0.38s ease, filter 0.25s ease, transform 0.25s ease;
+      transition: opacity 0.38s ease;
     }
 
     .thumb-wrap img.loaded {
       opacity: 1;
-    }
-
-    .thumb-wrap.is-blurred img,
-    .lb-media-wrap.is-blurred img,
-    .lb-media-wrap.is-blurred video,
-    .gacha-slot.is-blurred img {
-      filter: blur(18px);
-      transform: scale(1.08);
-    }
-
-    .blur-tag {
-      position: absolute;
-      top: 0.6rem;
-      right: 0.6rem;
-      background: rgba(7, 11, 20, 0.88);
-      border: 1px solid rgba(199, 224, 255, 0.42);
-      color: var(--accent-bright);
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      z-index: 2;
-      pointer-events: none;
     }
 
     .badge {
@@ -922,10 +883,6 @@
       justify-content: center;
       padding: 1.25rem;
       animation: fadeIn 0.25s ease;
-    }
-
-    .modal-backdrop.top-layer {
-      z-index: 260;
     }
 
     .modal-card {
@@ -1223,8 +1180,7 @@
       color: var(--muted);
     }
 
-    .gacha-actions,
-    .confirm-actions {
+    .gacha-actions {
       display: flex;
       gap: 0.55rem;
       width: 100%;
@@ -1314,11 +1270,11 @@
       border-radius: 12px;
       object-fit: contain;
       box-shadow: 0 0 22px rgba(124, 179, 255, 0.16);
-      transition: filter 0.25s ease, transform 0.25s ease, opacity 0.3s ease;
     }
 
     .lb-media-wrap img {
       opacity: 0;
+      transition: opacity 0.3s ease;
     }
 
     .lb-media-wrap img.loaded {
@@ -1378,19 +1334,6 @@
       text-shadow: none !important;
       box-shadow: none !important;
       filter: none !important;
-    }
-
-    /* Tetap pertahankan blur sensitif (gambar, judul/nama, sumber) meski Reduce Effects aktif */
-    body.reduce-effects .thumb-wrap.is-blurred img,
-    body.reduce-effects .lb-media-wrap.is-blurred img,
-    body.reduce-effects .lb-media-wrap.is-blurred video,
-    body.reduce-effects .gacha-slot.is-blurred img {
-      filter: blur(18px) !important;
-      transform: scale(1.08) !important;
-    }
-
-    body.reduce-effects .text-blur {
-      filter: blur(6px) !important;
     }
 
     body.reduce-effects .navbar,
@@ -1572,17 +1515,6 @@
       </div>
       <h3 class="modal-title" id="settingsModalTitle">Settings</h3>
       <div class="modal-body">
-        <label class="setting-row" for="blurSensitiveToggle">
-          <span class="setting-info">
-            <span class="setting-label" id="blurSensitiveLabel">Blur Sensitive Collections</span>
-            <span class="setting-desc" id="blurSensitiveDesc">Turn off to verify 18+ and unblur sensitive collections.</span>
-          </span>
-          <span class="toggle-switch">
-            <input type="checkbox" id="blurSensitiveToggle" checked />
-            <span class="toggle-slider"></span>
-          </span>
-        </label>
-
         <label class="setting-row" for="reduceEffectsToggle">
           <span class="setting-info">
             <span class="setting-label" id="reduceEffectsLabel">Reduce Effects</span>
@@ -1595,21 +1527,6 @@
         </label>
       </div>
       <button class="modal-btn" id="settingsCloseBtn" type="button">Close</button>
-    </div>
-  </div>
-
-  <!-- Modal 18+ Confirmation -->
-  <div class="modal-backdrop top-layer" id="ageConfirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="ageConfirmTitle">
-    <div class="modal-card">
-      <div class="modal-icon" aria-hidden="true">18+</div>
-      <h3 class="modal-title" id="ageConfirmTitle">18+ Confirmation</h3>
-      <div class="modal-body">
-        <p id="ageConfirmText">Are you 18+?</p>
-      </div>
-      <div class="confirm-actions">
-        <button class="modal-btn" id="ageYesBtn" type="button">Yes</button>
-        <button class="modal-btn secondary" id="ageNoBtn" type="button">No</button>
-      </div>
     </div>
   </div>
 
@@ -1679,22 +1596,15 @@
         next: 'Next →',
         nameLabel: 'Name',
         sourceLabel: 'Source',
-        blurBadge: '18+ Blur',
         noticeTitle: 'Notice',
         noticeMain: '<p>Content is displayed for appreciation and informational purposes, sourced from various platforms such as Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, and other platforms.</p><p style="margin-top: 0.7rem;">Copyright for each content remains owned by its original owner.</p>',
         noticeContact: 'If you are the content owner and wish to request removal or submit an objection, please contact us via TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
         noticeFooter: 'Notice: Content is displayed for appreciation and informational purposes, sourced from various platforms such as Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, and other platforms. Copyright for each content remains owned by its original owner. If you are the content owner and wish to request removal or submit an objection, please contact us via TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
         noticeBtn: 'Understood',
         settingsTitle: 'Settings',
-        blurSensitiveLabel: 'Blur Sensitive Collections',
-        blurSensitiveDesc: 'Turn off to verify 18+ and unblur sensitive collections.',
         reduceEffectsLabel: 'Reduce Effects',
         reduceEffectsDesc: 'Disable neon glow, particles, blur, and banner animation for smoother performance.',
         settingsClose: 'Close',
-        ageConfirmTitle: '18+ Confirmation',
-        ageConfirmText: 'Are you 18+?',
-        ageYes: 'Yes',
-        ageNo: 'No',
         shinyModalTitle: 'Shiny Slot Reel',
         shinyStatusReady: 'Ready',
         shinyStatusSpinning: 'Spinning...',
@@ -1726,22 +1636,15 @@
         next: '下一张 →',
         nameLabel: '名称',
         sourceLabel: '来源',
-        blurBadge: '18+ 模糊',
         noticeTitle: '声明',
         noticeMain: '<p>本网站内容仅供欣赏与信息分享，来源包括抖音、微博、小红书、Instagram、TikTok、X 等平台。</p><p style="margin-top: 0.7rem;">每项内容的版权仍归原作者所有。</p>',
         noticeContact: '如您是内容版权所有者并希望删除或提出异议，请通过 TikTok 联系我们 <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
         noticeFooter: '声明：本网站内容仅供欣赏与信息分享，来源包括抖音、微博、小红书、Instagram、TikTok、X 等平台。每项内容的版权仍归原作者所有。如您是内容版权所有者并希望删除或提出异议，请通过 TikTok 联系我们 <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
         noticeBtn: '我已了解',
         settingsTitle: '设置',
-        blurSensitiveLabel: '模糊敏感合集',
-        blurSensitiveDesc: '关闭以验证 18+ 并解除敏感合集的模糊。',
         reduceEffectsLabel: '减少特效',
         reduceEffectsDesc: '关闭霓虹光晕、粒子、模糊和横幅动画，以获得更流畅的体验。',
         settingsClose: '关闭',
-        ageConfirmTitle: '18+ 确认',
-        ageConfirmText: '你是否已满 18 岁？',
-        ageYes: '是',
-        ageNo: '否',
         shinyModalTitle: 'Shiny 横向抽奖机',
         shinyStatusReady: '准备就绪',
         shinyStatusSpinning: '转动中...',
@@ -1773,22 +1676,15 @@
         next: '次へ →',
         nameLabel: '名前',
         sourceLabel: '出典',
-        blurBadge: '18+ ぼかし',
         noticeTitle: 'お知らせ',
         noticeMain: '<p>当サイトのコンテンツは鑑賞および情報共有を目的として掲載されており、Douyin、Weibo、Xiaohongshu、Instagram、TikTok、X などの各プラットフォームを情報源としています。</p><p style="margin-top: 0.7rem;">各コンテンツの著作権は元の権利者に帰属します。</p>',
         noticeContact: '権利者様で削除や異議申し立てをご希望の場合は、TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a> までご連絡ください。',
         noticeFooter: 'お知らせ：当サイトのコンテンツは鑑賞および情報共有を目的として掲載されており、Douyin、Weibo、Xiaohongshu、Instagram、TikTok、X などの各プラットフォームを情報源としています。各コンテンツの著作権は元の権利者に帰属します。削除や異議申し立てをご希望の場合は、TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a> までご連絡ください。',
         noticeBtn: '了解しました',
         settingsTitle: '設定',
-        blurSensitiveLabel: 'センシティブをぼかす',
-        blurSensitiveDesc: 'オフにして18+を確認すると、ぼかしを解除できます。',
         reduceEffectsLabel: 'エフェクトを減らす',
         reduceEffectsDesc: '動作を軽くするため、ネオン発光・パーティクル・ぼかし・バナーアニメーションを無効にします。',
         settingsClose: '閉じる',
-        ageConfirmTitle: '18+ 確認',
-        ageConfirmText: '18歳以上ですか？',
-        ageYes: 'はい',
-        ageNo: 'いいえ',
         shinyModalTitle: 'Shiny スロットリール',
         shinyStatusReady: '待機中',
         shinyStatusSpinning: '回転中...',
@@ -1820,22 +1716,15 @@
         next: '다음 →',
         nameLabel: '이름',
         sourceLabel: '출처',
-        blurBadge: '18+ 블러',
         noticeTitle: '안내',
         noticeMain: '<p>본 콘텐츠는 감상 및 정보 공유 목적으로 게시되며 Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X 등 다양한 플랫폼에서 출처를 얻었습니다.</p><p style="margin-top: 0.7rem;">각 콘텐츠의 저작권은 원저작자에게 있습니다.</p>',
         noticeContact: '저작권자로서 삭제 요청이나 이의 제기를 원하시면 TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a> 로 문의해 주세요.',
         noticeFooter: '안내: 본 콘텐츠는 감상 및 정보 공유 목적으로 게시되며 Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X 등 다양한 플랫폼에서 출처를 얻었습니다. 각 콘텐츠의 저작권은 원저작자에게 있습니다. 삭제 요청이나 이의 제기는 TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a> 로 문의해 주세요.',
         noticeBtn: '확인',
         settingsTitle: '설정',
-        blurSensitiveLabel: '민감 컬렉션 블러',
-        blurSensitiveDesc: '끄면 18+ 확인 후 블러를 해제합니다.',
         reduceEffectsLabel: '효과 줄이기',
         reduceEffectsDesc: '더 부드러운 성능을 위해 네온 빛, 파티클, 블러, 배너 애니메이션을 끕니다.',
         settingsClose: '닫기',
-        ageConfirmTitle: '18+ 확인',
-        ageConfirmText: '만 18세 이상이신가요?',
-        ageYes: '예',
-        ageNo: '아니요',
         shinyModalTitle: 'Shiny 슬롯 릴',
         shinyStatusReady: '대기 중',
         shinyStatusSpinning: '회전 중...',
@@ -1867,22 +1756,15 @@
         next: 'Berikutnya →',
         nameLabel: 'Nama',
         sourceLabel: 'Sumber',
-        blurBadge: 'Blur 18+',
         noticeTitle: 'Pemberitahuan',
         noticeMain: '<p>Konten ditampilkan untuk tujuan apresiasi dan informasi, yang bersumber dari berbagai platform seperti Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, dan platform lainnya.</p><p style="margin-top: 0.7rem;">Hak cipta atas setiap konten tetap dimiliki oleh pemilik aslinya.</p>',
         noticeContact: 'Jika Anda merupakan pemilik konten dan ingin mengajukan penghapusan atau menyampaikan keberatan, silakan hubungi kami melalui TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
         noticeFooter: 'Pemberitahuan: Konten ditampilkan untuk tujuan apresiasi dan informasi, yang bersumber dari berbagai platform seperti Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, dan platform lainnya. Hak cipta atas setiap konten tetap dimiliki oleh pemilik aslinya. Jika Anda merupakan pemilik konten dan ingin mengajukan penghapusan atau menyampaikan keberatan, silakan hubungi kami melalui TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
         noticeBtn: 'Mengerti',
         settingsTitle: 'Pengaturan',
-        blurSensitiveLabel: 'Blur Koleksi Sensitif',
-        blurSensitiveDesc: 'Matikan untuk konfirmasi 18+ dan membuka blur koleksi sensitif.',
         reduceEffectsLabel: 'Kurangi Efek',
         reduceEffectsDesc: 'Matikan neon, partikel, blur, dan animasi banner agar lebih ringan dan tidak lag.',
         settingsClose: 'Tutup',
-        ageConfirmTitle: 'Konfirmasi 18+',
-        ageConfirmText: 'Apakah kamu berusia 18+?',
-        ageYes: 'Ya',
-        ageNo: 'Tidak',
         shinyModalTitle: 'Shiny Slot Reel',
         shinyStatusReady: 'Siap',
         shinyStatusSpinning: 'Memutar...',
@@ -1914,22 +1796,15 @@
         next: 'Tiếp →',
         nameLabel: 'Tên',
         sourceLabel: 'Nguồn',
-        blurBadge: 'Mờ 18+',
         noticeTitle: 'Thông báo',
         noticeMain: '<p>Nội dung được hiển thị nhằm mục đích thưởng thức và thông tin, lấy nguồn từ các nền tảng như Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X và các nền tảng khác.</p><p style="margin-top: 0.7rem;">Bản quyền của từng nội dung vẫn thuộc về chủ sở hữu ban đầu.</p>',
         noticeContact: 'Nếu bạn là chủ sở hữu nội dung và muốn yêu cầu gỡ bỏ hoặc phản đối, vui lòng liên hệ qua TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
         noticeFooter: 'Thông báo: Nội dung được hiển thị nhằm mục đích thưởng thức và thông tin, lấy nguồn từ các nền tảng như Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X và các nền tảng khác. Bản quyền của từng nội dung vẫn thuộc về chủ sở hữu ban đầu. Nếu bạn là chủ sở hữu nội dung và muốn yêu cầu gỡ bỏ hoặc phản đối, vui lòng liên hệ qua TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
         noticeBtn: 'Đã hiểu',
         settingsTitle: 'Cài đặt',
-        blurSensitiveLabel: 'Làm mờ bộ sưu tập nhạy cảm',
-        blurSensitiveDesc: 'Tắt để xác nhận 18+ và bỏ làm mờ bộ sưu tập nhạy cảm.',
         reduceEffectsLabel: 'Giảm hiệu ứng',
         reduceEffectsDesc: 'Tắt ánh sáng neon, hạt, làm mờ và hoạt ảnh banner để chạy mượt hơn.',
         settingsClose: 'Đóng',
-        ageConfirmTitle: 'Xác nhận 18+',
-        ageConfirmText: 'Bạn có đủ 18 tuổi không?',
-        ageYes: 'Có',
-        ageNo: 'Không',
         shinyModalTitle: 'Shiny Slot Reel',
         shinyStatusReady: 'Sẵn sàng',
         shinyStatusSpinning: 'Đang quay...',
@@ -1961,22 +1836,15 @@
         next: 'ถัดไป →',
         nameLabel: 'ชื่อ',
         sourceLabel: 'แหล่งที่มา',
-        blurBadge: 'เบลอ 18+',
         noticeTitle: 'ประกาศ',
         noticeMain: '<p>เนื้อหาแสดงเพื่อความชื่นชมและให้ข้อมูล โดยมีแหล่งที่มาจากแพลตฟอร์มต่าง ๆ เช่น Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X และแพลตฟอร์มอื่น ๆ</p><p style="margin-top: 0.7rem;">ลิขสิทธิ์ของเนื้อหาแต่ละรายการยังคงเป็นของเจ้าของเดิม</p>',
         noticeContact: 'หากคุณเป็นเจ้าของเนื้อหาและต้องการขอลบหรือแจ้งคัดค้าน โปรดติดต่อเราผ่าน TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
         noticeFooter: 'ประกาศ: เนื้อหาแสดงเพื่อความชื่นชมและให้ข้อมูล โดยมีแหล่งที่มาจากแพลตฟอร์มต่าง ๆ เช่น Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X และแพลตฟอร์มอื่น ๆ ลิขสิทธิ์ของเนื้อหาแต่ละรายการยังคงเป็นของเจ้าของเดิม หากคุณเป็นเจ้าของเนื้อหาและต้องการขอลบหรือแจ้งคัดค้าน โปรดติดต่อเราผ่าน TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
         noticeBtn: 'เข้าใจแล้ว',
         settingsTitle: 'การตั้งค่า',
-        blurSensitiveLabel: 'เบลอคอลเลกชันที่อ่อนไหว',
-        blurSensitiveDesc: 'ปิดเพื่อยืนยันอายุ 18+ และยกเลิกการเบลอ',
         reduceEffectsLabel: 'ลดเอฟเฟกต์',
         reduceEffectsDesc: 'ปิดแสงนีออน อนุภาค เบลอ และแอนิเมชันแบนเนอร์เพื่อให้ทำงานลื่นขึ้น',
         settingsClose: 'ปิด',
-        ageConfirmTitle: 'ยืนยันอายุ 18+',
-        ageConfirmText: 'คุณอายุ 18 ปีขึ้นไปหรือไม่?',
-        ageYes: 'ใช่',
-        ageNo: 'ไม่ใช่',
         shinyModalTitle: 'Shiny Slot Reel',
         shinyStatusReady: 'พร้อม',
         shinyStatusSpinning: 'กำลังหมุน...',
@@ -1994,12 +1862,6 @@
       localStorage.setItem('viren_lang', 'en');
     }
     let reduceEffects = localStorage.getItem('viren_reduce_effects') === '1';
-
-    const storedBlur = localStorage.getItem('viren_blur_sensitive');
-    let blurSensitive = storedBlur === null ? true : storedBlur === '1';
-    if (storedBlur === null) {
-      localStorage.setItem('viren_blur_sensitive', '1');
-    }
 
     const camSvgSmall = `
       <svg class="cam-icon small" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2040,7 +1902,6 @@
         cosplayer: '安安好困zzz',
         cosplayerUrl: 'https://xhslink.com/o/AqS3DbgiMxh',
         source: 'Xiaohongshu',
-        sensitive: true,
         cover: '安安好困zzz - Tsaritsa 01.png',
         items: [
           { type: 'photo', src: '安安好困zzz - Tsaritsa 01.png', title: '1' },
@@ -2124,7 +1985,6 @@
         cosplayer: 'NEKO不是小小鹿',
         cosplayerUrl: 'https://xhslink.com/o/96L4ys9LSIL',
         source: 'Xiaohongshu',
-        sensitive: true,
         cover: 'NEKO不是小小鹿 - Remielle 01.png',
         items: [
           { type: 'photo', src: 'NEKO不是小小鹿 - Remielle 01.png', title: '1' },
@@ -2139,7 +1999,6 @@
         cosplayer: 'usadango27',
         cosplayerUrl: 'https://x.com/usadango27?s=20',
         source: 'X',
-        sensitive: true,
         cover: 'usadango27 - Remielle Dan 01.png',
         items: [
           { type: 'photo', src: 'usadango27 - Remielle Dan 01.png', title: '1' },
@@ -2183,19 +2042,10 @@
     const settingsBtn = document.getElementById('settingsBtn');
     const settingsModal = document.getElementById('settingsModal');
     const settingsModalTitle = document.getElementById('settingsModalTitle');
-    const blurSensitiveToggle = document.getElementById('blurSensitiveToggle');
-    const blurSensitiveLabel = document.getElementById('blurSensitiveLabel');
-    const blurSensitiveDesc = document.getElementById('blurSensitiveDesc');
     const reduceEffectsToggle = document.getElementById('reduceEffectsToggle');
     const reduceEffectsLabel = document.getElementById('reduceEffectsLabel');
     const reduceEffectsDesc = document.getElementById('reduceEffectsDesc');
     const settingsCloseBtn = document.getElementById('settingsCloseBtn');
-
-    const ageConfirmModal = document.getElementById('ageConfirmModal');
-    const ageConfirmTitle = document.getElementById('ageConfirmTitle');
-    const ageConfirmText = document.getElementById('ageConfirmText');
-    const ageYesBtn = document.getElementById('ageYesBtn');
-    const ageNoBtn = document.getElementById('ageNoBtn');
 
     const shinyBtn = document.getElementById('shinyBtn');
     const shinyModal = document.getElementById('shinyModal');
@@ -2239,10 +2089,6 @@
     let particles = [];
     let particlesRafId = null;
 
-    function isFolderBlurred(folder) {
-      return Boolean(folder && folder.sensitive && blurSensitive);
-    }
-
     function escapeHtml(value) {
       return String(value ?? '')
         .replace(/&/g, '&amp;')
@@ -2250,20 +2096,6 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
-    }
-
-    function escapeRegExp(str) {
-      return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    }
-
-    function formatTitleWithBlur(folder) {
-      const escapedTitle = escapeHtml(folder.title);
-      if (!isFolderBlurred(folder) || !folder.cosplayer) {
-        return escapedTitle;
-      }
-      const escapedName = escapeHtml(folder.cosplayer);
-      const regex = new RegExp(escapeRegExp(escapedName), 'g');
-      return escapedTitle.replace(regex, `<span class="text-blur">${escapedName}</span>`);
     }
 
     function syncBodyPaddingForNavbar() {
@@ -2274,39 +2106,18 @@
       }
     }
 
-    function getFallbackSrcs(rawSrc) {
-      const base = rawSrc.replace(/\.(png|jpe?g|webp)$/i, '');
-      const list = [rawSrc];
-      ['.png', '.jpg', '.jpeg', '.webp'].forEach((ext) => {
-        const candidate = `${base}${ext}`;
-        if (!list.includes(candidate)) list.push(candidate);
-      });
-      return list;
-    }
-
-    function attachSmoothImageLoad(img, wrap, rawSrc) {
-      const candidates = rawSrc ? getFallbackSrcs(rawSrc) : [];
-      let fallbackIdx = 0;
-
+    function attachSmoothImageLoad(img, wrap) {
       const reveal = () => {
         img.classList.add('loaded');
         if (wrap) wrap.classList.add('loaded');
       };
-
-      const onError = () => {
-        fallbackIdx++;
-        if (fallbackIdx < candidates.length) {
-          img.src = mediaUrl(candidates[fallbackIdx]);
-        } else if (wrap) {
-          wrap.classList.add('loaded');
-        }
-      };
-
       if (img.complete && img.naturalWidth > 0) {
         reveal();
       } else {
         img.addEventListener('load', reveal, { once: true });
-        img.addEventListener('error', onError);
+        img.addEventListener('error', () => {
+          if (wrap) wrap.classList.add('loaded');
+        }, { once: true });
       }
     }
 
@@ -2396,52 +2207,6 @@
       const enabled = reduceEffectsToggle.checked;
       localStorage.setItem('viren_reduce_effects', enabled ? '1' : '0');
       applyReduceEffects(enabled);
-    });
-
-    function refreshViewsAfterBlurChange() {
-      blurSensitiveToggle.checked = blurSensitive;
-      localStorage.setItem('viren_blur_sensitive', blurSensitive ? '1' : '0');
-      if (currentFolderIndex === null) {
-        renderFolders();
-      } else {
-        renderFolderItems(currentFolderIndex, false);
-      }
-      if (!lightbox.hidden) {
-        updateLightbox();
-      }
-      if (!shinyModal.hidden && !gachaSpinning) {
-        renderGachaPreviewReel();
-      }
-    }
-
-    blurSensitiveToggle.addEventListener('change', () => {
-      if (blurSensitiveToggle.checked) {
-        blurSensitive = true;
-        refreshViewsAfterBlurChange();
-      } else {
-        blurSensitiveToggle.checked = true;
-        ageConfirmModal.hidden = false;
-      }
-    });
-
-    ageYesBtn.addEventListener('click', () => {
-      ageConfirmModal.hidden = true;
-      blurSensitive = false;
-      refreshViewsAfterBlurChange();
-    });
-
-    ageNoBtn.addEventListener('click', () => {
-      ageConfirmModal.hidden = true;
-      blurSensitive = true;
-      refreshViewsAfterBlurChange();
-    });
-
-    ageConfirmModal.addEventListener('click', (e) => {
-      if (e.target === ageConfirmModal) {
-        ageConfirmModal.hidden = true;
-        blurSensitive = true;
-        refreshViewsAfterBlurChange();
-      }
     });
 
     function syncSearchIcons() {
@@ -2592,16 +2357,8 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (!ageConfirmModal.hidden) {
-          ageConfirmModal.hidden = true;
-          blurSensitive = true;
-          refreshViewsAfterBlurChange();
-          return;
-        }
-        if (!langMenu.hidden) {
-          closeLangMenu();
-        }
+      if (e.key === 'Escape' && !langMenu.hidden) {
+        closeLangMenu();
       }
     });
 
@@ -2624,16 +2381,9 @@
       noticeCloseBtn.textContent = t.noticeBtn;
       footerNotice.innerHTML = t.noticeFooter;
       settingsModalTitle.textContent = t.settingsTitle;
-      blurSensitiveLabel.textContent = t.blurSensitiveLabel;
-      blurSensitiveDesc.textContent = t.blurSensitiveDesc;
-      blurSensitiveToggle.checked = blurSensitive;
       reduceEffectsLabel.textContent = t.reduceEffectsLabel;
       reduceEffectsDesc.textContent = t.reduceEffectsDesc;
       settingsCloseBtn.textContent = t.settingsClose;
-      ageConfirmTitle.textContent = t.ageConfirmTitle;
-      ageConfirmText.textContent = t.ageConfirmText;
-      ageYesBtn.textContent = t.ageYes;
-      ageNoBtn.textContent = t.ageNo;
       shinyModalTitle.textContent = t.shinyModalTitle;
       shinyStatus.textContent = t[gachaStatusKey] || t.shinyStatusReady;
       gachaSpinBtn.textContent = t.gachaSpin;
@@ -2643,11 +2393,8 @@
         gachaResultTitle.textContent = t.gachaPrompt;
       } else if (gachaPickedIndex !== null && folders[gachaPickedIndex]) {
         const picked = folders[gachaPickedIndex];
-        const blurred = isFolderBlurred(picked);
-        gachaResultTitle.innerHTML = formatTitleWithBlur(picked);
-        gachaResultSub.innerHTML = picked.cosplayer
-          ? `${t.nameLabel}: <span class="${blurred ? 'text-blur' : ''}">${escapeHtml(picked.cosplayer)}</span>`
-          : '';
+        gachaResultTitle.textContent = picked.title;
+        gachaResultSub.textContent = picked.cosplayer ? `${t.nameLabel}: ${picked.cosplayer}` : '';
       }
       langOptions.forEach((opt) => {
         opt.classList.toggle('active', opt.getAttribute('data-lang') === currentLang);
@@ -2699,7 +2446,6 @@
 
       if (!settingsModal.hidden && (!state || state.view !== 'settings')) {
         settingsModal.hidden = true;
-        ageConfirmModal.hidden = true;
       }
       if (!shinyModal.hidden && (!state || state.view !== 'shiny')) {
         stopGachaSpin();
@@ -2738,7 +2484,6 @@
 
     settingsBtn.addEventListener('click', () => {
       closeLangMenu();
-      blurSensitiveToggle.checked = blurSensitive;
       settingsModal.hidden = false;
       pushNavState({ view: 'settings' });
     });
@@ -2762,7 +2507,6 @@
 
     function renderGachaPreviewReel() {
       if (!folders.length) return;
-      const t = i18n[currentLang] || i18n.en;
       const repeatCount = 3;
       const strip = [];
       for (let r = 0; r < repeatCount; r++) {
@@ -2771,13 +2515,11 @@
         }
       }
       gachaTrack.innerHTML = strip.map(({ folder, index }) => {
-        const blurred = isFolderBlurred(folder);
         const label = folder.cosplayer || folder.title;
         return `
-          <div class="gacha-slot${blurred ? ' is-blurred' : ''}" data-folder-index="${index}">
+          <div class="gacha-slot" data-folder-index="${index}">
             <img src="${mediaUrl(folder.cover)}" alt="${escapeHtml(folder.title)}" loading="eager" decoding="async" />
-            ${blurred ? `<span class="blur-tag">${escapeHtml(t.blurBadge)}</span>` : ''}
-            <div class="gacha-slot-label"><span class="${blurred ? 'text-blur' : ''}">${escapeHtml(label)}</span></div>
+            <div class="gacha-slot-label">${escapeHtml(label)}</div>
           </div>
         `;
       }).join('');
@@ -2811,13 +2553,11 @@
       }
 
       gachaTrack.innerHTML = strip.map(({ folder, index }, pos) => {
-        const blurred = isFolderBlurred(folder);
         const label = folder.cosplayer || folder.title;
         return `
-          <div class="gacha-slot${blurred ? ' is-blurred' : ''}${pos === winnerSlotPos + targetIndex ? ' winner-candidate' : ''}" data-folder-index="${index}" data-pos="${pos}">
+          <div class="gacha-slot${pos === winnerSlotPos + targetIndex ? ' winner-candidate' : ''}" data-folder-index="${index}" data-pos="${pos}">
             <img src="${mediaUrl(folder.cover)}" alt="${escapeHtml(folder.title)}" loading="eager" decoding="async" />
-            ${blurred ? `<span class="blur-tag">${escapeHtml(t.blurBadge)}</span>` : ''}
-            <div class="gacha-slot-label"><span class="${blurred ? 'text-blur' : ''}">${escapeHtml(label)}</span></div>
+            <div class="gacha-slot-label">${escapeHtml(label)}</div>
           </div>
         `;
       }).join('');
@@ -2859,11 +2599,8 @@
             winnerEl.classList.add('winner');
           }
           const picked = folders[targetIndex];
-          const blurred = isFolderBlurred(picked);
-          gachaResultTitle.innerHTML = formatTitleWithBlur(picked);
-          gachaResultSub.innerHTML = picked.cosplayer
-            ? `${t.nameLabel}: <span class="${blurred ? 'text-blur' : ''}">${escapeHtml(picked.cosplayer)}</span>`
-            : '';
+          gachaResultTitle.textContent = picked.title;
+          gachaResultSub.textContent = picked.cosplayer ? `${t.nameLabel}: ${picked.cosplayer}` : '';
         }
       }
 
@@ -3035,25 +2772,22 @@
 
       filtered.forEach(({ folder, idx }) => {
         const fileUnit = folder.items.length === 1 ? t.fileUnit : t.filesUnit;
-        const blurred = isFolderBlurred(folder);
-        const blurClass = blurred ? 'text-blur' : '';
         const nameDisplay = folder.cosplayer
-          ? `${t.nameLabel}: <span class="${blurClass}">${escapeHtml(folder.cosplayer)}</span>`
+          ? `${t.nameLabel}: ${escapeHtml(folder.cosplayer)}`
           : `${folder.items.length} ${fileUnit}`;
         const sourceLine = folder.source
-          ? `<div class="card-source">${t.sourceLabel}: <span class="${blurClass}">${escapeHtml(folder.source)}</span></div>`
+          ? `<div class="card-source">${t.sourceLabel}: ${escapeHtml(folder.source)}</div>`
           : '';
         const card = document.createElement('article');
         card.className = 'card';
         card.innerHTML = `
-          <div class="thumb-wrap${blurred ? ' is-blurred' : ''}">
-            <img src="${mediaUrl(folder.cover)}" alt="${escapeHtml(folder.title)}" loading="eager" decoding="async" />
+          <div class="thumb-wrap">
+            <img src="${mediaUrl(folder.cover)}" alt="${escapeHtml(folder.title)}" loading="lazy" decoding="async" />
             <span class="badge">${folder.items.length} ${fileUnit}</span>
-            ${blurred ? `<span class="blur-tag">${escapeHtml(t.blurBadge)}</span>` : ''}
           </div>
           <div class="card-body">
             <div>
-              <div class="card-title">${formatTitleWithBlur(folder)}</div>
+              <div class="card-title">${escapeHtml(folder.title)}</div>
               <div class="card-sub">${nameDisplay}</div>
               ${sourceLine}
             </div>
@@ -3062,7 +2796,7 @@
         `;
         const wrap = card.querySelector('.thumb-wrap');
         const img = wrap.querySelector('img');
-        attachSmoothImageLoad(img, wrap, folder.cover);
+        attachSmoothImageLoad(img, wrap);
         card.addEventListener('click', () => {
           renderFolderItems(idx);
           pushNavState({ view: 'folder', folderIndex: idx });
@@ -3085,24 +2819,17 @@
       if (!isDownloadingAll) {
         downloadAllBtn.textContent = t.downloadAll;
       }
-      sectionTitle.innerHTML = formatTitleWithBlur(folder);
+      sectionTitle.textContent = folder.title;
       const fileUnit = folder.items.length === 1 ? t.fileUnit : t.filesUnit;
       countBadge.textContent = `${folder.items.length} ${fileUnit}`;
-
-      const blurred = isFolderBlurred(folder);
-      const blurClass = blurred ? 'text-blur' : '';
 
       let hasMeta = false;
       if (folder.cosplayer) {
         const safeUrl = safeExternalUrl(folder.cosplayerUrl);
         if (safeUrl) {
-          if (blurred) {
-            cosplayerTag.innerHTML = `${t.nameLabel}: <a class="cosplayer-link is-locked" aria-disabled="true" tabindex="-1"><span class="${blurClass}">${escapeHtml(folder.cosplayer)}</span></a>`;
-          } else {
-            cosplayerTag.innerHTML = `${t.nameLabel}: <a class="cosplayer-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(folder.cosplayer)} ↗</a>`;
-          }
+          cosplayerTag.innerHTML = `${t.nameLabel}: <a class="cosplayer-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(folder.cosplayer)} ↗</a>`;
         } else {
-          cosplayerTag.innerHTML = `${t.nameLabel}: <span class="${blurClass}">${escapeHtml(folder.cosplayer)}</span>`;
+          cosplayerTag.textContent = `${t.nameLabel}: ${folder.cosplayer}`;
         }
         cosplayerTag.hidden = false;
         hasMeta = true;
@@ -3111,7 +2838,7 @@
       }
 
       if (folder.source) {
-        sourceTag.innerHTML = `${t.sourceLabel}: <span class="${blurClass}">${escapeHtml(folder.source)}</span>`;
+        sourceTag.textContent = `${t.sourceLabel}: ${folder.source}`;
         sourceTag.hidden = false;
         hasMeta = true;
       } else {
@@ -3123,14 +2850,12 @@
       folder.items.forEach((item, idx) => {
         const card = document.createElement('article');
         card.className = 'card';
-        const rawThumb = item.type === 'video' ? (item.thumb || folder.cover) : item.src;
-        const thumbSrc = mediaUrl(rawThumb);
+        const thumbSrc = mediaUrl(item.type === 'video' ? (item.thumb || folder.cover) : item.src);
         const altText = formatItemTitle(item);
         card.innerHTML = `
-          <div class="thumb-wrap${blurred ? ' is-blurred' : ''}">
+          <div class="thumb-wrap">
             <img src="${thumbSrc}" alt="${escapeHtml(altText)}" loading="eager" decoding="async" />
             <span class="badge">${item.type === 'video' ? 'VIDEO' : 'HD'}</span>
-            ${blurred ? `<span class="blur-tag">${escapeHtml(t.blurBadge)}</span>` : ''}
             ${item.type === 'video' ? '<div class="play-icon">▶</div>' : ''}
           </div>
           <div class="card-body">
@@ -3139,7 +2864,7 @@
         `;
         const wrap = card.querySelector('.thumb-wrap');
         const img = wrap.querySelector('img');
-        attachSmoothImageLoad(img, wrap, rawThumb);
+        attachSmoothImageLoad(img, wrap);
         wrap.addEventListener('click', () => openLightbox(idx));
         card.querySelector('.btn-download').addEventListener('click', (e) => downloadFile(item.src, item.src, e));
         grid.appendChild(card);
@@ -3166,7 +2891,6 @@
       const item = folder.items[currentIndex];
       const titleText = formatItemTitle(item);
       const srcUrl = mediaUrl(item.src);
-      lbMediaWrap.classList.toggle('is-blurred', isFolderBlurred(folder));
       lbMediaWrap.innerHTML = '';
       if (item.type === 'video') {
         const video = document.createElement('video');
@@ -3179,7 +2903,7 @@
         img.src = srcUrl;
         img.alt = titleText;
         img.decoding = 'async';
-        attachSmoothImageLoad(img, null, item.src);
+        attachSmoothImageLoad(img, null);
         lbMediaWrap.appendChild(img);
       }
       lbTitle.textContent = '';
