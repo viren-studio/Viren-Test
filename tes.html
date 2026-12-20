@@ -366,10 +366,14 @@
     }
 
     .cosplayer-tag {
-      color: var(--accent);
+      color: var(--muted);
       font-size: 0.92rem;
       font-weight: 500;
       display: block;
+    }
+
+    .meta-label {
+      color: var(--muted);
     }
 
     .cosplayer-link {
@@ -1474,8 +1478,8 @@
       if (folder.cosplayer) {
         const safeUrl = safeExternalUrl(folder.cosplayerUrl);
         cosplayerTag.innerHTML = safeUrl
-          ? `${t.nameLabel}: <a class="cosplayer-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(folder.cosplayer)} ↗</a>`
-          : `${t.nameLabel}: ${escapeHtml(folder.cosplayer)}`;
+          ? `<span class="meta-label">${t.nameLabel}:</span> <a class="cosplayer-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(folder.cosplayer)} ↗</a>`
+          : `<span class="meta-label">${t.nameLabel}:</span> ${escapeHtml(folder.cosplayer)}`;
         cosplayerTag.hidden = false;
         hasMeta = true;
       } else {
