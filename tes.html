@@ -113,9 +113,7 @@
     .navbar {
       padding: 1rem 0;
       border-bottom: 1px solid rgba(124, 179, 255, 0.14);
-      background: rgba(7, 11, 20, 0.96);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: #070b14;
       box-shadow: 0 2px 14px rgba(7, 11, 20, 0.55);
       position: fixed;
       top: 0;
@@ -199,9 +197,7 @@
       min-width: 158px;
       max-height: 70vh;
       overflow-y: auto;
-      background: rgba(14, 20, 34, 0.98);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: #0e1422;
       border: 1px solid rgba(124, 179, 255, 0.28);
       border-radius: 14px;
       padding: 0.35rem;
@@ -279,7 +275,7 @@
       height: 40px;
       border-radius: 50%;
       border: 1px solid rgba(199, 224, 255, 0.45);
-      background: rgba(7, 11, 20, 0.78);
+      background: rgba(7, 11, 20, 0.86);
       color: var(--accent-bright);
       display: grid;
       place-items: center;
@@ -619,7 +615,7 @@
     }
 
     .card {
-      background: rgba(14, 20, 34, 0.94);
+      background: #0e1422;
       border: 1px solid rgba(124, 179, 255, 0.14);
       border-radius: 14px;
       overflow: hidden;
@@ -659,7 +655,8 @@
       cursor: pointer;
     }
 
-    .thumb-wrap.loaded {
+    .thumb-wrap.loaded,
+    .thumb-wrap.error {
       background: #0a0f1c;
       animation: none;
     }
@@ -683,6 +680,33 @@
 
     .thumb-wrap img.loaded {
       opacity: 1;
+    }
+
+    .thumb-error-msg {
+      position: absolute;
+      inset: 0;
+      padding: 1.5rem 0.75rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.45rem;
+      color: var(--muted);
+      font-size: 0.74rem;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .thumb-retry-btn {
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(124, 179, 255, 0.4);
+      background: rgba(124, 179, 255, 0.14);
+      color: var(--accent-bright);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     .badge {
@@ -874,9 +898,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(4, 7, 13, 0.84);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(4, 7, 13, 0.92);
       z-index: 200;
       display: flex;
       align-items: center;
@@ -887,7 +909,7 @@
 
     .modal-card {
       width: min(100%, 440px);
-      background: linear-gradient(180deg, rgba(18, 26, 44, 0.97) 0%, rgba(11, 16, 28, 0.99) 100%);
+      background: linear-gradient(180deg, #121a2c 0%, #0b101c 100%);
       border: 1px solid rgba(124, 179, 255, 0.28);
       border-radius: 22px;
       padding: 1.85rem 1.5rem 1.5rem;
@@ -1226,7 +1248,7 @@
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(4, 7, 13, 0.985);
+      background: #04070d;
       z-index: 100;
       display: flex;
       flex-direction: column;
@@ -1334,13 +1356,6 @@
       text-shadow: none !important;
       box-shadow: none !important;
       filter: none !important;
-    }
-
-    body.reduce-effects .navbar,
-    body.reduce-effects .modal-backdrop,
-    body.reduce-effects .lang-menu {
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
     }
 
     body.reduce-effects .navbar {
@@ -1518,7 +1533,7 @@
         <label class="setting-row" for="reduceEffectsToggle">
           <span class="setting-info">
             <span class="setting-label" id="reduceEffectsLabel">Reduce Effects</span>
-            <span class="setting-desc" id="reduceEffectsDesc">Disable neon glow, particles, blur, and banner animation for smoother performance.</span>
+            <span class="setting-desc" id="reduceEffectsDesc">Disable neon glow, particles, and banner animation for smoother performance.</span>
           </span>
           <span class="toggle-switch">
             <input type="checkbox" id="reduceEffectsToggle" />
@@ -1596,6 +1611,8 @@
         next: 'Next →',
         nameLabel: 'Name',
         sourceLabel: 'Source',
+        imageFailed: 'Image failed to load',
+        retry: 'Retry',
         noticeTitle: 'Notice',
         noticeMain: '<p>Content is displayed for appreciation and informational purposes, sourced from various platforms such as Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, and other platforms.</p><p style="margin-top: 0.7rem;">Copyright for each content remains owned by its original owner.</p>',
         noticeContact: 'If you are the content owner and wish to request removal or submit an objection, please contact us via TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
@@ -1603,7 +1620,7 @@
         noticeBtn: 'Understood',
         settingsTitle: 'Settings',
         reduceEffectsLabel: 'Reduce Effects',
-        reduceEffectsDesc: 'Disable neon glow, particles, blur, and banner animation for smoother performance.',
+        reduceEffectsDesc: 'Disable neon glow, particles, and banner animation for smoother performance.',
         settingsClose: 'Close',
         shinyModalTitle: 'Shiny Slot Reel',
         shinyStatusReady: 'Ready',
@@ -1636,6 +1653,8 @@
         next: '下一张 →',
         nameLabel: '名称',
         sourceLabel: '来源',
+        imageFailed: '图片加载失败',
+        retry: '重试',
         noticeTitle: '声明',
         noticeMain: '<p>本网站内容仅供欣赏与信息分享，来源包括抖音、微博、小红书、Instagram、TikTok、X 等平台。</p><p style="margin-top: 0.7rem;">每项内容的版权仍归原作者所有。</p>',
         noticeContact: '如您是内容版权所有者并希望删除或提出异议，请通过 TikTok 联系我们 <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
@@ -1643,7 +1662,7 @@
         noticeBtn: '我已了解',
         settingsTitle: '设置',
         reduceEffectsLabel: '减少特效',
-        reduceEffectsDesc: '关闭霓虹光晕、粒子、模糊和横幅动画，以获得更流畅的体验。',
+        reduceEffectsDesc: '关闭霓虹光晕、粒子和横幅动画，以获得更流畅的体验。',
         settingsClose: '关闭',
         shinyModalTitle: 'Shiny 横向抽奖机',
         shinyStatusReady: '准备就绪',
@@ -1676,6 +1695,8 @@
         next: '次へ →',
         nameLabel: '名前',
         sourceLabel: '出典',
+        imageFailed: '画像を読み込めませんでした',
+        retry: '再試行',
         noticeTitle: 'お知らせ',
         noticeMain: '<p>当サイトのコンテンツは鑑賞および情報共有を目的として掲載されており、Douyin、Weibo、Xiaohongshu、Instagram、TikTok、X などの各プラットフォームを情報源としています。</p><p style="margin-top: 0.7rem;">各コンテンツの著作権は元の権利者に帰属します。</p>',
         noticeContact: '権利者様で削除や異議申し立てをご希望の場合は、TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a> までご連絡ください。',
@@ -1683,7 +1704,7 @@
         noticeBtn: '了解しました',
         settingsTitle: '設定',
         reduceEffectsLabel: 'エフェクトを減らす',
-        reduceEffectsDesc: '動作を軽くするため、ネオン発光・パーティクル・ぼかし・バナーアニメーションを無効にします。',
+        reduceEffectsDesc: '動作を軽くするため、ネオン発光・パーティクル・バナーアニメーションを無効にします。',
         settingsClose: '閉じる',
         shinyModalTitle: 'Shiny スロットリール',
         shinyStatusReady: '待機中',
@@ -1716,6 +1737,8 @@
         next: '다음 →',
         nameLabel: '이름',
         sourceLabel: '출처',
+        imageFailed: '이미지를 불러올 수 없습니다',
+        retry: '다시 시도',
         noticeTitle: '안내',
         noticeMain: '<p>본 콘텐츠는 감상 및 정보 공유 목적으로 게시되며 Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X 등 다양한 플랫폼에서 출처를 얻었습니다.</p><p style="margin-top: 0.7rem;">각 콘텐츠의 저작권은 원저작자에게 있습니다.</p>',
         noticeContact: '저작권자로서 삭제 요청이나 이의 제기를 원하시면 TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a> 로 문의해 주세요.',
@@ -1723,7 +1746,7 @@
         noticeBtn: '확인',
         settingsTitle: '설정',
         reduceEffectsLabel: '효과 줄이기',
-        reduceEffectsDesc: '더 부드러운 성능을 위해 네온 빛, 파티클, 블러, 배너 애니메이션을 끕니다.',
+        reduceEffectsDesc: '더 부드러운 성능을 위해 네온 빛, 파티클, 배너 애니메이션을 끕니다.',
         settingsClose: '닫기',
         shinyModalTitle: 'Shiny 슬롯 릴',
         shinyStatusReady: '대기 중',
@@ -1756,6 +1779,8 @@
         next: 'Berikutnya →',
         nameLabel: 'Nama',
         sourceLabel: 'Sumber',
+        imageFailed: 'Gambar gagal dimuat',
+        retry: 'Coba lagi',
         noticeTitle: 'Pemberitahuan',
         noticeMain: '<p>Konten ditampilkan untuk tujuan apresiasi dan informasi, yang bersumber dari berbagai platform seperti Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, dan platform lainnya.</p><p style="margin-top: 0.7rem;">Hak cipta atas setiap konten tetap dimiliki oleh pemilik aslinya.</p>',
         noticeContact: 'Jika Anda merupakan pemilik konten dan ingin mengajukan penghapusan atau menyampaikan keberatan, silakan hubungi kami melalui TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
@@ -1763,7 +1788,7 @@
         noticeBtn: 'Mengerti',
         settingsTitle: 'Pengaturan',
         reduceEffectsLabel: 'Kurangi Efek',
-        reduceEffectsDesc: 'Matikan neon, partikel, blur, dan animasi banner agar lebih ringan dan tidak lag.',
+        reduceEffectsDesc: 'Matikan neon, partikel, dan animasi banner agar lebih ringan dan tidak lag.',
         settingsClose: 'Tutup',
         shinyModalTitle: 'Shiny Slot Reel',
         shinyStatusReady: 'Siap',
@@ -1796,6 +1821,8 @@
         next: 'Tiếp →',
         nameLabel: 'Tên',
         sourceLabel: 'Nguồn',
+        imageFailed: 'Không thể tải ảnh',
+        retry: 'Thử lại',
         noticeTitle: 'Thông báo',
         noticeMain: '<p>Nội dung được hiển thị nhằm mục đích thưởng thức và thông tin, lấy nguồn từ các nền tảng như Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X và các nền tảng khác.</p><p style="margin-top: 0.7rem;">Bản quyền của từng nội dung vẫn thuộc về chủ sở hữu ban đầu.</p>',
         noticeContact: 'Nếu bạn là chủ sở hữu nội dung và muốn yêu cầu gỡ bỏ hoặc phản đối, vui lòng liên hệ qua TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
@@ -1803,7 +1830,7 @@
         noticeBtn: 'Đã hiểu',
         settingsTitle: 'Cài đặt',
         reduceEffectsLabel: 'Giảm hiệu ứng',
-        reduceEffectsDesc: 'Tắt ánh sáng neon, hạt, làm mờ và hoạt ảnh banner để chạy mượt hơn.',
+        reduceEffectsDesc: 'Tắt ánh sáng neon, hạt và hoạt ảnh banner để chạy mượt hơn.',
         settingsClose: 'Đóng',
         shinyModalTitle: 'Shiny Slot Reel',
         shinyStatusReady: 'Sẵn sàng',
@@ -1836,6 +1863,8 @@
         next: 'ถัดไป →',
         nameLabel: 'ชื่อ',
         sourceLabel: 'แหล่งที่มา',
+        imageFailed: 'โหลดรูปภาพไม่สำเร็จ',
+        retry: 'ลองใหม่',
         noticeTitle: 'ประกาศ',
         noticeMain: '<p>เนื้อหาแสดงเพื่อความชื่นชมและให้ข้อมูล โดยมีแหล่งที่มาจากแพลตฟอร์มต่าง ๆ เช่น Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X และแพลตฟอร์มอื่น ๆ</p><p style="margin-top: 0.7rem;">ลิขสิทธิ์ของเนื้อหาแต่ละรายการยังคงเป็นของเจ้าของเดิม</p>',
         noticeContact: 'หากคุณเป็นเจ้าของเนื้อหาและต้องการขอลบหรือแจ้งคัดค้าน โปรดติดต่อเราผ่าน TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
@@ -1843,7 +1872,7 @@
         noticeBtn: 'เข้าใจแล้ว',
         settingsTitle: 'การตั้งค่า',
         reduceEffectsLabel: 'ลดเอฟเฟกต์',
-        reduceEffectsDesc: 'ปิดแสงนีออน อนุภาค เบลอ และแอนิเมชันแบนเนอร์เพื่อให้ทำงานลื่นขึ้น',
+        reduceEffectsDesc: 'ปิดแสงนีออน อนุภาค และแอนิเมชันแบนเนอร์เพื่อให้ทำงานลื่นขึ้น',
         settingsClose: 'ปิด',
         shinyModalTitle: 'Shiny Slot Reel',
         shinyStatusReady: 'พร้อม',
@@ -2106,18 +2135,48 @@
       }
     }
 
-    function attachSmoothImageLoad(img, wrap) {
+    function attachSmoothImageLoad(img, wrap, rawSrc = '') {
       const reveal = () => {
         img.classList.add('loaded');
-        if (wrap) wrap.classList.add('loaded');
+        if (wrap) {
+          wrap.classList.remove('error');
+          wrap.classList.add('loaded');
+          const errBox = wrap.querySelector('.thumb-error-msg');
+          if (errBox) errBox.remove();
+        }
       };
-      if (img.complete && img.naturalWidth > 0) {
-        reveal();
+
+      const handleError = () => {
+        if (!wrap) return;
+        const t = i18n[currentLang] || i18n.en;
+        wrap.classList.add('loaded', 'error');
+        if (!wrap.querySelector('.thumb-error-msg')) {
+          const errBox = document.createElement('div');
+          errBox.className = 'thumb-error-msg';
+          errBox.innerHTML = `
+            <span>${escapeHtml(t.imageFailed)}</span>
+            <small>${escapeHtml(rawSrc)}</small>
+            <button type="button" class="thumb-retry-btn">${escapeHtml(t.retry)}</button>
+          `;
+          errBox.addEventListener('click', (e) => e.stopPropagation());
+          errBox.querySelector('.thumb-retry-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            errBox.remove();
+            wrap.classList.remove('error');
+            img.classList.remove('loaded');
+            const sep = img.src.includes('?') ? '&' : '?';
+            img.src = `${mediaUrl(rawSrc)}${sep}t=${Date.now()}`;
+          });
+          wrap.appendChild(errBox);
+        }
+      };
+
+      if (img.complete) {
+        if (img.naturalWidth > 0) reveal();
+        else handleError();
       } else {
         img.addEventListener('load', reveal, { once: true });
-        img.addEventListener('error', () => {
-          if (wrap) wrap.classList.add('loaded');
-        }, { once: true });
+        img.addEventListener('error', handleError, { once: true });
       }
     }
 
@@ -2796,7 +2855,7 @@
         `;
         const wrap = card.querySelector('.thumb-wrap');
         const img = wrap.querySelector('img');
-        attachSmoothImageLoad(img, wrap);
+        attachSmoothImageLoad(img, wrap, folder.cover);
         card.addEventListener('click', () => {
           renderFolderItems(idx);
           pushNavState({ view: 'folder', folderIndex: idx });
@@ -2850,7 +2909,8 @@
       folder.items.forEach((item, idx) => {
         const card = document.createElement('article');
         card.className = 'card';
-        const thumbSrc = mediaUrl(item.type === 'video' ? (item.thumb || folder.cover) : item.src);
+        const rawThumb = item.type === 'video' ? (item.thumb || folder.cover) : item.src;
+        const thumbSrc = mediaUrl(rawThumb);
         const altText = formatItemTitle(item);
         card.innerHTML = `
           <div class="thumb-wrap">
@@ -2864,7 +2924,7 @@
         `;
         const wrap = card.querySelector('.thumb-wrap');
         const img = wrap.querySelector('img');
-        attachSmoothImageLoad(img, wrap);
+        attachSmoothImageLoad(img, wrap, rawThumb);
         wrap.addEventListener('click', () => openLightbox(idx));
         card.querySelector('.btn-download').addEventListener('click', (e) => downloadFile(item.src, item.src, e));
         grid.appendChild(card);
@@ -2903,7 +2963,7 @@
         img.src = srcUrl;
         img.alt = titleText;
         img.decoding = 'async';
-        attachSmoothImageLoad(img, null);
+        attachSmoothImageLoad(img, null, item.src);
         lbMediaWrap.appendChild(img);
       }
       lbTitle.textContent = '';
