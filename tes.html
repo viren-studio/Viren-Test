@@ -1165,13 +1165,14 @@
       </div>
     </section>
 
-    <div class="search-bar" id="searchBar">
+    <form class="search-bar" id="searchBar" action="." role="search">
       <input
         type="search"
         class="search-input"
         id="searchInput"
         placeholder="Search collections..."
         autocomplete="off"
+        enterkeyhint="search"
         aria-label="Search collections"
       />
       <span class="search-icon" id="searchIcon" aria-hidden="true">
@@ -1186,7 +1187,7 @@
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
       </button>
-    </div>
+    </form>
 
     <div class="section-head" id="galeri">
       <div class="section-left">
@@ -1598,6 +1599,30 @@
       searchIcon.hidden = hasText;
       searchClearBtn.hidden = !hasText;
     }
+
+    function commitMobileSearch() {
+      searchQuery = searchInput.value.trim().toLowerCase();
+      syncSearchIcons();
+      if (currentFolderIndex === null) {
+        renderFolders();
+      }
+      searchInput.blur();
+      if (searchQuery) {
+        document.getElementById('galeri').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    searchBar.addEventListener('submit', (e) => {
+      e.preventDefault();
+      commitMobileSearch();
+    });
+
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.keyCode === 13) {
+        e.preventDefault();
+        commitMobileSearch();
+      }
+    });
 
     searchInput.addEventListener('input', () => {
       searchQuery = searchInput.value.trim().toLowerCase();
