@@ -162,7 +162,7 @@
     .nav-actions {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
     }
 
     .nav-icon-btn {
@@ -176,40 +176,81 @@
       place-items: center;
       cursor: pointer;
       box-shadow: var(--glow-soft);
-      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s, background 0.2s;
     }
 
-    .nav-icon-btn:hover {
+    .nav-icon-btn:hover,
+    .nav-icon-btn[aria-expanded="true"] {
       border-color: var(--accent);
       transform: scale(1.05);
       box-shadow: 0 0 14px rgba(124, 179, 255, 0.32);
     }
 
-    .lang-switch {
-      display: inline-flex;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.2rem;
-      gap: 0.15rem;
+    /* Dropdown Bahasa Bola Dunia */
+    .lang-dropdown {
+      position: relative;
     }
 
-    .lang-btn {
+    .lang-menu {
+      position: absolute;
+      top: calc(100% + 0.55rem);
+      right: 0;
+      min-width: 158px;
+      max-height: 70vh;
+      overflow-y: auto;
+      background: rgba(14, 20, 34, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(124, 179, 255, 0.28);
+      border-radius: 14px;
+      padding: 0.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      box-shadow: 0 14px 34px rgba(4, 7, 13, 0.72), var(--glow-soft);
+      z-index: 60;
+      animation: fadeIn 0.16s ease;
+    }
+
+    .lang-option {
+      width: 100%;
       background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.3rem 0.65rem;
-      border-radius: 999px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.55rem 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
       cursor: pointer;
-      transition: background 0.2s, color 0.2s;
+      text-align: left;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
     }
 
-    .lang-btn.active {
-      background: var(--accent);
-      color: #070b14;
-      box-shadow: 0 0 10px rgba(124, 179, 255, 0.3);
+    .lang-option:hover {
+      background: rgba(124, 179, 255, 0.1);
+    }
+
+    .lang-option.active {
+      background: rgba(124, 179, 255, 0.16);
+      border-color: rgba(124, 179, 255, 0.36);
+      color: var(--accent-bright);
+      font-weight: 600;
+    }
+
+    .lang-code {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .lang-option.active .lang-code {
+      color: var(--accent);
     }
 
     .hero {
@@ -1135,7 +1176,8 @@
     }
 
     body.reduce-effects .navbar,
-    body.reduce-effects .modal-backdrop {
+    body.reduce-effects .modal-backdrop,
+    body.reduce-effects .lang-menu {
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
     }
@@ -1144,7 +1186,8 @@
       background: var(--bg);
     }
 
-    body.reduce-effects .card {
+    body.reduce-effects .card,
+    body.reduce-effects .lang-menu {
       background: var(--card);
     }
 
@@ -1183,9 +1226,22 @@
           </svg>
         </button>
 
-        <div class="lang-switch" aria-label="Language switcher">
-          <button class="lang-btn active" id="btnEn" type="button">EN</button>
-          <button class="lang-btn" id="btnId" type="button">ID</button>
+        <div class="lang-dropdown" id="langDropdown">
+          <button class="nav-icon-btn" id="langBtn" type="button" aria-label="Language" aria-haspopup="menu" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </button>
+          <div class="lang-menu" id="langMenu" role="menu" hidden>
+            <button class="lang-option active" type="button" role="menuitem" data-lang="en"><span>English</span><span class="lang-code">EN</span></button>
+            <button class="lang-option" type="button" role="menuitem" data-lang="id"><span>Indonesia</span><span class="lang-code">ID</span></button>
+            <button class="lang-option" type="button" role="menuitem" data-lang="vi"><span>Tiếng Việt</span><span class="lang-code">VI</span></button>
+            <button class="lang-option" type="button" role="menuitem" data-lang="th"><span>ไทย</span><span class="lang-code">TH</span></button>
+            <button class="lang-option" type="button" role="menuitem" data-lang="zh"><span>简体中文</span><span class="lang-code">ZH</span></button>
+            <button class="lang-option" type="button" role="menuitem" data-lang="ja"><span>日本語</span><span class="lang-code">JA</span></button>
+          </div>
         </div>
       </div>
     </div>
@@ -1415,10 +1471,155 @@
         shinyModalText: 'Fitur spesial akan muncul di sini.',
         shinyStatus: 'Segera',
         shinyClose: 'Tutup'
+      },
+      vi: {
+        heroSub: 'Khám phá. Thưởng thức. Tải xuống.',
+        heroBtn: 'Xem Bộ Sưu Tập →',
+        searchPlaceholder: 'Tìm kiếm bộ sưu tập...',
+        noResults: 'Không tìm thấy bộ sưu tập nào.',
+        album: 'Bộ Sưu Tập',
+        back: '← Quay lại',
+        openFolder: 'Mở Bộ Sưu Tập →',
+        download: '↓ Tải xuống',
+        downloadAll: '↓ Tải Tất Cả (.ZIP)',
+        packingZip: 'Đang nén ZIP',
+        downloadingAll: 'Đang tải',
+        folderUnit: 'bộ',
+        foldersUnit: 'bộ',
+        fileUnit: 'tệp',
+        filesUnit: 'tệp',
+        photoLabel: 'Ảnh',
+        videoLabel: 'Video',
+        prev: '← Trước',
+        next: 'Tiếp →',
+        nameLabel: 'Tên',
+        sourceLabel: 'Nguồn',
+        noticeTitle: 'Thông báo',
+        noticeMain: '<p>Nội dung được hiển thị nhằm mục đích thưởng thức và thông tin, lấy nguồn từ các nền tảng như Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X và các nền tảng khác.</p><p style="margin-top: 0.7rem;">Bản quyền của từng nội dung vẫn thuộc về chủ sở hữu ban đầu.</p>',
+        noticeContact: 'Nếu bạn là chủ sở hữu nội dung và muốn yêu cầu gỡ bỏ hoặc phản đối, vui lòng liên hệ qua TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
+        noticeFooter: 'Thông báo: Nội dung được hiển thị nhằm mục đích thưởng thức và thông tin, lấy nguồn từ các nền tảng như Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X và các nền tảng khác. Bản quyền của từng nội dung vẫn thuộc về chủ sở hữu ban đầu. Nếu bạn là chủ sở hữu nội dung và muốn yêu cầu gỡ bỏ hoặc phản đối, vui lòng liên hệ qua TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
+        noticeBtn: 'Đã hiểu',
+        settingsTitle: 'Cài đặt',
+        reduceEffectsLabel: 'Giảm hiệu ứng',
+        reduceEffectsDesc: 'Tắt ánh sáng neon, hạt, làm mờ và hoạt ảnh banner để chạy mượt hơn.',
+        settingsClose: 'Đóng',
+        shinyModalTitle: 'Shiny',
+        shinyModalText: 'Các tính năng tương tác đặc biệt sẽ xuất hiện tại đây.',
+        shinyStatus: 'Sắp ra mắt',
+        shinyClose: 'Đóng'
+      },
+      th: {
+        heroSub: 'ค้นพบ เพลิดเพลิน ดาวน์โหลด',
+        heroBtn: 'ดูคอลเลกชัน →',
+        searchPlaceholder: 'ค้นหาคอลเลกชัน...',
+        noResults: 'ไม่พบคอลเลกชันที่ตรงกัน',
+        album: 'คอลเลกชัน',
+        back: '← กลับ',
+        openFolder: 'เปิดคอลเลกชัน →',
+        download: '↓ ดาวน์โหลด',
+        downloadAll: '↓ ดาวน์โหลดทั้งหมด (.ZIP)',
+        packingZip: 'กำลังสร้างไฟล์ ZIP',
+        downloadingAll: 'กำลังดาวน์โหลด',
+        folderUnit: 'คอลเลกชัน',
+        foldersUnit: 'คอลเลกชัน',
+        fileUnit: 'ไฟล์',
+        filesUnit: 'ไฟล์',
+        photoLabel: 'รูปภาพ',
+        videoLabel: 'วิดีโอ',
+        prev: '← ก่อนหน้า',
+        next: 'ถัดไป →',
+        nameLabel: 'ชื่อ',
+        sourceLabel: 'แหล่งที่มา',
+        noticeTitle: 'ประกาศ',
+        noticeMain: '<p>เนื้อหาแสดงเพื่อความชื่นชมและให้ข้อมูล โดยมีแหล่งที่มาจากแพลตฟอร์มต่าง ๆ เช่น Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X และแพลตฟอร์มอื่น ๆ</p><p style="margin-top: 0.7rem;">ลิขสิทธิ์ของเนื้อหาแต่ละรายการยังคงเป็นของเจ้าของเดิม</p>',
+        noticeContact: 'หากคุณเป็นเจ้าของเนื้อหาและต้องการขอลบหรือแจ้งคัดค้าน โปรดติดต่อเราผ่าน TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
+        noticeFooter: 'ประกาศ: เนื้อหาแสดงเพื่อความชื่นชมและให้ข้อมูล โดยมีแหล่งที่มาจากแพลตฟอร์มต่าง ๆ เช่น Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X และแพลตฟอร์มอื่น ๆ ลิขสิทธิ์ของเนื้อหาแต่ละรายการยังคงเป็นของเจ้าของเดิม หากคุณเป็นเจ้าของเนื้อหาและต้องการขอลบหรือแจ้งคัดค้าน โปรดติดต่อเราผ่าน TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
+        noticeBtn: 'เข้าใจแล้ว',
+        settingsTitle: 'การตั้งค่า',
+        reduceEffectsLabel: 'ลดเอฟเฟกต์',
+        reduceEffectsDesc: 'ปิดแสงนีออน อนุภาค เบลอ และแอนิเมชันแบนเนอร์เพื่อให้ทำงานลื่นขึ้น',
+        settingsClose: 'ปิด',
+        shinyModalTitle: 'Shiny',
+        shinyModalText: 'ฟีเจอร์พิเศษจะปรากฏที่นี่เร็ว ๆ นี้',
+        shinyStatus: 'เร็ว ๆ นี้',
+        shinyClose: 'ปิด'
+      },
+      zh: {
+        heroSub: '发现 · 欣赏 · 下载',
+        heroBtn: '查看合集 →',
+        searchPlaceholder: '搜索合集...',
+        noResults: '未找到匹配的合集。',
+        album: '合集',
+        back: '← 返回',
+        openFolder: '打开合集 →',
+        download: '↓ 下载',
+        downloadAll: '↓ 全部下载 (.ZIP)',
+        packingZip: '正在打包 ZIP',
+        downloadingAll: '正在下载',
+        folderUnit: '个合集',
+        foldersUnit: '个合集',
+        fileUnit: '个文件',
+        filesUnit: '个文件',
+        photoLabel: '图片',
+        videoLabel: '视频',
+        prev: '← 上一张',
+        next: '下一张 →',
+        nameLabel: '名称',
+        sourceLabel: '来源',
+        noticeTitle: '声明',
+        noticeMain: '<p>本网站内容仅供欣赏与信息分享，来源包括抖音、微博、小红书、Instagram、TikTok、X 等平台。</p><p style="margin-top: 0.7rem;">每项内容的版权仍归原作者所有。</p>',
+        noticeContact: '如您是内容版权所有者并希望删除或提出异议，请通过 TikTok 联系我们 <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
+        noticeFooter: '声明：本网站内容仅供欣赏与信息分享，来源包括抖音、微博、小红书、Instagram、TikTok、X 等平台。每项内容的版权仍归原作者所有。如您是内容版权所有者并希望删除或提出异议，请通过 TikTok 联系我们 <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
+        noticeBtn: '我已了解',
+        settingsTitle: '设置',
+        reduceEffectsLabel: '减少特效',
+        reduceEffectsDesc: '关闭霓虹光晕、粒子、模糊和横幅动画，以获得更流畅的体验。',
+        settingsClose: '关闭',
+        shinyModalTitle: 'Shiny',
+        shinyModalText: '特别互动功能将在这里上线。',
+        shinyStatus: '即将推出',
+        shinyClose: '关闭'
+      },
+      ja: {
+        heroSub: '見つける・楽しむ・ダウンロード',
+        heroBtn: 'コレクションを見る →',
+        searchPlaceholder: 'コレクションを検索...',
+        noResults: '一致するコレクションが見つかりません。',
+        album: 'コレクション',
+        back: '← 戻る',
+        openFolder: 'コレクションを開く →',
+        download: '↓ ダウンロード',
+        downloadAll: '↓ 一括ダウンロード (.ZIP)',
+        packingZip: 'ZIPを作成中',
+        downloadingAll: 'ダウンロード中',
+        folderUnit: '件',
+        foldersUnit: '件',
+        fileUnit: 'ファイル',
+        filesUnit: 'ファイル',
+        photoLabel: '写真',
+        videoLabel: '動画',
+        prev: '← 前へ',
+        next: '次へ →',
+        nameLabel: '名前',
+        sourceLabel: '出典',
+        noticeTitle: 'お知らせ',
+        noticeMain: '<p>当サイトのコンテンツは鑑賞および情報共有を目的として掲載されており、Douyin、Weibo、Xiaohongshu、Instagram、TikTok、X などの各プラットフォームを情報源としています。</p><p style="margin-top: 0.7rem;">各コンテンツの著作権は元の権利者に帰属します。</p>',
+        noticeContact: '権利者様で削除や異議申し立てをご希望の場合は、TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a> までご連絡ください。',
+        noticeFooter: 'お知らせ：当サイトのコンテンツは鑑賞および情報共有を目的として掲載されており、Douyin、Weibo、Xiaohongshu、Instagram、TikTok、X などの各プラットフォームを情報源としています。各コンテンツの著作権は元の権利者に帰属します。削除や異議申し立てをご希望の場合は、TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a> までご連絡ください。',
+        noticeBtn: '了解しました',
+        settingsTitle: '設定',
+        reduceEffectsLabel: 'エフェクトを減らす',
+        reduceEffectsDesc: '動作を軽くするため、ネオン発光・パーティクル・ぼかし・バナーアニメーションを無効にします。',
+        settingsClose: '閉じる',
+        shinyModalTitle: 'Shiny',
+        shinyModalText: '特別なインタラクティブ機能がここに表示されます。',
+        shinyStatus: '近日公開',
+        shinyClose: '閉じる'
       }
     };
 
-    let currentLang = localStorage.getItem('viren_lang') || 'en';
+    const storedLang = localStorage.getItem('viren_lang');
+    let currentLang = (storedLang && i18n[storedLang]) ? storedLang : 'en';
     let reduceEffects = localStorage.getItem('viren_reduce_effects') === '1';
 
     const camSvgSmall = `
@@ -1429,6 +1630,79 @@
 
     // Koleksi baru selalu taruh di paling atas (indeks 0)
     const folders = [
+      {
+        title: '咪酱今天早睡了吗 Cosplay Robin - Honkai Star Rail',
+        cosplayer: '咪酱今天早睡了吗',
+        cosplayerUrl: 'https://xhslink.com/o/2FuL6gQDCkd',
+        source: 'Xiaohongshu',
+        cover: '咪酱今天早睡了吗 - Robin 01.png',
+        items: [
+          { type: 'photo', src: '咪酱今天早睡了吗 - Robin 01.png', title: '1' },
+          { type: 'photo', src: '咪酱今天早睡了吗 - Robin 02.png', title: '2' },
+          { type: 'photo', src: '咪酱今天早睡了吗 - Robin 03.png', title: '3' }
+        ]
+      },
+      {
+        title: '一筒 Cosplay Hsin - Wuthering Waves',
+        cosplayer: '一筒',
+        cosplayerUrl: 'https://xhslink.com/o/fZAKAYfaeT',
+        source: 'Xiaohongshu',
+        cover: '一筒 - Hsin 01.png',
+        items: [
+          { type: 'photo', src: '一筒 - Hsin 01.png', title: '1' },
+          { type: 'photo', src: '一筒 - Hsin 02.png', title: '2' },
+          { type: 'photo', src: '一筒 - Hsin 03.png', title: '3' },
+          { type: 'photo', src: '一筒 - Hsin 04.png', title: '4' },
+          { type: 'photo', src: '一筒 - Hsin 05.png', title: '5' },
+          { type: 'photo', src: '一筒 - Hsin 06.png', title: '6' }
+        ]
+      },
+      {
+        title: '安安好困zzz Cosplay Tsaritsa - Genshin Impact',
+        cosplayer: '安安好困zzz',
+        cosplayerUrl: 'https://xhslink.com/o/AqS3DbgiMxh',
+        source: 'Xiaohongshu',
+        cover: '安安好困zzz - Tsaritsa 01.png',
+        items: [
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 01.png', title: '1' },
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 02.png', title: '2' },
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 03.png', title: '3' },
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 04.png', title: '4' },
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 05.png', title: '5' },
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 06.png', title: '6' },
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 07.png', title: '7' },
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 08.png', title: '8' },
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 09.png', title: '9' },
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 10.png', title: '10' },
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 11.png', title: '11' },
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 12.png', title: '12' },
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 13.png', title: '13' },
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 14.png', title: '14' },
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 15.png', title: '15' },
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 16.png', title: '16' },
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 17.png', title: '17' },
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 18.png', title: '18' },
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 19.png', title: '19' },
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 20.png', title: '20' },
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 21.png', title: '21' },
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 22.png', title: '22' },
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 23.png', title: '23' },
+          { type: 'photo', src: '安安好困zzz - Tsaritsa 24.png', title: '24' }
+        ]
+      },
+      {
+        title: '小野寺Z鱼 Cosplay Sandrone - Genshin Impact',
+        cosplayer: '小野寺Z鱼',
+        cosplayerUrl: 'https://xhslink.com/o/AAERNSxYaCU',
+        source: 'Xiaohongshu',
+        cover: '小野寺Z鱼 - Sandrone 01.png',
+        items: [
+          { type: 'photo', src: '小野寺Z鱼 - Sandrone 01.png', title: '1' },
+          { type: 'photo', src: '小野寺Z鱼 - Sandrone 02.png', title: '2' },
+          { type: 'photo', src: '小野寺Z鱼 - Sandrone 03.png', title: '3' },
+          { type: 'photo', src: '小野寺Z鱼 - Sandrone 04.png', title: '4' }
+        ]
+      },
       {
         title: 'FragileDaisy Cosplay Grea - Manaria Friends',
         cosplayer: 'FragileDaisy',
@@ -1499,8 +1773,10 @@
     const homeLogo = document.getElementById('homeLogo');
     const heroSub = document.getElementById('heroSub');
     const heroBtn = document.getElementById('heroBtn');
-    const btnEn = document.getElementById('btnEn');
-    const btnId = document.getElementById('btnId');
+    const langDropdown = document.getElementById('langDropdown');
+    const langBtn = document.getElementById('langBtn');
+    const langMenu = document.getElementById('langMenu');
+    const langOptions = langMenu.querySelectorAll('.lang-option');
     const footerNotice = document.getElementById('footerNotice');
 
     const noticeModal = document.getElementById('noticeModal');
@@ -1778,8 +2054,45 @@
     fsThumb.addEventListener('pointercancel', stopFastScrollDrag);
     window.addEventListener('scroll', syncFastScroll, { passive: true });
 
+    function closeLangMenu() {
+      langMenu.hidden = true;
+      langBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleLangMenu(e) {
+      e.stopPropagation();
+      const willOpen = langMenu.hidden;
+      langMenu.hidden = !willOpen;
+      langBtn.setAttribute('aria-expanded', String(willOpen));
+    }
+
+    langBtn.addEventListener('click', toggleLangMenu);
+
+    langOptions.forEach((opt) => {
+      opt.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const lang = opt.getAttribute('data-lang');
+        if (lang && i18n[lang]) {
+          setLanguage(lang);
+        }
+        closeLangMenu();
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!langMenu.hidden && !langDropdown.contains(e.target)) {
+        closeLangMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !langMenu.hidden) {
+        closeLangMenu();
+      }
+    });
+
     function applyStaticText() {
-      const t = i18n[currentLang];
+      const t = i18n[currentLang] || i18n.en;
       document.documentElement.lang = currentLang;
       heroSub.textContent = t.heroSub;
       heroBtn.textContent = t.heroBtn;
@@ -1804,13 +2117,14 @@
       shinyModalText.textContent = t.shinyModalText;
       shinyStatus.textContent = t.shinyStatus;
       shinyCloseBtn.textContent = t.shinyClose;
-      btnEn.classList.toggle('active', currentLang === 'en');
-      btnId.classList.toggle('active', currentLang === 'id');
+      langOptions.forEach((opt) => {
+        opt.classList.toggle('active', opt.getAttribute('data-lang') === currentLang);
+      });
     }
 
     function setLanguage(lang) {
-      currentLang = lang;
-      localStorage.setItem('viren_lang', lang);
+      currentLang = i18n[lang] ? lang : 'en';
+      localStorage.setItem('viren_lang', currentLang);
       applyStaticText();
       if (currentFolderIndex === null) {
         renderFolders();
@@ -1819,9 +2133,6 @@
       }
       if (!lightbox.hidden) updateLightbox();
     }
-
-    btnEn.addEventListener('click', () => setLanguage('en'));
-    btnId.addEventListener('click', () => setLanguage('id'));
 
     if (!sessionStorage.getItem('viren_notice_seen')) {
       noticeModal.hidden = false;
@@ -1850,6 +2161,7 @@
 
     window.addEventListener('popstate', (e) => {
       const state = e.state;
+      closeLangMenu();
 
       if (!settingsModal.hidden && (!state || state.view !== 'settings')) {
         settingsModal.hidden = true;
@@ -1888,6 +2200,7 @@
     });
 
     settingsBtn.addEventListener('click', () => {
+      closeLangMenu();
       settingsModal.hidden = false;
       pushNavState({ view: 'settings' });
     });
@@ -1901,6 +2214,7 @@
     });
 
     shinyBtn.addEventListener('click', () => {
+      closeLangMenu();
       shinyModal.hidden = false;
       pushNavState({ view: 'shiny' });
     });
@@ -1946,7 +2260,7 @@
     async function downloadAllCollection() {
       if (currentFolderIndex === null || isDownloadingAll) return;
       const folder = folders[currentFolderIndex];
-      const t = i18n[currentLang];
+      const t = i18n[currentLang] || i18n.en;
       isDownloadingAll = true;
       downloadAllBtn.disabled = true;
 
@@ -2013,13 +2327,13 @@
     downloadAllBtn.addEventListener('click', downloadAllCollection);
 
     function formatItemTitle(item) {
-      const t = i18n[currentLang];
+      const t = i18n[currentLang] || i18n.en;
       const prefix = item.type === 'video' ? t.videoLabel : t.photoLabel;
       return `${prefix} ${item.title}`;
     }
 
     function renderFolders() {
-      const t = i18n[currentLang];
+      const t = i18n[currentLang] || i18n.en;
       currentFolderIndex = null;
       heroSection.hidden = false;
       searchBar.hidden = false;
@@ -2084,7 +2398,7 @@
     }
 
     function renderFolderItems(folderIndex, shouldScroll = true) {
-      const t = i18n[currentLang];
+      const t = i18n[currentLang] || i18n.en;
       const folder = folders[folderIndex];
       currentFolderIndex = folderIndex;
       heroSection.hidden = true;
@@ -2244,6 +2558,7 @@
 
     homeLogo.addEventListener('click', (e) => {
       e.preventDefault();
+      closeLangMenu();
       if (currentFolderIndex !== null) {
         goBackOrClose('folder', renderFolders);
       } else {
