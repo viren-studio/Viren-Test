@@ -71,6 +71,7 @@
       flex-direction: column;
       position: relative;
       overflow-x: hidden;
+      padding-top: 68px;
     }
 
     body::before {
@@ -112,14 +113,15 @@
     .navbar {
       padding: 1rem 0;
       border-bottom: 1px solid rgba(124, 179, 255, 0.14);
-      background: rgba(7, 11, 20, 0.94);
+      background: rgba(7, 11, 20, 0.96);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 2px 14px rgba(7, 11, 20, 0.45);
-      position: sticky;
+      box-shadow: 0 2px 14px rgba(7, 11, 20, 0.55);
+      position: fixed;
       top: 0;
-      z-index: 30;
-      transform: translateZ(0);
+      left: 0;
+      right: 0;
+      z-index: 50;
     }
 
     .nav-inner {
@@ -198,7 +200,7 @@
       min-width: 158px;
       max-height: 70vh;
       overflow-y: auto;
-      background: rgba(14, 20, 34, 0.96);
+      background: rgba(14, 20, 34, 0.98);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(124, 179, 255, 0.28);
@@ -208,7 +210,7 @@
       flex-direction: column;
       gap: 0.2rem;
       box-shadow: 0 14px 34px rgba(4, 7, 13, 0.72), var(--glow-soft);
-      z-index: 60;
+      z-index: 80;
       animation: fadeIn 0.16s ease;
     }
 
@@ -1757,6 +1759,7 @@
       }
     ];
 
+    const mainNavbar = document.getElementById('mainNavbar');
     const heroSection = document.getElementById('heroSection');
     const heroVideo = document.getElementById('heroVideo');
     const searchBar = document.getElementById('searchBar');
@@ -1826,6 +1829,14 @@
     let lastWindowWidth = window.innerWidth;
     let particles = [];
     let particlesRafId = null;
+
+    function syncBodyPaddingForNavbar() {
+      if (!mainNavbar) return;
+      const h = Math.ceil(mainNavbar.getBoundingClientRect().height);
+      if (h > 0) {
+        document.body.style.paddingTop = `${h}px`;
+      }
+    }
 
     function attachSmoothImageLoad(img, wrap) {
       const reveal = () => {
@@ -2121,6 +2132,7 @@
       langOptions.forEach((opt) => {
         opt.classList.toggle('active', opt.getAttribute('data-lang') === currentLang);
       });
+      syncBodyPaddingForNavbar();
     }
 
     function setLanguage(lang) {
@@ -2395,6 +2407,7 @@
         grid.appendChild(card);
       });
 
+      syncBodyPaddingForNavbar();
       requestAnimationFrame(syncFastScroll);
     }
 
@@ -2462,6 +2475,7 @@
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
 
+      syncBodyPaddingForNavbar();
       requestAnimationFrame(syncFastScroll);
     }
 
@@ -2571,12 +2585,14 @@
       history.replaceState({ view: 'home' }, '');
     } catch (err) {}
 
+    syncBodyPaddingForNavbar();
     applyStaticText();
     syncSearchIcons();
     renderFolders();
     syncFastScroll();
 
     window.addEventListener('resize', () => {
+      syncBodyPaddingForNavbar();
       syncFastScroll();
       if (window.innerWidth !== lastWindowWidth) {
         lastWindowWidth = window.innerWidth;
