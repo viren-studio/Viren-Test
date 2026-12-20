@@ -1275,7 +1275,7 @@
       </div>
       <h3 class="modal-title" id="noticeTitle">Notice</h3>
       <div class="modal-body">
-        <p id="noticeMain"></p>
+        <div id="noticeMain"></div>
         <div class="modal-contact-box" id="noticeContact"></div>
       </div>
       <button class="modal-btn" id="noticeCloseBtn" type="button">Understood</button>
@@ -1363,9 +1363,9 @@
         nameLabel: 'Name',
         sourceLabel: 'Source',
         noticeTitle: 'Notice',
-        noticeMain: 'Viren Gallery does not claim ownership of these photos. All credits go to the original cosplayer and photographer. Please visit the original sources such as Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, and others.',
-        noticeContact: 'Content removal requests for copyright owners:<br>contact us via TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
-        noticeFooter: 'Notice: Viren Gallery does not claim ownership of these photos. All credits go to the original cosplayer and photographer. Sources: Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, and others. Content removal: TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
+        noticeMain: '<p>Content is displayed for appreciation and informational purposes, sourced from various platforms such as Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, and other platforms.</p><p style="margin-top: 0.7rem;">Copyright for each content remains owned by its original owner.</p>',
+        noticeContact: 'If you are the content owner and wish to request removal or submit an objection, please contact us via TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
+        noticeFooter: 'Notice: Content is displayed for appreciation and informational purposes, sourced from various platforms such as Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, and other platforms. Copyright remains owned by its original owner. Removal requests or objections: TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
         noticeBtn: 'Understood',
         settingsTitle: 'Settings',
         reduceEffectsLabel: 'Reduce Effects',
@@ -1399,9 +1399,9 @@
         nameLabel: 'Nama',
         sourceLabel: 'Sumber',
         noticeTitle: 'Pemberitahuan',
-        noticeMain: 'Viren Gallery tidak mengklaim kepemilikan atas foto-foto ini. Seluruh kredit diberikan kepada cosplayer dan fotografer aslinya. Silakan kunjungi sumber asli berupa Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, dan lainnya.',
-        noticeContact: 'Pengajuan penghapusan konten bagi pemilik konten:<br>hubungi kami melalui TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
-        noticeFooter: 'Pemberitahuan: Viren Gallery tidak mengklaim kepemilikan atas foto-foto ini. Seluruh kredit diberikan kepada cosplayer dan fotografer aslinya. Sumber asli: Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, dan lainnya. Pengajuan penghapusan konten: TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
+        noticeMain: '<p>Konten ditampilkan untuk tujuan apresiasi dan informasi, yang bersumber dari berbagai platform seperti Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, dan platform lainnya.</p><p style="margin-top: 0.7rem;">Hak cipta atas setiap konten tetap dimiliki oleh pemilik aslinya.</p>',
+        noticeContact: 'Jika Anda merupakan pemilik konten dan ingin mengajukan penghapusan atau menyampaikan keberatan, silakan hubungi kami melalui TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
+        noticeFooter: 'Pemberitahuan: Konten ditampilkan untuk tujuan apresiasi dan informasi, yang bersumber dari berbagai platform seperti Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, dan platform lainnya. Hak cipta atas setiap konten tetap dimiliki oleh pemilik aslinya. Pengajuan penghapusan atau keberatan: TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
         noticeBtn: 'Mengerti',
         settingsTitle: 'Pengaturan',
         reduceEffectsLabel: 'Kurangi Efek',
@@ -1788,7 +1788,7 @@
       lbNext.textContent = t.next;
       lbDownload.textContent = t.download;
       noticeTitle.textContent = t.noticeTitle;
-      noticeMain.textContent = t.noticeMain;
+      noticeMain.innerHTML = t.noticeMain;
       noticeContact.innerHTML = t.noticeContact;
       noticeCloseBtn.textContent = t.noticeBtn;
       footerNotice.innerHTML = t.noticeFooter;
