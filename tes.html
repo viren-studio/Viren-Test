@@ -213,6 +213,32 @@
       box-shadow: var(--glow-hero);
     }
 
+    .hero-shiny-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      z-index: 4;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(199, 224, 255, 0.45);
+      background: rgba(7, 11, 20, 0.72);
+      backdrop-filter: blur(8px);
+      color: var(--accent-bright);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(124, 179, 255, 0.28);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .hero-shiny-btn:hover {
+      transform: scale(1.06);
+      border-color: var(--accent);
+      background: rgba(124, 179, 255, 0.22);
+      box-shadow: 0 0 20px rgba(124, 179, 255, 0.45);
+    }
+
     .hero-video {
       position: absolute;
       inset: 0;
@@ -323,6 +349,7 @@
       align-items: center;
       gap: 0.65rem;
       flex-wrap: wrap;
+      width: 100%;
     }
 
     .section-head h2 {
@@ -335,22 +362,29 @@
       gap: 0.5rem;
     }
 
+    /* Disamakan persis dengan UI .btn-download */
     .back-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 0.45rem 0.95rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      justify-content: center;
+      gap: 0.4rem;
+      width: 100%;
+      padding: 0.55rem 0.8rem;
+      border-radius: 10px;
+      background: rgba(124, 179, 255, 0.11);
+      border: 1px solid rgba(124, 179, 255, 0.32);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
     }
 
     .back-btn:hover {
-      border-color: var(--accent);
-      box-shadow: var(--glow-soft);
+      background: var(--accent);
+      color: #070b14;
+      box-shadow: 0 0 14px rgba(124, 179, 255, 0.36);
     }
 
     .count-badge {
@@ -366,14 +400,10 @@
     }
 
     .cosplayer-tag {
-      color: var(--muted);
+      color: var(--accent);
       font-size: 0.92rem;
       font-weight: 500;
       display: block;
-    }
-
-    .meta-label {
-      color: var(--muted);
     }
 
     .cosplayer-link {
@@ -748,6 +778,38 @@
       opacity: 0.85;
     }
 
+    .settings-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      width: 100%;
+    }
+
+    .settings-action-btn {
+      width: 100%;
+      padding: 0.72rem 1rem;
+      border-radius: 12px;
+      background: rgba(124, 179, 255, 0.11);
+      border: 1px solid rgba(124, 179, 255, 0.32);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .settings-action-btn:hover {
+      background: var(--accent);
+      color: #070b14;
+    }
+
+    .settings-status {
+      font-size: 0.8rem;
+      color: var(--accent-bright);
+      min-height: 1.1rem;
+    }
+
     .shiny-pill {
       display: inline-block;
       margin: 0 auto;
@@ -887,11 +949,10 @@
       </a>
 
       <div class="nav-actions">
-        <button class="nav-icon-btn" id="shinyBtn" type="button" aria-label="Shiny">
+        <button class="nav-icon-btn" id="settingsBtn" type="button" aria-label="Settings">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z"></path>
-            <path d="M19 3v3"></path>
-            <path d="M17.5 4.5h3"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
         </button>
 
@@ -905,6 +966,13 @@
 
   <main class="container">
     <section class="hero" id="heroSection">
+      <button class="hero-shiny-btn" id="shinyBtn" type="button" aria-label="Shiny">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z"></path>
+          <path d="M19 3v3"></path>
+          <path d="M17.5 4.5h3"></path>
+        </svg>
+      </button>
       <video class="hero-video" autoplay loop muted playsinline poster="banner.jpg">
         <source src="banner.mp4" type="video/mp4" />
       </video>
@@ -967,6 +1035,27 @@
     </div>
   </div>
 
+  <!-- Modal Settings / Pengaturan -->
+  <div class="modal-backdrop" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card">
+      <div class="modal-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </div>
+      <h3 class="modal-title" id="settingsModalTitle">Settings</h3>
+      <div class="modal-body">
+        <div class="settings-actions">
+          <button class="settings-action-btn" id="resetNoticeBtn" type="button">Show Notice Again</button>
+          <button class="settings-action-btn" id="clearCacheBtn" type="button">Clear App Cache &amp; Reload</button>
+        </div>
+        <div class="settings-status" id="settingsStatus"></div>
+      </div>
+      <button class="modal-btn" id="settingsCloseBtn" type="button">Close</button>
+    </div>
+  </div>
+
   <!-- Modal Shiny -->
   <div class="modal-backdrop" id="shinyModal" hidden role="dialog" aria-modal="true" aria-labelledby="shinyModalTitle">
     <div class="modal-card">
@@ -1020,10 +1109,14 @@
         nameLabel: 'Name',
         sourceLabel: 'Source',
         noticeTitle: 'Notice',
-        noticeMain: 'Content is displayed for appreciation and informational purposes, sourced from various platforms such as Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, and others. Copyright for each piece of content remains with its original owner.',
-        noticeContact: 'If you are the content owner and wish to request removal or raise an objection, please contact us via TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>.',
-        noticeFooter: 'Notice: Content is displayed for appreciation and informational purposes, sourced from various platforms such as Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, and others. Copyright for each piece of content remains with its original owner. Removal/objection requests: TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>.',
+        noticeMain: 'Viren Gallery does not claim ownership of these photos. All credits go to the original cosplayer and photographer. Please visit the original sources such as Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, and others.',
+        noticeContact: 'Content removal requests for copyright owners:<br>contact us via TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
+        noticeFooter: 'Notice: Viren Gallery does not claim ownership of these photos. All credits go to the original cosplayer and photographer. Sources: Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, and others. Content removal: TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>.',
         noticeBtn: 'Understood',
+        settingsTitle: 'Settings',
+        resetNotice: 'Show Notice Again',
+        clearCache: 'Clear App Cache & Reload',
+        noticeResetDone: 'Notice will appear on next visit.',
         shinyModalTitle: 'Shiny',
         shinyModalText: 'Special interactive features will appear here.',
         shinyStatus: 'Coming Soon',
@@ -1050,10 +1143,14 @@
         nameLabel: 'Nama',
         sourceLabel: 'Sumber',
         noticeTitle: 'Pemberitahuan',
-        noticeMain: 'Konten ditampilkan untuk tujuan apresiasi dan informasi, yang bersumber dari berbagai platform seperti Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, dan platform lainnya. Hak cipta atas setiap konten tetap dimiliki oleh pemilik aslinya.',
-        noticeContact: 'Jika Anda merupakan pemilik konten dan ingin mengajukan penghapusan atau menyampaikan keberatan, silakan hubungi kami melalui TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>.',
-        noticeFooter: 'Pemberitahuan: Konten ditampilkan untuk tujuan apresiasi dan informasi, yang bersumber dari berbagai platform seperti Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, dan platform lainnya. Hak cipta atas setiap konten tetap dimiliki oleh pemilik aslinya. Penghapusan/keberatan: TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>.',
+        noticeMain: 'Viren Gallery tidak mengklaim kepemilikan atas foto-foto ini. Seluruh kredit diberikan kepada cosplayer dan fotografer aslinya. Silakan kunjungi sumber asli berupa Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, dan lainnya.',
+        noticeContact: 'Pengajuan penghapusan konten bagi pemilik konten:<br>hubungi kami melalui TikTok <a href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>',
+        noticeFooter: 'Pemberitahuan: Viren Gallery tidak mengklaim kepemilikan atas foto-foto ini. Seluruh kredit diberikan kepada cosplayer dan fotografer aslinya. Sumber asli: Douyin, Weibo, Xiaohongshu, Instagram, TikTok, X, dan lainnya. Pengajuan penghapusan konten: TikTok <a class="notice-link" href="https://www.tiktok.com/@viren_yz" target="_blank" rel="noopener">@viren_yz</a>.',
         noticeBtn: 'Mengerti',
+        settingsTitle: 'Pengaturan',
+        resetNotice: 'Tampilkan Pemberitahuan Lagi',
+        clearCache: 'Bersihkan Cache & Muat Ulang',
+        noticeResetDone: 'Pemberitahuan akan muncul saat kunjungan berikutnya.',
         shinyModalTitle: 'Shiny',
         shinyModalText: 'Fitur spesial akan muncul di sini.',
         shinyStatus: 'Segera',
@@ -1069,6 +1166,7 @@
         <circle cx="12" cy="13" r="4"></circle>
       </svg>`;
 
+    // Koleksi baru selalu taruh di paling atas (indeks 0)
     const folders = [
       {
         title: 'FragileDaisy Cosplay Grea - Manaria Friends',
@@ -1144,6 +1242,14 @@
     const noticeMain = document.getElementById('noticeMain');
     const noticeContact = document.getElementById('noticeContact');
     const noticeCloseBtn = document.getElementById('noticeCloseBtn');
+
+    const settingsBtn = document.getElementById('settingsBtn');
+    const settingsModal = document.getElementById('settingsModal');
+    const settingsModalTitle = document.getElementById('settingsModalTitle');
+    const resetNoticeBtn = document.getElementById('resetNoticeBtn');
+    const clearCacheBtn = document.getElementById('clearCacheBtn');
+    const settingsStatus = document.getElementById('settingsStatus');
+    const settingsCloseBtn = document.getElementById('settingsCloseBtn');
 
     const shinyBtn = document.getElementById('shinyBtn');
     const shinyModal = document.getElementById('shinyModal');
@@ -1264,6 +1370,9 @@
       noticeContact.innerHTML = t.noticeContact;
       noticeCloseBtn.textContent = t.noticeBtn;
       footerNotice.innerHTML = t.noticeFooter;
+      settingsModalTitle.textContent = t.settingsTitle;
+      resetNoticeBtn.textContent = t.resetNotice;
+      clearCacheBtn.textContent = t.clearCache;
       shinyModalTitle.textContent = t.shinyModalTitle;
       shinyModalText.textContent = t.shinyModalText;
       shinyStatus.textContent = t.shinyStatus;
@@ -1296,6 +1405,30 @@
     noticeCloseBtn.addEventListener('click', () => {
       sessionStorage.setItem('viren_notice_seen', '1');
       noticeModal.hidden = true;
+    });
+
+    settingsBtn.addEventListener('click', () => {
+      settingsStatus.textContent = '';
+      settingsModal.hidden = false;
+    });
+    settingsCloseBtn.addEventListener('click', () => {
+      settingsModal.hidden = true;
+    });
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) settingsModal.hidden = true;
+    });
+
+    resetNoticeBtn.addEventListener('click', () => {
+      sessionStorage.removeItem('viren_notice_seen');
+      settingsStatus.textContent = i18n[currentLang].noticeResetDone;
+    });
+
+    clearCacheBtn.addEventListener('click', async () => {
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      }
+      window.location.reload();
     });
 
     shinyBtn.addEventListener('click', () => {
@@ -1478,8 +1611,8 @@
       if (folder.cosplayer) {
         const safeUrl = safeExternalUrl(folder.cosplayerUrl);
         cosplayerTag.innerHTML = safeUrl
-          ? `<span class="meta-label">${t.nameLabel}:</span> <a class="cosplayer-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(folder.cosplayer)} ↗</a>`
-          : `<span class="meta-label">${t.nameLabel}:</span> ${escapeHtml(folder.cosplayer)}`;
+          ? `${t.nameLabel}: <a class="cosplayer-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(folder.cosplayer)} ↗</a>`
+          : `${t.nameLabel}: ${escapeHtml(folder.cosplayer)}`;
         cosplayerTag.hidden = false;
         hasMeta = true;
       } else {
