@@ -112,13 +112,13 @@
     .navbar {
       padding: 1rem 0;
       border-bottom: 1px solid rgba(124, 179, 255, 0.14);
-      background: rgba(7, 11, 20, 0.92);
+      background: rgba(7, 11, 20, 0.94);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       box-shadow: 0 2px 14px rgba(7, 11, 20, 0.45);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
       transform: translateZ(0);
     }
 
@@ -489,6 +489,7 @@
       gap: 1rem;
       margin: 1.75rem 0 1.25rem;
       flex-wrap: wrap;
+      scroll-margin-top: 5.2rem;
     }
 
     .section-left {
@@ -1208,7 +1209,7 @@
 
   <canvas id="particles"></canvas>
 
-  <header class="navbar">
+  <header class="navbar" id="mainNavbar">
     <div class="container nav-inner">
       <a href="#" class="logo" id="homeLogo">
         <svg class="cam-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
