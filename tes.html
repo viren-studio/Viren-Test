@@ -1012,12 +1012,13 @@
       background: var(--card);
     }
 
+    /* Video tetap tampil diam pada frame terakhir/pertama saat di-pause */
     body.reduce-effects .hero-video {
-      opacity: 0;
+      opacity: 1;
     }
 
     body.reduce-effects .hero {
-      background: url('banner.jpg') center / cover no-repeat var(--card);
+      background: var(--card);
     }
   </style>
 </head>
