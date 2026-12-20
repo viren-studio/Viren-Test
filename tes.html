@@ -188,7 +188,6 @@
       box-shadow: 0 0 14px rgba(124, 179, 255, 0.32);
     }
 
-    /* Dropdown Bahasa Bola Dunia */
     .lang-dropdown {
       position: relative;
     }
@@ -1160,7 +1159,6 @@
       font-weight: 600;
     }
 
-    /* Mode Kurangi Efek */
     body.reduce-effects::before,
     body.reduce-effects #particles,
     body.reduce-effects .hero::after,
@@ -1298,7 +1296,7 @@
         <button class="back-btn" id="backBtn" hidden>← Back</button>
         <h2 id="sectionTitle"></h2>
       </div>
-      <span class="count-badge" id="countBadge">0 koleksi</span>
+      <span class="count-badge" id="countBadge">0 collections</span>
     </div>
 
     <div class="collection-meta" id="collectionMeta" hidden>
@@ -1623,6 +1621,9 @@
 
     const storedLang = localStorage.getItem('viren_lang');
     let currentLang = (storedLang && i18n[storedLang]) ? storedLang : 'en';
+    if (!storedLang) {
+      localStorage.setItem('viren_lang', 'en');
+    }
     let reduceEffects = localStorage.getItem('viren_reduce_effects') === '1';
 
     const camSvgSmall = `
@@ -1631,7 +1632,6 @@
         <circle cx="12" cy="13" r="4"></circle>
       </svg>`;
 
-    // Koleksi baru selalu taruh di paling atas (indeks 0)
     const folders = [
       {
         title: '咪酱今天早睡了吗 Cosplay Robin - Honkai Star Rail',
