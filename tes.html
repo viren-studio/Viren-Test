@@ -1062,7 +1062,6 @@
       color: var(--accent);
     }
 
-    /* Horizontal Slot Reel (Gacha) */
     .gacha-stage {
       position: relative;
       width: 100%;
@@ -1898,32 +1897,82 @@
         <circle cx="12" cy="13" r="4"></circle>
       </svg>`;
 
-    const folders = [
+    let folders = [
       {
-        title: '咪酱今天早睡了吗 Cosplay Robin - Honkai Star Rail',
-        cosplayer: '咪酱今天早睡了吗',
-        cosplayerUrl: 'https://xhslink.com/o/2FuL6gQDCkd',
-        source: 'Xiaohongshu',
-        cover: '咪酱今天早睡了吗 - Robin 01.png',
+        title: 'usadango27 Cosplay Remielle - Zenless Zone Zero',
+        cosplayer: 'usadango27',
+        cosplayerUrl: 'https://x.com/usadango27?s=20',
+        source: 'X',
+        cover: 'usadango27 - Remielle Dan 01.png',
         items: [
-          { type: 'photo', src: '咪酱今天早睡了吗 - Robin 01.png', title: '1' },
-          { type: 'photo', src: '咪酱今天早睡了吗 - Robin 02.png', title: '2' },
-          { type: 'photo', src: '咪酱今天早睡了吗 - Robin 03.png', title: '3' }
+          { type: 'photo', src: 'usadango27 - Remielle Dan 01.png', title: '1' },
+          { type: 'photo', src: 'usadango27 - Remielle Dan 02.png', title: '2' },
+          { type: 'photo', src: 'usadango27 - Remielle Dan 03.png', title: '3' },
+          { type: 'photo', src: 'usadango27 - Remielle Dan 04.png', title: '4' }
         ]
       },
       {
-        title: '一筒 Cosplay Hsin - Wuthering Waves',
-        cosplayer: '一筒',
-        cosplayerUrl: 'https://xhslink.com/o/fZAKAYfaeT',
+        title: 'NEKO不是小小鹿 Cosplay Remielle - Zenless Zone Zero',
+        cosplayer: 'NEKO不是小小鹿',
+        cosplayerUrl: 'https://xhslink.com/o/96L4ys9LSIL',
         source: 'Xiaohongshu',
-        cover: '一筒 - Hsin 01.png',
+        cover: 'NEKO不是小小鹿 - Remielle 01.png',
         items: [
-          { type: 'photo', src: '一筒 - Hsin 01.png', title: '1' },
-          { type: 'photo', src: '一筒 - Hsin 02.png', title: '2' },
-          { type: 'photo', src: '一筒 - Hsin 03.png', title: '3' },
-          { type: 'photo', src: '一筒 - Hsin 04.png', title: '4' },
-          { type: 'photo', src: '一筒 - Hsin 05.png', title: '5' },
-          { type: 'photo', src: '一筒 - Hsin 06.png', title: '6' }
+          { type: 'photo', src: 'NEKO不是小小鹿 - Remielle 01.png', title: '1' },
+          { type: 'photo', src: 'NEKO不是小小鹿 - Remielle 02.png', title: '2' },
+          { type: 'photo', src: 'NEKO不是小小鹿 - Remielle 03.png', title: '3' },
+          { type: 'photo', src: 'NEKO不是小小鹿 - Remielle 04.png', title: '4' },
+          { type: 'photo', src: 'NEKO不是小小鹿 - Remielle 05.png', title: '5' }
+        ]
+      },
+      {
+        title: '牙牙 Cosplay Rem - Re:Zero − Starting Life in Another World',
+        cosplayer: '牙牙',
+        cosplayerUrl: 'https://xhslink.com/o/9Vu5EFjJyY8',
+        source: 'Xiaohongshu',
+        cover: '牙牙 Rem 1.png',
+        items: [
+          { type: 'photo', src: '牙牙 Rem 1.png', title: '1' },
+          { type: 'photo', src: '牙牙 Rem 2.png', title: '2' },
+          { type: 'photo', src: '牙牙 Rem 3.png', title: '3' },
+          { type: 'photo', src: '牙牙 Rem 4.png', title: '4' }
+        ]
+      },
+      {
+        title: '千千结 Cosplay Evanescia - Honkai Star Rail',
+        cosplayer: '千千结',
+        cosplayerUrl: 'https://xhslink.com/o/4jwL7a5I3KC',
+        source: 'Xiaohongshu',
+        cover: '1797667280894.png',
+        items: [
+          { type: 'photo', src: '1797667280894.png', title: '1' },
+          { type: 'photo', src: '1797667284104.png', title: '2' },
+          { type: 'photo', src: '1797667287484.png', title: '3' }
+        ]
+      },
+      {
+        title: 'FragileDaisy Cosplay Grea - Manaria Friends',
+        cosplayer: 'FragileDaisy',
+        cosplayerUrl: 'https://xhslink.com/o/9xe4sIEFwFV',
+        source: 'Xiaohongshu',
+        cover: '1795315053440.png',
+        items: [
+          { type: 'photo', src: '1795315053440.png', title: '1' },
+          { type: 'photo', src: '1795315048719.png', title: '2' },
+          { type: 'photo', src: '1795315057689.png', title: '3' }
+        ]
+      },
+      {
+        title: '小野寺Z鱼 Cosplay Sandrone - Genshin Impact',
+        cosplayer: '小野寺Z鱼',
+        cosplayerUrl: 'https://xhslink.com/o/AAERNSxYaCU',
+        source: 'Xiaohongshu',
+        cover: '小野寺Z鱼 - Sandrone 01.png',
+        items: [
+          { type: 'photo', src: '小野寺Z鱼 - Sandrone 01.png', title: '1' },
+          { type: 'photo', src: '小野寺Z鱼 - Sandrone 02.png', title: '2' },
+          { type: 'photo', src: '小野寺Z鱼 - Sandrone 03.png', title: '3' },
+          { type: 'photo', src: '小野寺Z鱼 - Sandrone 04.png', title: '4' }
         ]
       },
       {
@@ -1960,80 +2009,30 @@
         ]
       },
       {
-        title: '小野寺Z鱼 Cosplay Sandrone - Genshin Impact',
-        cosplayer: '小野寺Z鱼',
-        cosplayerUrl: 'https://xhslink.com/o/AAERNSxYaCU',
+        title: '一筒 Cosplay Hsin - Wuthering Waves',
+        cosplayer: '一筒',
+        cosplayerUrl: 'https://xhslink.com/o/fZAKAYfaeT',
         source: 'Xiaohongshu',
-        cover: '小野寺Z鱼 - Sandrone 01.png',
+        cover: '一筒 - Hsin 01.png',
         items: [
-          { type: 'photo', src: '小野寺Z鱼 - Sandrone 01.png', title: '1' },
-          { type: 'photo', src: '小野寺Z鱼 - Sandrone 02.png', title: '2' },
-          { type: 'photo', src: '小野寺Z鱼 - Sandrone 03.png', title: '3' },
-          { type: 'photo', src: '小野寺Z鱼 - Sandrone 04.png', title: '4' }
+          { type: 'photo', src: '一筒 - Hsin 01.png', title: '1' },
+          { type: 'photo', src: '一筒 - Hsin 02.png', title: '2' },
+          { type: 'photo', src: '一筒 - Hsin 03.png', title: '3' },
+          { type: 'photo', src: '一筒 - Hsin 04.png', title: '4' },
+          { type: 'photo', src: '一筒 - Hsin 05.png', title: '5' },
+          { type: 'photo', src: '一筒 - Hsin 06.png', title: '6' }
         ]
       },
       {
-        title: 'FragileDaisy Cosplay Grea - Manaria Friends',
-        cosplayer: 'FragileDaisy',
-        cosplayerUrl: 'https://xhslink.com/o/9xe4sIEFwFV',
+        title: '咪酱今天早睡了吗 Cosplay Robin - Honkai Star Rail',
+        cosplayer: '咪酱今天早睡了吗',
+        cosplayerUrl: 'https://xhslink.com/o/2FuL6gQDCkd',
         source: 'Xiaohongshu',
-        cover: '1795315053440.png',
+        cover: '咪酱今天早睡了吗 - Robin 01.png',
         items: [
-          { type: 'photo', src: '1795315053440.png', title: '1' },
-          { type: 'photo', src: '1795315048719.png', title: '2' },
-          { type: 'photo', src: '1795315057689.png', title: '3' }
-        ]
-      },
-      {
-        title: '千千结 Cosplay Evanescia - Honkai Star Rail',
-        cosplayer: '千千结',
-        cosplayerUrl: 'https://xhslink.com/o/4jwL7a5I3KC',
-        source: 'Xiaohongshu',
-        cover: '1797667280894.png',
-        items: [
-          { type: 'photo', src: '1797667280894.png', title: '1' },
-          { type: 'photo', src: '1797667284104.png', title: '2' },
-          { type: 'photo', src: '1797667287484.png', title: '3' }
-        ]
-      },
-      {
-        title: '牙牙 Cosplay Rem - Re:Zero − Starting Life in Another World',
-        cosplayer: '牙牙',
-        cosplayerUrl: 'https://xhslink.com/o/9Vu5EFjJyY8',
-        source: 'Xiaohongshu',
-        cover: '牙牙 Rem 1.png',
-        items: [
-          { type: 'photo', src: '牙牙 Rem 1.png', title: '1' },
-          { type: 'photo', src: '牙牙 Rem 2.png', title: '2' },
-          { type: 'photo', src: '牙牙 Rem 3.png', title: '3' },
-          { type: 'photo', src: '牙牙 Rem 4.png', title: '4' }
-        ]
-      },
-      {
-        title: 'NEKO不是小小鹿 Cosplay Remielle - Zenless Zone Zero',
-        cosplayer: 'NEKO不是小小鹿',
-        cosplayerUrl: 'https://xhslink.com/o/96L4ys9LSIL',
-        source: 'Xiaohongshu',
-        cover: 'NEKO不是小小鹿 - Remielle 01.png',
-        items: [
-          { type: 'photo', src: 'NEKO不是小小鹿 - Remielle 01.png', title: '1' },
-          { type: 'photo', src: 'NEKO不是小小鹿 - Remielle 02.png', title: '2' },
-          { type: 'photo', src: 'NEKO不是小小鹿 - Remielle 03.png', title: '3' },
-          { type: 'photo', src: 'NEKO不是小小鹿 - Remielle 04.png', title: '4' },
-          { type: 'photo', src: 'NEKO不是小小鹿 - Remielle 05.png', title: '5' }
-        ]
-      },
-      {
-        title: 'usadango27 Cosplay Remielle Dan - Zenless Zone Zero',
-        cosplayer: 'usadango27',
-        cosplayerUrl: 'https://x.com/usadango27?s=20',
-        source: 'X',
-        cover: 'usadango27 - Remielle Dan 01.png',
-        items: [
-          { type: 'photo', src: 'usadango27 - Remielle Dan 01.png', title: '1' },
-          { type: 'photo', src: 'usadango27 - Remielle Dan 02.png', title: '2' },
-          { type: 'photo', src: 'usadango27 - Remielle Dan 03.png', title: '3' },
-          { type: 'photo', src: 'usadango27 - Remielle Dan 04.png', title: '4' }
+          { type: 'photo', src: '咪酱今天早睡了吗 - Robin 01.png', title: '1' },
+          { type: 'photo', src: '咪酱今天早睡了吗 - Robin 02.png', title: '2' },
+          { type: 'photo', src: '咪酱今天早睡了吗 - Robin 03.png', title: '3' }
         ]
       }
     ];
@@ -3040,6 +3039,20 @@
       }
     });
 
+    async function loadCollections() {
+      try {
+        const res = await fetch('./collections.json', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length) {
+            folders = data;
+          }
+        }
+      } catch (err) {}
+      renderFolders();
+      syncFastScroll();
+    }
+
     try {
       history.replaceState({ view: 'home' }, '');
     } catch (err) {}
@@ -3049,6 +3062,7 @@
     syncSearchIcons();
     renderFolders();
     syncFastScroll();
+    loadCollections();
 
     window.addEventListener('resize', () => {
       syncBodyPaddingForNavbar();
