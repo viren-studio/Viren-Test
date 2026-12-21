@@ -15,8 +15,6 @@
       --accent: #60a5fa;
       --accent-soft: rgba(96, 165, 250, 0.16);
       --fav: #fb7185;
-      --gold: #fde047;
-      --gold-soft: rgba(250, 204, 21, 0.14);
       --radius: 14px;
     }
 
@@ -119,16 +117,6 @@
       display: flex;
       align-items: flex-end;
       background: linear-gradient(135deg, #0f203e 0%, #091224 100%);
-    }
-
-    .banner-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.42;
-      pointer-events: none;
     }
 
     .banner-overlay {
@@ -514,29 +502,6 @@
       color: var(--accent);
     }
 
-    .saweria-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px;
-      border-radius: 14px;
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid rgba(250, 204, 21, 0.28);
-    }
-
-    .saweria-btn {
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(250, 204, 21, 0.48);
-      color: var(--gold);
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
     .viewer-img {
       width: 100%;
       max-height: 56vh;
@@ -636,24 +601,6 @@
           </div>
           <button id="toggleEffectPill" class="pill-toggle">OFF</button>
         </div>
-
-        <div class="saweria-card">
-          <div>
-            <span id="supportTitle" class="setting-title">Dukungan</span>
-            <span id="supportDesc" class="setting-desc">
-              Yang mau support sewa domain — biar website ini tetap berjalan tanpa iklan
-            </span>
-          </div>
-          <a
-            id="saweriaLink"
-            class="saweria-btn"
-            href="https://saweria.co/virengallery"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Saweria ↗
-          </a>
-        </div>
       </div>
     </div>
   </div>
@@ -681,8 +628,6 @@
   </div>
 
   <script>
-    const SAWERIA_URL = "https://saweria.co/virengallery";
-
     // Ganti dengan data koleksi aslimu
     const COLLECTIONS = [
       {
@@ -728,8 +673,6 @@
         langDesc: "Ganti bahasa antarmuka",
         effectTitle: "Kurangi Efek (Low-Effect)",
         effectDesc: "Matikan animasi & blur biar nggak lag",
-        supportTitle: "Dukungan",
-        supportDesc: "Yang mau support sewa domain — biar website ini tetap berjalan tanpa iklan",
         hintPrefix: (h) => `Cari (${h})...`,
         favAdd: "♡ Favorit",
         favSaved: "♥ Tersimpan"
@@ -752,8 +695,6 @@
         langDesc: "Switch interface language",
         effectTitle: "Low-Effect Mode",
         effectDesc: "Reduce animations & blur for smoother scrolling",
-        supportTitle: "Support",
-        supportDesc: "Support domain renewal so this site keeps running ad-free",
         hintPrefix: (h) => `Search (${h})...`,
         favAdd: "♡ Favorite",
         favSaved: "♥ Saved"
@@ -787,8 +728,7 @@
       settingsModal: document.getElementById("settingsModal"),
       viewerModal: document.getElementById("viewerModal"),
       toggleLangPill: document.getElementById("toggleLangPill"),
-      toggleEffectPill: document.getElementById("toggleEffectPill"),
-      saweriaLink: document.getElementById("saweriaLink")
+      toggleEffectPill: document.getElementById("toggleEffectPill")
     };
 
     function savePrefs() {
@@ -814,9 +754,6 @@
       document.getElementById("langSettingDesc").textContent = t.langDesc;
       document.getElementById("effectSettingTitle").textContent = t.effectTitle;
       document.getElementById("effectSettingDesc").textContent = t.effectDesc;
-      document.getElementById("supportTitle").textContent = t.supportTitle;
-      document.getElementById("supportDesc").textContent = t.supportDesc;
-      els.saweriaLink.href = SAWERIA_URL;
       els.toggleLangPill.textContent = state.lang.toUpperCase();
       els.tabAll.textContent = t.tabAll;
       els.tabFav.textContent = t.tabFav(state.favorites.length);
