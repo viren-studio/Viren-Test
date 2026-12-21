@@ -424,13 +424,8 @@
     }
 
     .search-input::placeholder {
-      color: rgba(238, 242, 255, 0.52);
+      color: rgba(238, 242, 255, 0.65);
       font-weight: 500;
-      transition: opacity 0.35s ease;
-    }
-
-    .search-input.hint-fade::placeholder {
-      opacity: 0.14;
     }
 
     .search-input:focus {
@@ -2155,7 +2150,6 @@
     let currentIndex = 0;
     let isDownloadingAll = false;
     let searchQuery = '';
-    let searchHintIndex = 0;
 
     let gachaSpinning = false;
     let gachaPickedIndex = null;
@@ -2177,50 +2171,6 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
-    }
-
-    function getSearchHints() {
-      const seen = new Set();
-      const hints = [];
-      for (const f of folders) {
-        if (f.cosplayer && !seen.has(f.cosplayer)) {
-          seen.add(f.cosplayer);
-          hints.push(f.cosplayer);
-        }
-        if (f.source && !seen.has(f.source)) {
-          seen.add(f.source);
-          hints.push(f.source);
-        }
-      }
-      return hints;
-    }
-
-    function updateSearchPlaceholder() {
-      const t = i18n[currentLang] || i18n.en;
-      const base = t.searchPlaceholder.replace(/\.\.\.$/, '').trim();
-      const hints = getSearchHints();
-      if (!hints.length) {
-        searchInput.placeholder = t.searchPlaceholder;
-        return;
-      }
-      searchHintIndex = searchHintIndex % hints.length;
-      searchInput.placeholder = `${base} (${hints[searchHintIndex]})...`;
-    }
-
-    function startSearchHintRotator() {
-      setInterval(() => {
-        if (reduceEffects) return;
-        if (currentFolderIndex !== null) return;
-        if (document.activeElement === searchInput || searchInput.value.length > 0) return;
-        const hints = getSearchHints();
-        if (hints.length <= 1) return;
-        searchInput.classList.add('hint-fade');
-        setTimeout(() => {
-          searchHintIndex = (searchHintIndex + 1) % hints.length;
-          updateSearchPlaceholder();
-          searchInput.classList.remove('hint-fade');
-        }, 320);
-      }, 3500);
     }
 
     function syncBodyPaddingForNavbar() {
@@ -2522,7 +2472,7 @@
       document.documentElement.lang = currentLang;
       heroSub.textContent = t.heroSub;
       heroBtn.textContent = t.heroBtn;
-      updateSearchPlaceholder();
+      searchInput.placeholder = t.searchPlaceholder;
       backBtn.textContent = t.back;
       if (!isDownloadingAll) {
         downloadAllBtn.textContent = t.downloadAll;
@@ -3157,7 +3107,6 @@
           }
         }
       } catch (err) {}
-      updateSearchPlaceholder();
       renderFolders();
       syncFastScroll();
     }
@@ -3172,7 +3121,6 @@
     renderFolders();
     syncFastScroll();
     loadCollections();
-    startSearchHintRotator();
 
     window.addEventListener('resize', () => {
       syncBodyPaddingForNavbar();
